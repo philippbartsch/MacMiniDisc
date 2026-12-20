@@ -2,6 +2,8 @@
 
 A native macOS app (Swift, SwiftUI) for NetMD MiniDisc players over USB. It is built mainly for one job: getting music onto a MiniDisc via NetMD. Hi-MD support may follow in a later release.
 
+![MacMiniDisc copying an audio CD to a Sony MZ-N707](.github/screenshot.png)
+
 ## Download
 
 Get the DMG from [Releases](../../releases/latest), open it and drag MacMiniDisc onto Applications. You need macOS 26 and a NetMD player with USB. For audio CDs you also need a CD drive connected to the Mac.
