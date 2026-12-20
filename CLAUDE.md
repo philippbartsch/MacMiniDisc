@@ -31,7 +31,7 @@ No third-party libraries besides atracdenc: Apple frameworks only.
 
 - The interface's development language is German, with an English translation. Strings live in string catalogs: `MacMiniDisc/Localizable.xcstrings`, `MacMiniDisc/InfoPlist.xcstrings` and one `Localizable.xcstrings` per package target.
 - Every new string needs an English translation. `xcodebuild` does not sync the catalogs: run `Tools/sync-strings.sh` after a Debug build.
-- Code comments are in German. Commit messages are in English.
+- Code comments are in German. Commit messages and branch names are in English, as are `README.md` and `CHANGELOG.md`.
 
 ## Branches and versions
 
