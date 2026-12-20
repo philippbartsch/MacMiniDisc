@@ -36,8 +36,9 @@ No third-party libraries besides atracdenc: Apple frameworks only.
 ## Branches and versions
 
 - `main` always holds the current stable release. New work happens on `feature/<name>` and reaches main only after review, via `git merge --no-ff`.
-- Every merge of a feature branch into main raises the minor version (0.3.0 → 0.4.0) in its own commit right after the merge (“Version x.y.0: <feature>”). Then rebuild the app from main and delete the branch's app.
-- The version is `MARKETING_VERSION`, four times in `MacMiniDisc.xcodeproj/project.pbxproj` (project and MacMiniDisc target, Debug and Release each); keep all four equal. The build sets the build number itself.
+- A feature branch notes its user-visible changes under “Unreleased” at the top of `CHANGELOG.md`.
+- Every merge of a feature branch into main raises the minor version (0.4.0 → 0.5.0) in its own commit right after the merge (“Version x.y.0: <feature>”). That commit changes `MARKETING_VERSION` in `Config/Version.xcconfig` and turns “Unreleased” in `CHANGELOG.md` into “x.y.0 – <date>”. Then rebuild the app from main and delete the branch's app.
+- The version is set only in `Config/Version.xcconfig`, the base configuration of the project; app and tests inherit it. Never set `MARKETING_VERSION` in the build settings of the project or a target: that would override the file. The build sets the build number itself.
 
 ## NetMD pitfalls
 
