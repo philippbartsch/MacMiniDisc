@@ -88,7 +88,15 @@ public final class CDMonitor: @unchecked Sendable {
         guard (description[kDADiskDescriptionVolumeKindKey] as? String) == "cddafs",
               let url = description[kDADiskDescriptionVolumePathKey] as? URL else { return nil }
         let name = description[kDADiskDescriptionVolumeNameKey] as? String ?? url.lastPathComponent
-        return CDVolume(bsdName: bsdName, url: url, name: name)
+        return CDVolume(bsdName: bsdName, url: url, name: name, drive: driveName(description))
+    }
+
+    /// „Apple SuperDrive“ aus Hersteller und Modell; Laufwerke füllen beide oft mit Leerzeichen auf.
+    static func driveName(_ description: [CFString: Any]) -> String? {
+        let parts = [kDADiskDescriptionDeviceVendorKey, kDADiskDescriptionDeviceModelKey].compactMap { key in
+            (description[key] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines)
+        }.filter { !$0.isEmpty }
+        return parts.isEmpty ? nil : parts.joined(separator: " ")
     }
 
     /// Wirft die CD aus: erst aushängen, dann auswerfen. Offene Dateien darauf verhindern das.

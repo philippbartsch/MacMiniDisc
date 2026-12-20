@@ -125,6 +125,8 @@ final class AppModel {
     var cdInsertions = 0
     /// Zählt ins Fenster gezogene CDs; die Seitenleiste wählt dann die CD-Seite.
     var cdDropRequests = 0
+    /// Zählt „CD zeigen“ (Details zur CD in der Symbolleiste); die Seitenleiste wählt die CD-Seite.
+    var cdPageRequests = 0
     /// Der Dialog „Titel hinzufügen …“ ist offen.
     var isImporting = false
     /// Rückfrage für „Zwischenspeicher leeren …“, solange sie offen ist.
@@ -210,6 +212,13 @@ final class AppModel {
         AudioDrop.removeReceivedFiles()
         AudioCDModel.removeWorkFiles()
         uploads.removeWorkFiles()
+        #if DEBUG
+        // Eine Testinstanz mit eigenen Ordnern trägt sich nicht in macOS ein.
+        let isTestInstance = UserDefaults.standard.string(forKey: "temporaryFolder") != nil
+        #else
+        let isTestInstance = false
+        #endif
+        if !isTestInstance { CDAutoOpen.shared.repairIfMissing() }
         uploads.onTrackUploaded = { [weak self] id, track in
             self?.trackUploaded(id, track)
         }

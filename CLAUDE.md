@@ -18,7 +18,7 @@ No third-party libraries besides atracdenc: Apple frameworks only.
 ## Build and test
 
 - The build cache lives in `build/DerivedData.noindex`. Every `xcodebuild` call gets `-derivedDataPath build/DerivedData.noindex`, otherwise it lands in `~/Library/Developer/Xcode/DerivedData`. Spotlight skips folders ending in `.noindex`, so it only finds the apps in `build/`.
-- `Tools/build-app.sh [Release|Debug]` builds the checked-out branch: on main to `build/MacMiniDisc.app`, otherwise to `build/MacMiniDisc-<last part of the branch name>.app`. Do not make further copies of the app.
+- `Tools/build-app.sh [Release|Debug]` builds the checked-out branch: on main to `build/MacMiniDisc.app`, otherwise to `build/<last part of the branch name>/MacMiniDisc.app`, same app name in a subfolder per branch. Do not make further copies of the app.
 - `Tools/build-dmg.sh` builds Release and packs the app into `build/MacMiniDisc-<version>.dmg` for a GitHub release.
 - Package tests: `cd Packages/NetMDKit && swift test`. App tests: `xcodebuild -project MacMiniDisc.xcodeproj -scheme MacMiniDisc -derivedDataPath build/DerivedData.noindex -only-testing:MacMiniDiscTests test`. Neither needs a player.
 - Run long builds and tests with a time limit (`timeout`); a hanging test otherwise blocks the rest silently. After a `timeout` around `swift test`, `swiftpm-testing-helper` may keep running.

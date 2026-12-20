@@ -85,7 +85,8 @@ extension AppModel {
 }
 
 /// Oben links in der Symbolleiste: der Name des Players (ohne Player „Kein Gerät“), gleich dahinter
-/// seine Statusanzeige und bei mehreren Playern die Auswahl. Ersetzt den Fenstertitel.
+/// seine Statusanzeige, bei mehreren Playern die Auswahl und mit Audio-CD deren Statusanzeige.
+/// Ersetzt den Fenstertitel.
 struct DeviceTitle: View {
     @Environment(AppModel.self) private var model
 
@@ -99,6 +100,8 @@ struct DeviceTitle: View {
             if model.devices.count > 1 {
                 PlayerPicker()
             }
+            // Daneben die Audio-CD im Laufwerk des Mac, solange eine eingelegt ist.
+            CDStatusButton()
         }
         // Etwas Luft zur Kante der Seitenleiste; ohne sie klebt der Name an der Trennlinie.
         .padding(.leading, 14)

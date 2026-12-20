@@ -72,6 +72,8 @@ final class AudioCDModel {
     private(set) var lookupProblem: String?
     /// Cover der gewählten Ausgabe aus dem Cover Art Archive; `nil` ohne Cover oder solange es lädt.
     private(set) var cover: NSImage?
+    /// Dasselbe Cover in 1200 Pixeln für die vergrößerte Ansicht; lädt erst, wenn sie aufgeht.
+    private(set) var largeCover: NSImage?
     /// Spielt die CD über den Mac ab (Mini-Player, wenn er die CD zeigt).
     let player = CDPlayer()
     private(set) var isImporting = false
@@ -114,6 +116,8 @@ final class AudioCDModel {
     /// Die Ausgabe, deren Cover `cover` zeigt oder gerade lädt.
     @ObservationIgnored private var coverReleaseID: String?
     @ObservationIgnored private var coverTask: Task<Void, Never>?
+    /// Die Ausgabe, deren großes Cover `largeCover` zeigt oder gerade lädt.
+    @ObservationIgnored private var largeCoverReleaseID: String?
 
     static var cacheFolder: URL? {
         #if DEBUG
@@ -206,6 +210,8 @@ final class AudioCDModel {
         coverTask?.cancel()
         coverReleaseID = nil
         cover = nil
+        largeCoverReleaseID = nil
+        largeCover = nil
         isEjecting = false
         if !cache.numbers.isEmpty {
             appLog.info("Audio-CD: Zwischenspeicher mit \(self.cache.numbers.count, privacy: .public) Titeln gelöscht")
@@ -326,6 +332,8 @@ final class AudioCDModel {
         guard release?.id != coverReleaseID else { return }
         coverTask?.cancel()
         coverReleaseID = release?.id
+        largeCoverReleaseID = nil
+        largeCover = nil
         guard let release else {
             cover = nil
             return
@@ -346,6 +354,26 @@ final class AudioCDModel {
             // Nach einem Fehler versucht es die nächste Wahl einer Ausgabe oder „Erneut suchen“ noch einmal.
             if image == nil { coverReleaseID = nil }
         }
+    }
+
+    /// Lädt das Cover in 1200 Pixeln für die vergrößerte Ansicht, einmal je Ausgabe. Bis es da ist,
+    /// zeigt sie das kleine; hat das Archiv keins oder klappt es nicht, bleibt es dabei.
+    func loadLargeCover() async {
+        guard cover != nil, let release = coverReleaseID, largeCoverReleaseID != release else { return }
+        largeCoverReleaseID = release
+        let volume = volume
+        let image: NSImage?
+        do {
+            image = try await coverArt.frontCover(release: release, size: .large, contact: AppSettings.musicBrainzContact)
+                .flatMap(NSImage.init(data:))
+        } catch {
+            appLog.error("Audio-CD: großes Cover \(release, privacy: .public): \(error.localizedDescription, privacy: .public)")
+            image = nil
+        }
+        guard self.volume == volume, coverReleaseID == release, largeCoverReleaseID == release else { return }
+        largeCover = image
+        // Nach einem Fehler versucht es das nächste Vergrößern noch einmal.
+        if image == nil { largeCoverReleaseID = nil }
     }
 
     /// Sucht bei MusicBrainz noch einmal, etwa nach einem Netzfehler.

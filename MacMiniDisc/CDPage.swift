@@ -35,12 +35,23 @@ enum CDSummary {
         return parts.joined(separator: " · ")
     }
 
+    /// Woher die Namen stammen, ohne „Quelle:“, für die Details zur CD.
+    static func sourceName(_ source: CDNames.Source?) -> String {
+        switch source {
+        case .cdText: String(localized: "CD-Text")
+        case .musicBrainz: String(localized: "MusicBrainz")
+        case .volume: String(localized: "macOS (wie im Finder)")
+        case .manual: String(localized: "von Hand geändert")
+        case nil: String(localized: "keine gefunden")
+        }
+    }
+
     /// Woher die Namen stammen.
     static func source(_ source: CDNames.Source?) -> String {
         switch source {
-        case .cdText: String(localized: "Quelle: CD-Text")
-        case .musicBrainz: String(localized: "Quelle: MusicBrainz")
-        case .volume: String(localized: "Quelle: macOS (wie im Finder)")
+        case .cdText: String(localized: "Namen aus dem CD-Text")
+        case .musicBrainz: String(localized: "Namen von MusicBrainz")
+        case .volume: String(localized: "Namen von macOS (wie im Finder)")
         case .manual: String(localized: "Namen von Hand geändert")
         case nil: String(localized: "Keine Namen gefunden")
         }
@@ -215,9 +226,11 @@ private struct CDHeader: View {
 }
 
 /// Das Cover aus dem Cover Art Archive von MusicBrainz, quadratisch mit kleinem Radius; ohne Cover
-/// ein leeres Feld mit dem Symbol einer CD.
+/// ein leeres Feld mit dem Symbol einer CD. Ein Klick zeigt das Cover groß in einem Pop-up daneben.
 private struct CDCover: View {
+    @Environment(AppModel.self) private var model
     let image: NSImage?
+    @State private var isEnlarged = false
     static let size: CGFloat = 96
 
     var body: some View {
@@ -238,9 +251,76 @@ private struct CDCover: View {
         .frame(width: Self.size, height: Self.size)
         .clipShape(shape)
         .overlay(shape.strokeBorder(.separator))
-        .help(image == nil ? "" : String(localized: "Cover aus dem Cover Art Archive von MusicBrainz"))
+        .contentShape(shape)
+        .onTapGesture { enlarge() }
+        .pointerStyle(image == nil ? nil : PointerStyle.link)
+        .help(image == nil ? "" : String(localized: "Cover aus dem Cover Art Archive von MusicBrainz. Klicken zum Vergrößern."))
         .accessibilityElement()
         .accessibilityLabel(image == nil ? "Kein Cover" : "Cover")
+        .accessibilityAddTraits(image == nil ? [] : .isButton)
+        .accessibilityAction { enlarge() }
+        .popover(isPresented: $isEnlarged, arrowEdge: .trailing) {
+            CDCoverPopup()
+                .environment(model)
+        }
+        .onChange(of: image == nil) {
+            if image == nil { isEnlarged = false }
+        }
+        #if DEBUG
+        // Testhilfe für Bildschirmfotos: das große Cover ohne Mausklick öffnen und schließen.
+        .onReceive(DistributedNotificationCenter.default().publisher(for: Notification.Name("MacMiniDisc.debug.cdCover"))) { _ in
+            if isEnlarged { isEnlarged = false } else { enlarge() }
+        }
+        #endif
+    }
+
+    private func enlarge() {
+        guard image != nil else { return }
+        isEnlarged = true
+    }
+}
+
+/// Das Cover groß im Pop-up neben dem kleinen. Es zeigt sofort das Bild aus dem Kopf (500 Pixel)
+/// und tauscht es gegen die Fassung mit 1200 Pixeln, sobald die geladen ist. Ein Klick aufs Bild,
+/// Escape oder ein Klick daneben schließt es.
+struct CDCoverPopup: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    /// Längere Seite des Bildes im Pop-up, in Punkt.
+    static let side: CGFloat = 440
+
+    var body: some View {
+        let cd = model.cd
+        if let image = cd.largeCover ?? cd.cover {
+            let size = Self.fitting(image.size)
+            let shape = RoundedRectangle(cornerRadius: 4)
+            Image(nsImage: image)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: size.width, height: size.height)
+                .clipShape(shape)
+                .overlay(shape.strokeBorder(.separator))
+                .padding(10)
+                .contentShape(Rectangle())
+                .onTapGesture { dismiss() }
+                .accessibilityElement()
+                .accessibilityLabel(coverLabel(cd))
+                .task(id: cd.cover == nil) { await cd.loadLargeCover() }
+        }
+    }
+
+    /// „Cover: Nachtfahrt – Die Lichter“.
+    private func coverLabel(_ cd: AudioCDModel) -> String {
+        let title = [cd.album, cd.artist].filter { !$0.isEmpty }.joined(separator: " – ")
+        return title.isEmpty ? String(localized: "Cover") : String(localized: "Cover: \(title)")
+    }
+
+    /// Größe des Bildes im Pop-up: die längere Seite `side`, das Seitenverhältnis wie im Bild.
+    static func fitting(_ size: CGSize) -> CGSize {
+        guard size.width > 0, size.height > 0 else { return CGSize(width: side, height: side) }
+        let scale = side / max(size.width, size.height)
+        return CGSize(width: (size.width * scale).rounded(), height: (size.height * scale).rounded())
     }
 }
 

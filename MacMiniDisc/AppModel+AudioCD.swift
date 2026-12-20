@@ -180,6 +180,18 @@ extension AppModel {
         cdInsertions += 1
     }
 
+    /// macOS hat MacMiniDisc mit der CD geöffnet: beim Einlegen (Einstellung „Beim Einlegen einer
+    /// Audio-CD MacMiniDisc öffnen“) oder weil sie aufs Dock-Symbol gezogen wurde. Wie beim Einlegen
+    /// zeigt das die CD-Seite, außer während einer Übertragung; in die Warteschlange kommt nichts.
+    func cdOpened() {
+        cdInsertions += 1
+    }
+
+    /// „CD zeigen“ in den Details zur CD: die CD-Seite, auch während einer Übertragung.
+    func showCDPage() {
+        cdPageRequests += 1
+    }
+
     // MARK: - Platz
 
     /// Passen die gewählten Titel zusammen mit der Warteschlange auf die Disc?

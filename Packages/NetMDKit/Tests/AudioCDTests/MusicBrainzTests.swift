@@ -234,4 +234,30 @@ struct MusicBrainzClientTests {
         }
         #expect(!FileManager.default.fileExists(atPath: folder.appending(path: "\(other)-front-500.jpg").path(percentEncoded: false)))
     }
+
+    @Test("Cover groß: eigene Anfrage und eigene Datei, das kleine bleibt")
+    func largeCover() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "CoverArtTests-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [MusicBrainzStub.self]
+        let session = URLSession(configuration: configuration)
+        let small = try #require(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="))
+        // Zwei Pixel breit, damit sich die Bilder unterscheiden.
+        let large = try #require(Data(base64Encoded: "iVBORw0KGgoAAAANSUhEUgAAAAIAAAABCAYAAAD0In+KAAAADklEQVR4nGP4z8DwH4QBEfcD/ePF9e8AAAAASUVORK5CYII="))
+        #expect(CoverArtClient.isImage(large))
+        MusicBrainzStub.state.withLock { $0 = ([], [(200, small), (200, large)]) }
+        let client = CoverArtClient(session: session, cacheFolder: folder)
+        let some = "79f7a02d-e3e0-3f93-a2e5-8eb128171040"
+
+        #expect(try await client.frontCover(release: some) == small)
+        #expect(try await client.frontCover(release: some, size: .large) == large)
+        #expect(try await client.frontCover(release: some) == small)
+        #expect(try await client.frontCover(release: some, size: .large) == large)
+        #expect(MusicBrainzStub.state.withLock { $0.requests.map(\.url.absoluteString) } == [
+            "https://coverartarchive.org/release/\(some)/front-500",
+            "https://coverartarchive.org/release/\(some)/front-1200",
+        ])
+        #expect(FileManager.default.fileExists(atPath: folder.appending(path: "\(some)-front-1200.jpg").path(percentEncoded: false)))
+    }
 }

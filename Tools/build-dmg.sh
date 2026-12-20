@@ -10,7 +10,7 @@ BRANCH=$(git rev-parse --abbrev-ref HEAD)
 if [[ $BRANCH == main ]]; then
     APP=build/MacMiniDisc.app
 else
-    APP=build/MacMiniDisc-${BRANCH:t}.app
+    APP=build/${BRANCH:t}/MacMiniDisc.app
 fi
 VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' $APP/Contents/Info.plist)
 DMG=build/MacMiniDisc-$VERSION.dmg
