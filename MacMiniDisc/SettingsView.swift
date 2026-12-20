@@ -37,6 +37,11 @@ enum SettingsKey {
     static let musicBrainzContact = "musicBrainzContact"
     /// Aus dem Album einer Audio-CD den Disc-Titel (leere MiniDisc) oder eine Gruppe machen (Standard an).
     static let cdSetsDiscTitle = "cdSetsDiscTitle"
+    /// Was in macOS „Beim Einlegen einer Musik-CD“ galt, bevor MacMiniDisc sich eingetragen hat
+    /// (`CDAutoOpen`): `["value": …]`, leer, wenn nichts gesetzt war.
+    static let cdAutoOpenPrevious = "cdAutoOpenPrevious"
+    /// Die Kopie von MacMiniDisc, die MacMiniDisc dort eingetragen hat, als Pfad.
+    static let cdAutoOpenApp = "cdAutoOpenApp"
 }
 
 extension TrackTitleTemplate {
@@ -371,9 +376,9 @@ struct TransferSettings: View {
     }
 }
 
-/// Reiter „Audio-CD“: Auswerfen nach dem Einlesen, Disc-Titel bzw. Gruppe aus dem Album, Namen
-/// und Cover von MusicBrainz mit der Kontaktadresse. Ein eigener Reiter, denn im Reiter
-/// „Übertragen“ wäre das Fenster zu hoch.
+/// Reiter „Audio-CD“: MacMiniDisc beim Einlegen öffnen, Auswerfen nach dem Einlesen, Disc-Titel
+/// bzw. Gruppe aus dem Album, Namen und Cover von MusicBrainz mit der Kontaktadresse. Ein eigener
+/// Reiter, denn im Reiter „Übertragen“ wäre das Fenster zu hoch.
 struct AudioCDSettings: View {
     @AppStorage(SettingsKey.cdEjectAfterImport) private var cdEjectAfterImport = false
     @AppStorage(SettingsKey.cdLookUpMusicBrainz) private var cdLookUpMusicBrainz = true
@@ -383,6 +388,7 @@ struct AudioCDSettings: View {
     var body: some View {
         SettingsPane {
             Section {
+                CDAutoOpenRows()
                 Toggle("Nach dem Einlesen auswerfen", isOn: $cdEjectAfterImport)
                 Toggle("Disc-Titel bzw. Gruppe aus dem Album setzen", isOn: $cdSetsDiscTitle)
             } header: {
@@ -408,6 +414,49 @@ struct AudioCDSettings: View {
             }
             .themedRowBackground()
         }
+    }
+}
+
+/// „Beim Einlegen einer Audio-CD MacMiniDisc öffnen“, darunter was macOS gerade beim Einlegen tut
+/// bzw. was Ausschalten wiederherstellt. Die Einstellung selbst gehört zu macOS (Systemeinstellungen
+/// > CDs & DVDs); `CDAutoOpen` ändert sie dort. Öffnet macOS eine andere Kopie von MacMiniDisc,
+/// kommt eine Zeile mit „Diese Kopie nehmen“ dazu. Ohne eigenen Abschnitt: Der Reiter bliebe
+/// sonst nicht kompakt.
+private struct CDAutoOpenRows: View {
+    private let autoOpen = CDAutoOpen.shared
+
+    var body: some View {
+        Toggle(isOn: Binding {
+            autoOpen.isOn
+        } set: { isOn in
+            if isOn { autoOpen.enable() } else { autoOpen.disable() }
+        }) {
+            Text("Beim Einlegen einer Audio-CD MacMiniDisc öffnen")
+            Text(subtitle)
+        }
+        .help("Ändert in macOS die Einstellung „Beim Einlegen einer Musik-CD“ unter Systemeinstellungen > CDs & DVDs. Ausschalten stellt wieder her, was vorher galt.")
+        .onAppear { autoOpen.refresh() }
+        if let other = autoOpen.otherCopy {
+            HStack {
+                Text("macOS öffnet eine andere Kopie: \(CDInsertAction.appName(other))")
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                    .foregroundStyle(.readableSecondary)
+                    .help(other.path(percentEncoded: false))
+                Spacer()
+                Button("Diese Kopie nehmen") { autoOpen.enable() }
+                    .help("Beim Einlegen diese Kopie von MacMiniDisc öffnen: \(autoOpen.app.path(percentEncoded: false))")
+            }
+            .font(.callout)
+        }
+    }
+
+    /// Ausgeschaltet, was macOS jetzt tut; eingeschaltet, was Ausschalten wiederherstellt.
+    private var subtitle: String {
+        if autoOpen.isOn {
+            return String(localized: "Ausschalten stellt „\(autoOpen.restoredAction.label)“ wieder her.")
+        }
+        return String(localized: "Jetzt in macOS: „\(autoOpen.action.label)“")
     }
 }
 

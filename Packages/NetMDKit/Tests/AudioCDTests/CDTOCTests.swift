@@ -135,6 +135,28 @@ struct CDVolumeTests {
         ]) == nil)
     }
 
+    @Test("Laufwerk aus Hersteller und Modell, Leerzeichen am Rand weg")
+    func driveName() {
+        let url = URL(filePath: "/Volumes/Pornography")
+        var audio: [CFString: Any] = [
+            "DAVolumeKind" as CFString: "cddafs", "DAVolumePath" as CFString: url, "DAVolumeName" as CFString: "Pornography",
+            "DADeviceVendor" as CFString: "Apple   ", "DADeviceModel" as CFString: " SuperDrive ",
+        ]
+        #expect(CDMonitor.volume(bsdName: "disk4", description: audio)?.drive == "Apple SuperDrive")
+        audio["DADeviceVendor" as CFString] = "   "
+        #expect(CDMonitor.volume(bsdName: "disk4", description: audio)?.drive == "SuperDrive")
+        audio["DADeviceModel" as CFString] = nil
+        #expect(CDMonitor.volume(bsdName: "disk4", description: audio)?.drive == nil)
+    }
+
+    @Test("Nur der oberste Ordner einer eingebundenen Audio-CD gilt als CD")
+    func audioCDRoot() throws {
+        #expect(!CDVolume.isAudioCDRoot(URL(filePath: "/")))
+        #expect(!CDVolume.isAudioCDRoot(FileManager.default.temporaryDirectory))
+        #expect(!CDVolume.isAudioCDRoot(try #require(URL(string: "https://example.org/"))))
+        #expect(!CDVolume.isAudioCDRoot(URL(filePath: "/Volumes/gibt es nicht")))
+    }
+
     @Test("Verweigert macOS den Zugriff auf die CD, heißt der Fehler so")
     func accessDenied() throws {
         let denied = NSError(domain: NSCocoaErrorDomain, code: NSFileReadNoPermissionError)

@@ -4,6 +4,10 @@ import SwiftUI
 struct ContentView: View {
     @Environment(AppModel.self) private var model
     @State private var sidebarSelection: SidebarItem = .disc
+    /// Breite der Detailspalte und des Player-Elements links in der Symbolleiste: Daraus folgt, ob
+    /// „Übertragen“ mit Text noch Platz hat (`isTransferCompact`).
+    @State private var detailWidth: CGFloat = .infinity
+    @State private var titleWidth: CGFloat = 0
 
     var body: some View {
         @Bindable var model = model
@@ -26,6 +30,7 @@ struct ContentView: View {
                 }
             }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
                 .themedBackground(.window)
                 .themedToolbarBackground()
                 .overlay(alignment: .bottom) {
@@ -75,6 +80,9 @@ struct ContentView: View {
         }
         .onChange(of: model.cdDropRequests) {
             sidebarSelection = .cd
+        }
+        .onChange(of: model.cdPageRequests) {
+            if model.cd.isPresent { sidebarSelection = .cd }
         }
         .onChange(of: model.cd.isPresent) {
             if !model.cd.isPresent && sidebarSelection == .cd { sidebarSelection = .disc }
@@ -138,6 +146,16 @@ struct ContentView: View {
         }
     }
 
+    /// Platz rechts in der Symbolleiste für „Übertragen“ mit Text, den Modus und die Glasgruppe, samt
+    /// Rand und Mindestabstand zum Player-Element. Gemessen mit „Übertragen“; „Transfer“ ist kürzer.
+    static let wideTrailingWidth: CGFloat = 310
+
+    /// Ob „Übertragen“ nur sein Symbol zeigt: wenn die Detailspalte neben Player und Audio-CD für den
+    /// Text nicht reicht. Sonst rückt macOS die Glasgruppe ganz rechts ins Überlaufmenü.
+    static func isTransferCompact(detailWidth: CGFloat, titleWidth: CGFloat) -> Bool {
+        detailWidth < titleWidth + wideTrailingWidth
+    }
+
     // Links der Player mit seiner Statusanzeige. Ganz rechts die Glasgruppe mit Neu einlesen,
     // Finalisieren und Hinzufügen; davor Übertragen und Modus im technischen Look (ToolbarStyle)
     // ohne Glas.
@@ -145,6 +163,7 @@ struct ContentView: View {
     private var toolbarItems: some ToolbarContent {
         ToolbarItem(placement: .navigation) {
             DeviceTitle()
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { titleWidth = $0 }
         }
         .sharedBackgroundVisibility(.hidden)
         // Wird zum flexiblen Abstand der Symbolleiste. `ToolbarSpacer(.flexible)` schiebt ohne
@@ -157,8 +176,13 @@ struct ContentView: View {
         ToolbarItem {
             HStack(spacing: 6) {
                 if model.transferState != .nothingWaiting {
-                    TransferButton(compact: true)
-                        .labelStyle(.titleAndIcon)
+                    if Self.isTransferCompact(detailWidth: detailWidth, titleWidth: titleWidth) {
+                        TransferButton(compact: true)
+                            .labelStyle(.iconOnly)
+                    } else {
+                        TransferButton(compact: true)
+                            .labelStyle(.titleAndIcon)
+                    }
                 }
                 RecordingModePicker()
             }

@@ -11,11 +11,22 @@ public struct CDVolume: Sendable, Equatable, Hashable {
     public var url: URL
     /// Name des Volumes (meist der Albumname, sonst „Audio CD“).
     public var name: String
+    /// Hersteller und Modell des Laufwerks, z. B. „Apple SuperDrive“; `nil`, wenn unbekannt.
+    public var drive: String?
 
-    public init(bsdName: String, url: URL, name: String) {
+    public init(bsdName: String, url: URL, name: String, drive: String? = nil) {
         self.bsdName = bsdName
         self.url = url
         self.name = name
+        self.drive = drive
+    }
+
+    /// `url` ist der oberste Ordner einer eingebundenen Audio-CD (Volume vom Typ „cddafs“), etwa
+    /// `/Volumes/Audio CD`. So öffnet macOS eine App, die beim Einlegen einer Musik-CD starten soll.
+    public static func isAudioCDRoot(_ url: URL) -> Bool {
+        guard url.isFileURL,
+              let values = try? url.resourceValues(forKeys: [.isVolumeKey, .volumeTypeNameKey]) else { return false }
+        return values.isVolume == true && values.volumeTypeName == "cddafs"
     }
 }
 

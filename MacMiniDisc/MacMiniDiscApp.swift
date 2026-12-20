@@ -1,3 +1,4 @@
+import AudioCD
 import SwiftUI
 
 @main
@@ -136,7 +137,7 @@ enum AppEnvironment {
 /// „Abbrechen“) und beendet dann wie gewohnt.
 ///
 /// Dateien, die mit MacMiniDisc geöffnet werden („Öffnen mit“, `open -a`), kommen in die
-/// Upload-Warteschlange.
+/// Upload-Warteschlange. Eine ganze Audio-CD zeigt nur die CD-Seite.
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Für die Einstellungen („Jetzt neu starten“).
     @MainActor static weak var shared: AppDelegate?
@@ -197,7 +198,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     @MainActor
     func application(_ application: NSApplication, open urls: [URL]) {
-        model?.addFiles(urls.filter(\.isFileURL))
+        let files = urls.filter(\.isFileURL)
+        // Öffnet macOS MacMiniDisc beim Einlegen einer Musik-CD, kann die CD als Dokument dabei
+        // sein. Sie soll dann nicht gleich ganz in die Warteschlange, auch nicht, wenn die App sie
+        // noch nicht kennt (gerade gestartet); die CD-Seite zeigt sie.
+        let cds = files.filter(CDVolume.isAudioCDRoot)
+        if !cds.isEmpty {
+            appLog.info("Mit der Audio-CD geöffnet: \(cds.map { $0.path(percentEncoded: false) }, privacy: .public)")
+            model?.cdOpened()
+        }
+        model?.addFiles(files.filter { !CDVolume.isAudioCDRoot($0) })
     }
 
     @MainActor
