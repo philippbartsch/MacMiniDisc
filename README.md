@@ -6,7 +6,7 @@ A native macOS app (Swift, SwiftUI) for NetMD MiniDisc players over USB. It is b
 
 ## Download
 
-Get the DMG from [Releases](../../releases/latest), open it and drag MacMiniDisc onto Applications. You need macOS 26 and a NetMD player with USB. For audio CDs you also need a CD drive connected to the Mac.
+Get the DMG from [Releases](../../releases/latest), open it and drag MacMiniDisc onto Applications. You need macOS 26 and a NetMD player with USB. For audio CDs you also need a CD drive connected to the Mac. What changed in each version is in [CHANGELOG.md](CHANGELOG.md).
 
 The app is ad-hoc signed and **not notarized** by Apple, so macOS blocks it the first time. To open it anyway, try to open it once, then click “Open Anyway” in System Settings › Privacy & Security. Or run this in Terminal:
 
