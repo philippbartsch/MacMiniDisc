@@ -79,7 +79,8 @@ struct TrackPlayButton: View {
 }
 
 /// Mini-Player unten in der Seitenleiste: das Punktmatrix-Display (oder, wenn es aus ist, Titel
-/// und Zeit als Text), darunter Zurück, Abspielen oder Pause, Stopp und Weiter. Die Zeit kommt
+/// und Zeit als Text), darunter Zurück, Abspielen oder Pause, Stopp und Weiter, bei der Audio-CD
+/// in derselben Zeile auch die Lautstärke. Die Zeit kommt
 /// aus der Statusabfrage, die während der Wiedergabe jede Sekunde läuft und während einer
 /// Übertragung ruht.
 ///
@@ -184,38 +185,70 @@ struct MiniPlayer: View {
         .contentShape(Rectangle())
     }
 
+    /// Zurück, Abspielen oder Pause, Stopp und Weiter, links; bei der Audio-CD folgt in derselben
+    /// Zeile die Lautstärke. Knöpfe und Abstände sind bei beiden Quellen gleich und Abspielen und
+    /// Pause gleich breit: Beim Wechsel der Quelle oder zwischen Abspielen und Pause springt nichts,
+    /// weder das Display in der Höhe noch ein Knopf zur Seite.
     private var controls: some View {
-        HStack(spacing: 18) {
-            Button { model.transport(.previous) } label: {
-                Label("Vorheriger Titel", systemImage: "backward.end.fill")
-            }
-            .help("Vorheriger Titel (⌥⌘←)")
-
-            Button { model.transportToggle() } label: {
-                if model.sourceIsPlaying {
-                    Label("Pause", systemImage: "pause.fill")
-                } else {
-                    Label("Abspielen", systemImage: "play.fill")
+        // Nur für die CD: Die Lautstärke der MiniDisc lässt sich über USB nicht einstellen.
+        let isCD = model.playbackSource == .cd
+        return HStack(spacing: 12) {
+            Group {
+                Button { model.transport(.previous) } label: {
+                    Label("Vorheriger Titel", systemImage: "backward.end.fill")
                 }
-            }
-            .font(.title2)
-            .help(playHelp)
+                .help("Vorheriger Titel (⌥⌘←)")
 
-            Button { model.transport(.stop) } label: {
-                Label("Stopp", systemImage: "stop.fill")
-            }
-            .help("Stopp (⌘.)")
+                Button { model.transportToggle() } label: {
+                    Group {
+                        if model.sourceIsPlaying {
+                            Label("Pause", systemImage: "pause.fill")
+                        } else {
+                            Label("Abspielen", systemImage: "play.fill")
+                        }
+                    }
+                    // Feste Breite: Das Pause-Symbol ist schmaler als das Abspielsymbol.
+                    .frame(width: 22)
+                }
+                .font(.title2)
+                .help(playHelp)
 
-            Button { model.transport(.next) } label: {
-                Label("Nächster Titel", systemImage: "forward.end.fill")
+                Button { model.transport(.stop) } label: {
+                    Label("Stopp", systemImage: "stop.fill")
+                }
+                .help("Stopp (⌘.)")
+
+                Button { model.transport(.next) } label: {
+                    Label("Nächster Titel", systemImage: "forward.end.fill")
+                }
+                .help("Nächster Titel (⌥⌘→)")
             }
-            .help("Nächster Titel (⌥⌘→)")
+            .labelStyle(.iconOnly)
+            .buttonStyle(.borderless)
+            .font(.title3)
+            .disabled(!model.canControlSource)
+            if isCD {
+                volumeControl
+            }
         }
-        .labelStyle(.iconOnly)
-        .buttonStyle(.borderless)
-        .font(.title3)
-        .frame(maxWidth: .infinity)
-        .disabled(!model.canControlSource)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
+    /// Lautstärke der Audio-CD, die über den Mac spielt, rechts neben den Knöpfen. Die MiniDisc
+    /// spielt im Player, ihre Lautstärke lässt sich über USB nicht einstellen (NetMD kennt keinen
+    /// Befehl dafür); ist sie die Quelle, fehlt der Regler ganz.
+    private var volumeControl: some View {
+        let player = model.cd.player
+        return HStack(spacing: 4) {
+            Image(systemName: "speaker.wave.2.fill")
+                .font(.caption2)
+                .foregroundStyle(.readableSecondary)
+                .accessibilityHidden(true)
+            VolumeSlider(value: Binding { player.volume } set: { player.volume = CDPlayer.clamped($0) })
+                .accessibilityLabel("Wiedergabelautstärke")
+                .accessibilityValue(Text(player.volume, format: .percent.precision(.fractionLength(0))))
+        }
+        .help("Lautstärke der Audio-CD")
     }
 
     /// Die Leertaste wirkt nur in der Titeltabelle der MiniDisc.
@@ -252,5 +285,102 @@ struct MiniPlayer: View {
             isPaused: model.deviceStatus?.state == .paused,
             hasDisc: model.disc != nil
         )
+    }
+}
+
+/// Lautstärkeregler von 0 bis 1 mit gedämpftem Knopf. Der Knopf des System-Reglers ist im
+/// Dunkelmodus reinweiß und sticht neben den grauen Knöpfen des Mini-Players hervor; hier hat er
+/// im Dunkelmodus deren Grau, im hellen Modus bleibt er weiß mit feinem Rand. Dahinter steckt ein
+/// gewöhnlicher `NSSlider`: Bedienung, erster Klick ins inaktive Fenster und VoiceOver bleiben wie
+/// beim System-Regler, nur das Zeichnen übernimmt `MutedSliderCell`.
+private struct VolumeSlider: NSViewRepresentable {
+    @Binding var value: Double
+
+    func makeNSView(context: Context) -> NSSlider {
+        let slider = MutedSlider(frame: .zero)
+        slider.minValue = 0
+        slider.maxValue = 1
+        slider.doubleValue = value
+        slider.isContinuous = true
+        slider.controlSize = .mini
+        slider.target = context.coordinator
+        slider.action = #selector(Coordinator.changed(_:))
+        slider.setContentHuggingPriority(.defaultLow, for: .horizontal)
+        slider.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        slider.setAccessibilityLabel(String(localized: "Wiedergabelautstärke"))
+        return slider
+    }
+
+    func updateNSView(_ slider: NSSlider, context: Context) {
+        context.coordinator.value = $value
+        if slider.doubleValue != value {
+            slider.doubleValue = value
+        }
+    }
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(value: $value)
+    }
+
+    @MainActor final class Coordinator: NSObject {
+        var value: Binding<Double>
+
+        init(value: Binding<Double>) {
+            self.value = value
+        }
+
+        @objc func changed(_ sender: NSSlider) {
+            value.wrappedValue = sender.doubleValue
+        }
+    }
+}
+
+private final class MutedSlider: NSSlider {
+    override class var cellClass: AnyClass? {
+        get { MutedSliderCell.self }
+        set {}
+    }
+}
+
+/// Zeichnet Spur und Knopf selbst: eine schmale Spur, links vom Knopf heller, und einen runden
+/// Knopf, im Dunkelmodus im Grau der Knöpfe daneben.
+private final class MutedSliderCell: NSSliderCell {
+    private static let knobDiameter: CGFloat = 10
+    private static let trackHeight: CGFloat = 3
+
+    private var isDark: Bool {
+        (controlView?.effectiveAppearance ?? NSAppearance.currentDrawing())
+            .bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
+    }
+
+    override func drawBar(inside rect: NSRect, flipped: Bool) {
+        let track = NSRect(x: rect.minX, y: rect.midY - Self.trackHeight / 2, width: rect.width, height: Self.trackHeight)
+        let radius = Self.trackHeight / 2
+        let base: NSColor = isDark ? .white : .black
+        base.withAlphaComponent(0.15).setFill()
+        NSBezierPath(roundedRect: track, xRadius: radius, yRadius: radius).fill()
+        let knob = knobRect(flipped: flipped)
+        var filled = track
+        filled.size.width = max(knob.midX - track.minX, 0)
+        base.withAlphaComponent(0.3).setFill()
+        NSBezierPath(roundedRect: filled, xRadius: radius, yRadius: radius).fill()
+    }
+
+    override func drawKnob(_ knobRect: NSRect) {
+        let d = Self.knobDiameter
+        let circle = NSRect(x: knobRect.midX - d / 2, y: knobRect.midY - d / 2, width: d, height: d)
+        let path = NSBezierPath(ovalIn: circle.insetBy(dx: 0.25, dy: 0.25))
+        NSGraphicsContext.saveGraphicsState()
+        let shadow = NSShadow()
+        shadow.shadowColor = NSColor.black.withAlphaComponent(0.2)
+        shadow.shadowBlurRadius = 1
+        shadow.shadowOffset = NSSize(width: 0, height: -0.5)
+        shadow.set()
+        (isDark ? NSColor(white: 0.68, alpha: 1) : NSColor.white).setFill()
+        path.fill()
+        NSGraphicsContext.restoreGraphicsState()
+        NSColor.black.withAlphaComponent(isDark ? 0.35 : 0.15).setStroke()
+        path.lineWidth = 0.5
+        path.stroke()
     }
 }

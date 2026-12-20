@@ -190,7 +190,7 @@ struct MatrixDisplayContent: Equatable {
         var content = MatrixDisplayContent()
         switch input.player {
         case .none:
-            content.spoken = String(localized: "Kein Gerät")
+            content.spoken = String(localized: "Kein MD-Gerät")
             return content
         case .connecting:
             content.line1Left = "CONNECTING"

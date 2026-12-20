@@ -29,27 +29,27 @@ struct PlayerStatusTests {
         #expect(AppModel.menuName(of: c, among: [a, b, c]) == "Sharp IM-DR410")
     }
 
-    @Test("Titel oben links: nur der Player, ohne Player „Kein Gerät“")
+    @Test("Titel oben links: nur der Player, ohne Player „Kein MD-Gerät“")
     func titles() {
         #expect(ToolbarTitle.title(deviceName: "Sony MZ-N707") == "Sony MZ-N707")
         #expect(ToolbarTitle.title(deviceName: "Sony MZ-N707 (2)") == "Sony MZ-N707 (2)")
-        #expect(ToolbarTitle.title(deviceName: nil) == "Kein Gerät")
+        #expect(ToolbarTitle.title(deviceName: nil) == "Kein MD-Gerät")
     }
 
     @Test("Zustand in Worten für Hilfe und Bedienungshilfen")
     func statusLabels() {
         #expect(PlayerLink.ready(state: "Bereit").label == "Bereit")
-        #expect(PlayerLink.none.label == "Kein Gerät")
+        #expect(PlayerLink.none.label == "Kein MD-Gerät")
         #expect(PlayerLink.busy.label == "Belegt")
         #expect(PlayerLink.transferring.label == "Überträgt …")
     }
 
-    @Test("Status für Hilfe und Bedienungshilfen: Player und Zustand, ohne Player „Kein Gerät“")
+    @Test("Status für Hilfe und Bedienungshilfen: Player und Zustand, ohne Player „Kein MD-Gerät“")
     func statusTexts() {
         #expect(ToolbarTitle.status(deviceName: "Sony MZ-N707", link: .ready(state: "Bereit")) == "Sony MZ-N707 · Bereit")
         #expect(ToolbarTitle.status(deviceName: "Sony MZ-N707", link: .busy) == "Sony MZ-N707 · Belegt")
         #expect(ToolbarTitle.status(deviceName: "Sony MZ-N707", link: .transferring) == "Sony MZ-N707 · Überträgt …")
         #expect(ToolbarTitle.status(deviceName: "Sony MZ-N707", link: .connecting) == "Sony MZ-N707 · Verbinde …")
-        #expect(ToolbarTitle.status(deviceName: nil, link: .none) == "Kein Gerät")
+        #expect(ToolbarTitle.status(deviceName: nil, link: .none) == "Kein MD-Gerät")
     }
 }

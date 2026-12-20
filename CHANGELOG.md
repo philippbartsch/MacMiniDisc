@@ -4,8 +4,16 @@ Notable changes to MacMiniDisc, newest first. Every merge of a feature branch in
 
 ## Unreleased
 
+### Added
+
+- Volume slider in the Mini Player for audio CD playback, in the same row as the buttons. MacMiniDisc remembers the setting. The slider only appears for the audio CD: the MiniDisc plays through the player's own output, and NetMD has no volume command, so its volume is set with the VOL buttons on the player.
+- The queue can be filled without a connected player or an inserted disc: drag files into the window, choose Add Tracks (⌘O), or add tracks from an audio CD. Transfer stays unavailable until a recordable disc is ready, and the queue says what is missing.
+
 ### Changed
 
+- “No Device” is now “No MD Device” when no MiniDisc player is connected.
+- The Mini Player's buttons are left-aligned and keep their place when switching between MiniDisc and CD, so neither the buttons nor the display move.
+- The sidebar heading “In the CD Drive” shows a CD instead of a drive.
 - The version number is set in one place, `Config/Version.xcconfig`, instead of four times in the Xcode project.
 - Added this changelog.
 

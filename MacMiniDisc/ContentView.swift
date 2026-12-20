@@ -216,13 +216,12 @@ struct RefreshButton: View {
     }
 }
 
-/// „Titel hinzufügen“, ganz rechts in der Glasgruppe. Blau hervorgehoben, sobald eine
-/// beschreibbare Disc eingelegt ist und Titel hinzukommen können.
+/// „Titel hinzufügen“, ganz rechts in der Glasgruppe, immer blau hervorgehoben: Titel lassen
+/// sich jederzeit in die Warteschlange legen, auch ohne Player oder Disc.
 struct AddButton: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let canAdd = model.canUpload || ToolbarDemo.isOn
         Button {
             model.requestImport()
         } label: {
@@ -231,18 +230,13 @@ struct AddButton: View {
             } icon: {
                 // Eigener blauer Kreis statt `.glassProminent`: Der würde das Plus aus der Glasgruppe
                 // lösen und als eigene Kapsel daneben stellen.
-                if canAdd {
-                    Image(systemName: "plus")
-                        .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(.white)
-                        .frame(width: 26, height: 26)
-                        .background(Circle().fill(.blue))
-                } else {
-                    Image(systemName: "plus")
-                }
+                Image(systemName: "plus")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 26, height: 26)
+                    .background(Circle().fill(.blue))
             }
         }
-        .disabled(!canAdd)
         .help("Audiodateien oder Ordner in \(model.uploads.mode.label) hinzufügen (⌘O). Dateien lassen sich auch ins Fenster ziehen.")
     }
 }
@@ -299,8 +293,13 @@ struct DetailView: View {
     var body: some View {
         if SidebarDemo.isOn {
             ConnectedView(filter: filter)
+        } else if case .connected = model.connection {
+            ConnectedView(filter: filter)
         } else {
+            // Ohne Player kommen hierher gezogene Titel in die Warteschlange.
             connectionView
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .modifier(QueueDropTarget())
         }
     }
 
@@ -309,9 +308,9 @@ struct DetailView: View {
         switch model.connection {
         case .idle:
             ContentUnavailableView(
-                "Kein Gerät",
+                "Kein MD-Gerät",
                 systemImage: "cable.connector",
-                description: Text("Schließe einen NetMD-Player per USB an. MacMiniDisc verbindet sich dann von selbst.")
+                description: Text("Schließe einen NetMD-Player per USB an. MacMiniDisc verbindet sich dann von selbst. Titel kannst du schon jetzt in die Warteschlange legen.")
             )
         case .connecting:
             ProgressView("Verbinde …")
@@ -335,33 +334,41 @@ private struct ConnectedView: View {
         if let disc = model.disc {
             DiscView(disc: disc, content: model.content, filter: filter)
         } else {
-            switch model.content {
-            case .noDisc:
-                ContentUnavailableView(
-                    "Keine Disc eingelegt",
-                    systemImage: "opticaldisc",
-                    description: Text("Lege eine MiniDisc ein. Sie wird automatisch eingelesen.")
-                )
-            case .failed(let problem):
-                ProblemView(problem: problem, heading: String(localized: "Disc konnte nicht gelesen werden")) {
-                    Button("Erneut einlesen") { model.refresh() }
-                        .buttonStyle(.borderedProminent)
-                    if problem.offersReconnect {
-                        Button("Erneut verbinden") { model.reconnect() }
-                    }
+            // Ohne Disc kommen hierher gezogene Titel in die Warteschlange.
+            noDiscView
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .modifier(QueueDropTarget())
+        }
+    }
+
+    @ViewBuilder
+    private var noDiscView: some View {
+        switch model.content {
+        case .noDisc:
+            ContentUnavailableView(
+                "Keine Disc eingelegt",
+                systemImage: "opticaldisc",
+                description: Text("Lege eine MiniDisc ein. Sie wird automatisch eingelesen. Titel kannst du schon jetzt in die Warteschlange legen.")
+            )
+        case .failed(let problem):
+            ProblemView(problem: problem, heading: String(localized: "Disc konnte nicht gelesen werden")) {
+                Button("Erneut einlesen") { model.refresh() }
+                    .buttonStyle(.borderedProminent)
+                if problem.offersReconnect {
+                    Button("Erneut verbinden") { model.reconnect() }
                 }
-            case .loading(let done, let total):
-                if total > 0 {
-                    ProgressView(value: Double(done), total: Double(total)) {
-                        Text(loadingText(done: done, total: total))
-                    }
-                    .frame(maxWidth: 280)
-                } else {
-                    ProgressView(loadingText(done: done, total: total))
-                }
-            case .unknown, .loaded:
-                ProgressView()
             }
+        case .loading(let done, let total):
+            if total > 0 {
+                ProgressView(value: Double(done), total: Double(total)) {
+                    Text(loadingText(done: done, total: total))
+                }
+                .frame(maxWidth: 280)
+            } else {
+                ProgressView(loadingText(done: done, total: total))
+            }
+        case .unknown, .loaded:
+            ProgressView()
         }
     }
 }

@@ -16,8 +16,8 @@ xattr -dr com.apple.quarantine /Applications/MacMiniDisc.app
 
 ## Features
 
-- Transfer audio files in SP, LP2 or LP4 (ATRAC3). Drag them in from the Finder or the Music app. The queue encodes LP tracks ahead of time, checks the free space and can even out the loudness.
-- Copy audio CDs from a drive on the Mac, with track names from CD-Text or [MusicBrainz](https://musicbrainz.org) and cover art from the Cover Art Archive.
+- Transfer audio files in SP, LP2 or LP4 (ATRAC3). Drag them in from the Finder or the Music app. The queue fills even without a player connected, encodes LP tracks ahead of time, checks the free space and can even out the loudness.
+- Copy audio CDs from a drive on the Mac, with track names from CD-Text or [MusicBrainz](https://musicbrainz.org) and cover art from the Cover Art Archive. Play them through the Mac with their own volume slider.
 - Edit the disc: rename the disc and tracks (also full-width), move, group and delete tracks, control playback, undo.
 - German and English interface, light and dark appearance.
 
@@ -27,6 +27,7 @@ xattr -dr com.apple.quarantine /Applications/MacMiniDisc.app
 - Tested with a Sony MZ-N707. The app recognizes the other NetMD players from the netmd-js device list, but they are untested.
 - A player can only be used by one program at a time, so close Web MiniDisc in the browser first.
 - With LP tracks on the disc, the usage bar shows more than is actually used.
+- NetMD has no volume command: the MiniDisc plays through the player, and its volume is set there.
 - If something goes wrong, Help › Copy Error Report puts the details on the clipboard.
 
 ## Building

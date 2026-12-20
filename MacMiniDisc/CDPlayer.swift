@@ -9,6 +9,9 @@ import Observation
 ///
 /// Während des Einlesens und vor dem Auswerfen hält `AudioCDModel` die Wiedergabe an: Das
 /// Laufwerk kann nicht zwei Stellen zugleich lesen, und offene Dateien verhindern das Auswerfen.
+///
+/// Die Lautstärke regelt der Regler im Mini-Player, den es nur für die CD gibt: Die MiniDisc
+/// spielt im Player, und NetMD kennt keinen Befehl für ihre Lautstärke.
 @MainActor
 @Observable
 final class CDPlayer {
@@ -22,6 +25,15 @@ final class CDPlayer {
     /// Sekunden im Titel, zweimal pro Sekunde nachgeführt.
     private(set) var elapsed: Double = 0
 
+    /// Lautstärke, wie der Regler sie zeigt (0…1); die App merkt sie sich. Abgespielt wird mit
+    /// `gain(for:)`.
+    var volume: Double {
+        didSet {
+            defaults.set(Self.clamped(volume), forKey: SettingsKey.cdVolume)
+            player?.volume = Float(Self.gain(for: volume))
+        }
+    }
+
     /// Spielt oder ist pausiert.
     var isActive: Bool { state != .stopped }
     var hasTracks: Bool { !numbers.isEmpty }
@@ -33,6 +45,28 @@ final class CDPlayer {
     @ObservationIgnored private var itemNumbers: [ObjectIdentifier: Int] = [:]
     @ObservationIgnored private var timeObserver: Any?
     @ObservationIgnored private var endObserver: (any NSObjectProtocol)?
+    /// Wo die Lautstärke liegt; Tests nehmen eigene Einstellungen.
+    @ObservationIgnored private let defaults: UserDefaults
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        volume = Self.clamped(defaults.object(forKey: SettingsKey.cdVolume) as? Double ?? 1)
+    }
+
+    /// Verstärkung für `AVPlayer.volume` zur Stellung des Reglers: quadratisch, damit der Regler
+    /// über seinen ganzen Weg ähnlich gleichmäßig lauter wird, wie das Ohr es hört. Die Mitte
+    /// ist etwa 12 dB leiser als ganz rechts.
+    nonisolated static func gain(for level: Double) -> Double {
+        let level = clamped(level)
+        return level * level
+    }
+
+    nonisolated static func clamped(_ level: Double) -> Double {
+        level.isFinite ? min(max(level, 0), 1) : 1
+    }
+
+    /// Die Verstärkung, mit der der Mac gerade spielt; `nil`, bevor zum ersten Mal etwas spielte.
+    var appliedGain: Float? { player?.volume }
 
     /// Die Titel der eingelegten CD (Nummer → Datei); leer ohne CD. Hält die Wiedergabe an.
     func load(_ files: [Int: URL]) {
@@ -123,6 +157,7 @@ final class CDPlayer {
     private func makePlayer() -> AVQueuePlayer {
         if let player { return player }
         let player = AVQueuePlayer()
+        player.volume = Float(Self.gain(for: volume))
         #if DEBUG
         // Testhilfe: Eine zweite Instanz neben der laufenden App spielt stumm (`-cdPlayerMuted YES`).
         player.isMuted = UserDefaults.standard.bool(forKey: "cdPlayerMuted")

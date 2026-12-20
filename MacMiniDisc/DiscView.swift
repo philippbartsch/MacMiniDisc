@@ -18,8 +18,6 @@ struct DiscView: View {
     @State private var editingRow: DiscRow.ID?
     @State private var draft = ""
     @FocusState private var editorFocused: Bool
-    /// Dateien aus dem Finder oder Titel aus der Musik-App werden gerade über das Fenster gezogen.
-    @State private var isDropTargeted = false
     /// Höhe von Disc-Kopf, Tabelle und Übertragungsleiste zusammen.
     @State private var areaHeight: CGFloat = 0
     /// Breite, Reihenfolge und Sichtbarkeit der Spalten; die App merkt sie sich.
@@ -166,16 +164,8 @@ struct DiscView: View {
             }
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { areaHeight = $0 }
-        .onDrop(of: AudioDrop.acceptedTypes, isTargeted: $isDropTargeted) { providers in
-            guard model.canUpload else { return false }
-            model.addDrop(providers)
-            return true
-        }
-        .overlay {
-            if isDropTargeted {
-                DropHighlight(canDrop: model.canUpload, mode: model.uploads.mode)
-            }
-        }
+        // Auch auf eine schreibgeschützte Disc gezogene Titel kommen in die Warteschlange.
+        .modifier(QueueDropTarget())
         .onChange(of: editorFocused) { _, focused in
             // Wie im Finder: Klick woandershin übernimmt den neuen Titel.
             if !focused, editingRow != nil { commitInlineEdit() }
