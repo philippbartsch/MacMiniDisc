@@ -78,6 +78,16 @@ struct UploadQueueView: View {
                     .padding(.bottom, 8)
             }
 
+            // Ohne Player oder beschreibbare Disc warten die Titel; „Übertragen“ ist dann aus.
+            if !uploads.heldItems.isEmpty, let blocked = model.transferBlockedHelp {
+                Label(blocked, systemImage: "info.circle")
+                    .font(.callout)
+                    .foregroundStyle(.readableSecondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 8)
+            }
+
             ScrollView {
                 LazyVStack(spacing: 0) {
                     ForEach(uploads.items) { item in
@@ -392,8 +402,8 @@ struct TransferButton: View {
         if case .doesNotFit(_, _, let message) = model.transferState {
             return String(localized: "Passt nicht auf die Disc. \(message)")
         }
-        if !model.canUpload {
-            return model.editingBlockedReason ?? String(localized: "Es ist keine beschreibbare Disc eingelegt.")
+        if let blocked = model.transferBlockedHelp {
+            return blocked
         }
         return model.uploads.isRunning
             ? String(localized: "Hängt die wartenden Titel an die laufende Übertragung an (⌘↩).")
@@ -470,21 +480,20 @@ struct RecordingModePicker: View {
 
 /// Hinweis, während Dateien über das Fenster gezogen werden.
 struct DropHighlight: View {
-    let canDrop: Bool
     let mode: RecordingMode
-    var immediately = AppSettings.startUploadsImmediately
+    /// Die Titel gehen gleich auf die Disc („Übertragung sofort starten“ mit beschreibbarer Disc),
+    /// sonst in die Warteschlange.
+    let startsTransfer: Bool
 
     var body: some View {
         RoundedRectangle(cornerRadius: 10)
-            .strokeBorder(canDrop ? Color.accentColor : Color.secondary, style: StrokeStyle(lineWidth: 3, dash: [8, 5]))
+            .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 3, dash: [8, 5]))
             .background(RoundedRectangle(cornerRadius: 10).fill(.background.opacity(0.85)))
             .overlay {
                 Label(
-                    canDrop
-                        ? (immediately ? "Loslassen, um die Titel in \(mode.label) auf die Disc zu übertragen"
-                                       : "Loslassen, um die Titel in \(mode.label) in die Warteschlange zu legen")
-                        : "Diese Disc ist nicht beschreibbar",
-                    systemImage: canDrop ? "square.and.arrow.down.on.square" : "lock.fill"
+                    startsTransfer ? "Loslassen, um die Titel in \(mode.label) auf die Disc zu übertragen"
+                                   : "Loslassen, um die Titel in \(mode.label) in die Warteschlange zu legen",
+                    systemImage: "square.and.arrow.down.on.square"
                 )
                 .font(.title3)
                 .padding()

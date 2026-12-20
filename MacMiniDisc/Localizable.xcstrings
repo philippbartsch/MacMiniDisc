@@ -445,6 +445,22 @@
         }
       }
     },
+    "%lld Titel warten in der Warteschlange · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Titel warten in der Warteschlange · %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks waiting in the queue · %@"
+          }
+        }
+      }
+    },
     "%lld Titel warten in der Warteschlange · Übertragen mit ⌘↩" : {
       "localizations" : {
         "en" : {
@@ -657,6 +673,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "1 track waiting"
+          }
+        }
+      }
+    },
+    "1 Titel wartet in der Warteschlange · %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track waiting in the queue · %@"
           }
         }
       }
@@ -1909,16 +1935,6 @@
         }
       }
     },
-    "Diese Disc ist nicht beschreibbar" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "This disc isn’t writable"
-          }
-        }
-      }
-    },
     "Diese Disc ist nicht beschreibbar (z. B. eine gepresste Disc)." : {
       "localizations" : {
         "en" : {
@@ -2259,22 +2275,12 @@
         }
       }
     },
-    "Es ist keine Disc eingelegt, oder sie wird gerade noch gelesen." : {
+    "Es ist keine beschreibbare Disc eingelegt. Die Titel warten, bis eine bereitliegt." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No disc is inserted, or it is still being read."
-          }
-        }
-      }
-    },
-    "Es ist keine beschreibbare Disc eingelegt." : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No writable disc is inserted."
+            "value" : "No recordable disc is inserted. The tracks wait until one is ready."
           }
         }
       }
@@ -2857,12 +2863,32 @@
         }
       }
     },
-    "Kein Gerät" : {
+    "Kein MD-Gerät" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No Device"
+            "value" : "No MD Device"
+          }
+        }
+      }
+    },
+    "Kein MD-Gerät angeschlossen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No MD device connected"
+          }
+        }
+      }
+    },
+    "Kein MD-Gerät angeschlossen. Die Titel warten, bis ein Player mit beschreibbarer Disc angeschlossen ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No MD device connected. The tracks wait until a player with a recordable disc is connected."
           }
         }
       }
@@ -3017,6 +3043,16 @@
         }
       }
     },
+    "Keine beschreibbare Disc bereit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recordable disc ready"
+          }
+        }
+      }
+    },
     "Keine beschreibbare MiniDisc" : {
       "localizations" : {
         "en" : {
@@ -3027,12 +3063,12 @@
         }
       }
     },
-    "Keine beschreibbare MiniDisc. Lege eine in den Player, um die Titel einzulesen." : {
+    "Keine beschreibbare MiniDisc. Die Titel lassen sich trotzdem einlesen und in die Warteschlange legen; übertragen lassen sie sich, sobald eine beschreibbare MiniDisc im Player liegt." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No recordable MiniDisc. Insert one into the player to import the tracks."
+            "value" : "No recordable MiniDisc. You can still import the tracks and add them to the queue; they can be transferred once a recordable MiniDisc is in the player."
           }
         }
       }
@@ -3175,6 +3211,16 @@
         }
       }
     },
+    "Lautstärke der Audio-CD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio CD volume"
+          }
+        }
+      }
+    },
     "Leer" : {
       "localizations" : {
         "en" : {
@@ -3225,12 +3271,12 @@
         }
       }
     },
-    "Lege eine MiniDisc ein. Sie wird automatisch eingelesen." : {
+    "Lege eine MiniDisc ein. Sie wird automatisch eingelesen. Titel kannst du schon jetzt in die Warteschlange legen." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Insert a MiniDisc. It will be read automatically."
+            "value" : "Insert a MiniDisc. It will be read automatically. You can already add tracks to the queue."
           }
         }
       }
@@ -3753,12 +3799,12 @@
         }
       }
     },
-    "Neue Titel gehen gleich auf die Disc, während einer Übertragung hinten dran. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten." : {
+    "Neue Titel gehen gleich auf die Disc, während einer Übertragung hinten dran. Ohne Player oder beschreibbare Disc warten sie in der Warteschlange. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "New tracks go to the disc right away, or are added to the end of a running transfer. The mode applies to tracks added afterwards; you can also switch it in the toolbar."
+            "value" : "New tracks go to the disc right away, or are added to the end of a running transfer. Without a player or a recordable disc, they wait in the queue. The mode applies to tracks added afterwards; you can also switch it in the toolbar."
           }
         }
       }
@@ -4119,12 +4165,12 @@
         }
       }
     },
-    "Schließe einen NetMD-Player per USB an. MacMiniDisc verbindet sich dann von selbst." : {
+    "Schließe einen NetMD-Player per USB an. MacMiniDisc verbindet sich dann von selbst. Titel kannst du schon jetzt in die Warteschlange legen." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Connect a NetMD player via USB. MacMiniDisc then connects automatically."
+            "value" : "Connect a NetMD player via USB. MacMiniDisc then connects automatically. You can already add tracks to the queue."
           }
         }
       }
@@ -4779,6 +4825,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playback"
+          }
+        }
+      }
+    },
+    "Wiedergabelautstärke" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback volume"
           }
         }
       }

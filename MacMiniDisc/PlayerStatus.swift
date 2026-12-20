@@ -16,7 +16,7 @@ enum PlayerLink: Equatable {
 
     var label: String {
         switch self {
-        case .none: String(localized: "Kein Gerät")
+        case .none: String(localized: "Kein MD-Gerät")
         case .connecting: String(localized: "Verbinde …")
         case .ready(let state): state
         case .transferring: String(localized: "Überträgt …")
@@ -40,12 +40,12 @@ enum PlayerLink: Equatable {
 /// Titel oben links in der Symbolleiste: nur der Player, nie die Disc oder der App-Name. Den
 /// Disc-Titel zeigen Seitenleiste und Kopf der Titelliste, den Zustand die Leuchtdiode dahinter.
 enum ToolbarTitle {
-    /// Name des Players; ohne Player „Kein Gerät“.
+    /// Name des Players; ohne Player „Kein MD-Gerät“.
     static func title(deviceName: String?) -> String {
-        deviceName ?? String(localized: "Kein Gerät")
+        deviceName ?? String(localized: "Kein MD-Gerät")
     }
 
-    /// „Sony MZ-N707 · Bereit“ für Hilfe und Bedienungshilfen; ohne Player „Kein Gerät“.
+    /// „Sony MZ-N707 · Bereit“ für Hilfe und Bedienungshilfen; ohne Player „Kein MD-Gerät“.
     static func status(deviceName: String?, link: PlayerLink) -> String {
         guard let deviceName, link != .none else { return link.label }
         return "\(deviceName) · \(link.label)"
@@ -84,7 +84,7 @@ extension AppModel {
     }
 }
 
-/// Oben links in der Symbolleiste: der Name des Players (ohne Player „Kein Gerät“), gleich dahinter
+/// Oben links in der Symbolleiste: der Name des Players (ohne Player „Kein MD-Gerät“), gleich dahinter
 /// seine Statusanzeige, bei mehreren Playern die Auswahl und mit Audio-CD deren Statusanzeige.
 /// Ersetzt den Fenstertitel.
 struct DeviceTitle: View {

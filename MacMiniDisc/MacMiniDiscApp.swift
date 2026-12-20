@@ -55,7 +55,6 @@ struct MacMiniDiscApp: App {
                     Text("Titel hinzufügen …")
                 }
                 .keyboardShortcut("o")
-                .disabled(!model.canUpload)
 
                 Divider()
 

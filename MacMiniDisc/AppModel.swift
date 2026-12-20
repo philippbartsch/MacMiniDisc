@@ -178,8 +178,9 @@ final class AppModel {
         return disc.writable && !disc.writeProtected
     }
 
-    /// Lassen sich Titel hinzufügen? Auch während einer Übertragung (sie werden angehängt)
-    /// und während die Disc neu eingelesen wird.
+    /// Lässt sich auf die Disc übertragen? Auch während einer Übertragung (neue Titel werden
+    /// angehängt) und während die Disc neu eingelesen wird. In die Warteschlange legen lassen sich
+    /// Titel dagegen immer, auch ohne Player oder Disc: Sie warten dann auf „Übertragen“.
     var canUpload: Bool {
         guard let disc, session != nil else { return false }
         switch content {
@@ -194,6 +195,29 @@ final class AppModel {
         if disc.writeProtected { return String(localized: "Die Disc ist schreibgeschützt.") }
         if !disc.writable { return String(localized: "Diese Disc ist nicht beschreibbar (z. B. eine gepresste Disc).") }
         return nil
+    }
+
+    /// Warum sich die Warteschlange gerade nicht übertragen lässt, kurz für Hinweise; `nil`, wenn
+    /// eine beschreibbare Disc bereitliegt.
+    var transferBlockedReason: String? {
+        guard !canUpload else { return nil }
+        if selectedDevice == nil { return String(localized: "Kein MD-Gerät angeschlossen") }
+        if let disc {
+            if disc.writeProtected { return String(localized: "Die Disc ist schreibgeschützt") }
+            if !disc.writable { return String(localized: "Die Disc ist nicht beschreibbar") }
+        }
+        if content == .noDisc { return String(localized: "Keine Disc eingelegt") }
+        return String(localized: "Keine beschreibbare Disc bereit")
+    }
+
+    /// Hilfe zu „Übertragen“ und Hinweis in der Warteschlange, solange sich nichts übertragen
+    /// lässt; `nil`, wenn es geht.
+    var transferBlockedHelp: String? {
+        guard !canUpload else { return nil }
+        if selectedDevice == nil {
+            return String(localized: "Kein MD-Gerät angeschlossen. Die Titel warten, bis ein Player mit beschreibbarer Disc angeschlossen ist.")
+        }
+        return editingBlockedReason ?? String(localized: "Es ist keine beschreibbare Disc eingelegt. Die Titel warten, bis eine bereitliegt.")
     }
 
     /// Gibt es etwas zu finalisieren, und geht das gerade? Nicht während einer Übertragung, der
@@ -328,7 +352,9 @@ final class AppModel {
             }
         }
         // Testhilfe: Hauptfenster schließen wie mit dem roten Kreuz („close“), über
-        // Fenster > MacMiniDisc wieder öffnen („menu“) oder die Symbolleiste auflisten („toolbar“).
+        // Fenster > MacMiniDisc wieder öffnen („menu“), die Symbolleiste auflisten („toolbar“) oder
+        // an eine Stelle legen, etwa auf einen bestimmten Bildschirm („frame x y Breite Höhe“ in
+        // Bildschirmkoordinaten von unten links).
         DistributedNotificationCenter.default().addObserver(
             forName: Notification.Name("MacMiniDisc.debug.window"), object: nil, queue: .main
         ) { [weak self] notification in
@@ -360,6 +386,12 @@ final class AppModel {
                         menu.performActionForItem(at: index)
                         break
                     }
+                case let frame where frame.hasPrefix("frame "):
+                    let values = frame.split(separator: " ").dropFirst().compactMap { Double($0) }
+                    guard values.count == 4,
+                          let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "main" }) else { return }
+                    window.setFrame(NSRect(x: values[0], y: values[1], width: values[2], height: values[3]), display: true)
+                    appLog.info("Testhilfe Fenster: Rahmen \(String(describing: window.frame), privacy: .public)")
                 case "toolbar":
                     // Elemente der Symbolleiste ins Protokoll, etwa um zu sehen, ob der flexible
                     // Abstand ein echter ist (NSToolbarFlexibleSpaceItem) oder ein schmales Element.
@@ -537,6 +569,16 @@ final class AppModel {
             MainActor.assumeIsolated {
                 let done = self?.dropTracks(tracks, on: item, undoManager: nil) ?? false
                 appLog.info("Testhilfe ablegen \(String(describing: tracks), privacy: .public) auf \(String(parts[0]), privacy: .public): \(done, privacy: .public)")
+            }
+        }
+        // Testhilfe: Dateien hinzufügen wie per Drag & Drop, Pfade durch Zeilenumbrüche getrennt.
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("MacMiniDisc.debug.addFiles"), object: nil, queue: .main
+        ) { [weak self] notification in
+            let paths = (notification.object as? String ?? "").split(separator: "\n").map(String.init)
+            MainActor.assumeIsolated {
+                appLog.info("Testhilfe hinzufügen: \(paths.count, privacy: .public) Dateien")
+                self?.addFiles(paths.map { URL(filePath: $0) })
             }
         }
         // Testhilfe für Bildschirmfotos ohne Player: erfundene Disc und Warteschlange (SidebarDemo).
@@ -1304,8 +1346,8 @@ final class AppModel {
 
     // MARK: - Titel hinzufügen
 
+    /// „Titel hinzufügen …“: geht immer, auch ohne Player oder Disc (dann in die Warteschlange).
     func requestImport() {
-        guard canUpload else { return }
         isImporting = true
     }
 
@@ -1320,9 +1362,10 @@ final class AppModel {
     }
 
     /// Reiht Audiodateien und die Audiodateien in Ordnern ein. Sie warten auf „Übertragen“;
-    /// LP-Titel werden schon kodiert. Soll die Übertragung sofort starten, prüft die App
-    /// vorher, ob die Titel zusammen mit den schon wartenden noch auf die Disc passen, und
-    /// startet sie (oder hängt sie an die laufende an).
+    /// LP-Titel werden schon kodiert. Das geht auch ohne Player oder Disc. Soll die Übertragung
+    /// sofort starten und liegt eine beschreibbare Disc bereit, prüft die App vorher, ob die
+    /// Titel zusammen mit den schon wartenden noch auf die Disc passen, und startet sie (oder
+    /// hängt sie an die laufende an).
     /// Liefert die Task, die die Dateien liest und einreiht; `nil`, wenn nichts einzureihen ist.
     @discardableResult
     func addFiles(_ urls: [URL], errors earlierErrors: [String] = []) -> Task<Void, Never>? {
@@ -1332,20 +1375,12 @@ final class AppModel {
             if !earlierErrors.isEmpty { problem = fileProblem(earlierErrors, added: 0) }
             return nil
         }
-        guard canUpload else {
-            if let disc, !disc.writable || disc.writeProtected {
-                problem = ErrorHelp.notWritable(disc)
-            } else {
-                errorMessage = String(localized: "Es ist keine Disc eingelegt, oder sie wird gerade noch gelesen.")
-            }
-            return nil
-        }
         return Task {
             let (newItems, errors) = await uploads.makeItems(for: urls)
             let messages = earlierErrors + errors
             var full: Problem?
-            if !newItems.isEmpty, let disc {
-                if AppSettings.startUploadsImmediately {
+            if !newItems.isEmpty {
+                if AppSettings.startUploadsImmediately, canUpload, let disc {
                     let tracks = (uploads.pendingItems + newItems).map { ($0.duration, $0.mode.wireformat) }
                     if let detail = UploadSpace.check(disc: disc, tracks: tracks).message {
                         full = ErrorHelp.discFull(detail, titleCount: newItems.count)
@@ -1355,10 +1390,9 @@ final class AppModel {
                     }
                 } else {
                     // Passen sie nicht, zeigt das die Warteschlange; „Übertragen“ geht dann nicht.
+                    // Ohne Player oder beschreibbare Disc warten sie, bis eine bereitliegt.
                     uploads.append(newItems, release: false)
-                    let waiting = uploads.heldItems.count
-                    showNotice(waiting == 1 ? String(localized: "1 Titel wartet in der Warteschlange · Übertragen mit ⌘↩")
-                               : String(localized: "\(waiting) Titel warten in der Warteschlange · Übertragen mit ⌘↩"))
+                    showQueuedNotice()
                 }
             }
             if var full {
@@ -1367,6 +1401,20 @@ final class AppModel {
             } else if !messages.isEmpty {
                 problem = fileProblem(messages, added: newItems.count)
             }
+        }
+    }
+
+    /// Hinweis, nachdem Titel in die Warteschlange gekommen sind: wie viele warten, und ob sie
+    /// sich übertragen lassen oder woran es fehlt.
+    func showQueuedNotice() {
+        let waiting = uploads.heldItems.count
+        guard waiting > 0 else { return }
+        if let reason = transferBlockedReason {
+            showNotice(waiting == 1 ? String(localized: "1 Titel wartet in der Warteschlange · \(reason)")
+                       : String(localized: "\(waiting) Titel warten in der Warteschlange · \(reason)"))
+        } else {
+            showNotice(waiting == 1 ? String(localized: "1 Titel wartet in der Warteschlange · Übertragen mit ⌘↩")
+                       : String(localized: "\(waiting) Titel warten in der Warteschlange · Übertragen mit ⌘↩"))
         }
     }
 

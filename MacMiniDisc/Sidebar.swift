@@ -248,7 +248,7 @@ struct SidebarView: View {
                 systemImage: "opticaldisc", count: disc.trackCount)
                 .help("Alle Titel der Disc")
         } else {
-            row(.disc, title: model.playerLink == .none ? String(localized: "Kein Gerät") : String(localized: "Keine Disc"),
+            row(.disc, title: model.playerLink == .none ? String(localized: "Kein MD-Gerät") : String(localized: "Keine Disc"),
                 systemImage: "opticaldisc", isDimmed: true)
         }
     }
@@ -283,7 +283,7 @@ struct SidebarView: View {
     private var cdArea: some View {
         let cd = model.cd
         return VStack(alignment: .leading, spacing: 0) {
-            AreaHeader(title: "Im CD-Laufwerk", systemImage: "opticaldiscdrive.fill")
+            AreaHeader(title: "Im CD-Laufwerk", systemImage: "opticaldisc.fill")
             VStack(alignment: .leading, spacing: 0) {
                 row(.cd, title: cd.album.isEmpty ? String(localized: "Audio-CD") : cd.album,
                     systemImage: "opticaldisc.fill", count: cd.tracks.count)
@@ -367,7 +367,6 @@ struct SidebarView: View {
             .padding(4)
             .background { AreaBox(kind: .queue, isTargeted: isQueueTargeted) }
             .onDrop(of: AudioDrop.acceptedTypes, isTargeted: $isQueueTargeted) { providers in
-                guard model.canUpload else { return false }
                 model.addDrop(providers)
                 return true
             }

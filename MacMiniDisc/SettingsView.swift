@@ -29,6 +29,8 @@ enum SettingsKey {
     static let transferPanelHeight = "transferPanelHeight"
     /// Stil des Punktmatrix-Displays im Mini-Player (`MatrixDisplayStyle`), auch „Aus“.
     static let matrixDisplay = "matrixDisplay"
+    /// Lautstärke der Audio-CD, wie der Regler im Mini-Player sie zeigt (0…1, Standard 1).
+    static let cdVolume = "cdVolume"
     /// Audio-CD nach dem Einlesen auswerfen (Standard aus).
     static let cdEjectAfterImport = "cdEjectAfterImport"
     /// Namen und Cover einer Audio-CD bei MusicBrainz suchen (Standard an).
@@ -353,7 +355,7 @@ struct TransferSettings: View {
                 Text("Neue Titel")
             } footer: {
                 SettingsFooter(Text(startImmediately
-                     ? "Neue Titel gehen gleich auf die Disc, während einer Übertragung hinten dran. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten."
+                     ? "Neue Titel gehen gleich auf die Disc, während einer Übertragung hinten dran. Ohne Player oder beschreibbare Disc warten sie in der Warteschlange. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten."
                      : "Neue Titel warten in der Warteschlange, bis du „Übertragen“ wählst (⌘↩). LP-Titel werden dort schon kodiert. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten."))
             }
             .themedRowBackground()

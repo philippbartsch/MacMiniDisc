@@ -452,7 +452,7 @@ private struct CDActionBar: View {
             Label("Keine beschreibbare MiniDisc", systemImage: "info.circle")
                 .foregroundStyle(.readableSecondary)
                 .lineLimit(1)
-                .help("Keine beschreibbare MiniDisc. Lege eine in den Player, um die Titel einzulesen.")
+                .help("Keine beschreibbare MiniDisc. Die Titel lassen sich trotzdem einlesen und in die Warteschlange legen; übertragen lassen sie sich, sobald eine beschreibbare MiniDisc im Player liegt.")
         } else if let fit = model.cdFit, let space = fit.space {
             if fit.fits {
                 Label("\(fit.mode.label): \(space.text(in: fit.mode))", systemImage: "checkmark.circle")

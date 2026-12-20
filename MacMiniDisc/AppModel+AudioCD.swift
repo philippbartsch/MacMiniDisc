@@ -201,15 +201,15 @@ extension AppModel {
                           selected: cd.selectedTracks.map(\.duration), mode: uploads.mode)
     }
 
-    /// Lassen sich die gewählten Titel einreihen? Dafür muss eine beschreibbare MiniDisc
-    /// eingelegt sein, wie beim Hinzufügen von Dateien.
+    /// Lassen sich die gewählten Titel einreihen? Wie beim Hinzufügen von Dateien auch ohne
+    /// Player oder MiniDisc: Sie warten dann in der Warteschlange.
     var canImportCD: Bool {
-        cd.phase == .ready && !cd.isImporting && !cd.selectedTracks.isEmpty && (canUpload || CDDemo.isOn)
+        cd.phase == .ready && !cd.isImporting && !cd.selectedTracks.isEmpty
     }
 
-    /// „Einlesen und übertragen“ geht nur, wenn die Auswahl auf die Disc passt.
+    /// „Einlesen und übertragen“ geht nur mit beschreibbarer MiniDisc, auf die die Auswahl passt.
     var canImportAndTransferCD: Bool {
-        canImportCD && !uploads.isCancelling && cdFit?.fits == true
+        canImportCD && (canUpload || CDDemo.isOn) && !uploads.isCancelling && cdFit?.fits == true
     }
 
     // MARK: - Einlesen
@@ -220,13 +220,17 @@ extension AppModel {
     /// `transfer` („Einlesen und übertragen“, oder „In die Warteschlange“ mit „Übertragung
     /// sofort starten“): Jeder Titel geht gleich nach dem Einlesen auf die Disc, die Übertragung
     /// wartet auf die übrigen. Mit „Pro Album“ beim Angleichen erst, wenn alle da sind, denn die
-    /// gemeinsame Anpassung braucht alle Titel. Sonst warten die Titel auf „Übertragen“.
+    /// gemeinsame Anpassung braucht alle Titel. Sonst warten die Titel auf „Übertragen“, ohne
+    /// beschreibbare MiniDisc auch mit „Übertragung sofort starten“.
     func importCD(transfer: Bool) {
-        guard canImportCD, let disc else { return }
+        guard canImportCD else { return }
+        let canTransfer = canUpload || CDDemo.isOn
+        guard !transfer || canTransfer else { return }
         let chosen = cd.selectedTracks
         let mode = uploads.mode
-        let startNow = transfer || AppSettings.startUploadsImmediately
+        let startNow = transfer || (AppSettings.startUploadsImmediately && canTransfer)
         if startNow {
+            guard let disc else { return }
             let tracks = uploads.pendingItems.map { ($0.duration, $0.mode.wireformat) }
                 + chosen.map { ($0.duration, mode.wireformat) }
             if let detail = UploadSpace.check(disc: disc, tracks: tracks).message {
@@ -283,9 +287,7 @@ extension AppModel {
             uploads.release(ids)
             startUploads()
         } else if !transfer {
-            let waiting = uploads.heldItems.count
-            showNotice(waiting == 1 ? String(localized: "1 Titel wartet in der Warteschlange · Übertragen mit ⌘↩")
-                       : String(localized: "\(waiting) Titel warten in der Warteschlange · Übertragen mit ⌘↩"))
+            showQueuedNotice()
         }
         if AppSettings.cdEjectAfterImport { ejectCD() }
     }
@@ -407,10 +409,7 @@ extension AppModel {
         if let numbers {
             for track in cd.tracks { cd.setSelected(track.number, numbers.contains(track.number)) }
         }
-        guard canImportCD else {
-            if !canUpload { errorMessage = String(localized: "Es ist keine Disc eingelegt, oder sie wird gerade noch gelesen.") }
-            return
-        }
+        guard canImportCD else { return }
         importCD(transfer: false)
     }
 }

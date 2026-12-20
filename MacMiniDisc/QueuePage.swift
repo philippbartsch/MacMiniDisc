@@ -60,7 +60,6 @@ extension AppModel {
 /// Die Warteschlange im Detailbereich, wenn sie in der Seitenleiste gewählt ist.
 struct QueuePage: View {
     @Environment(AppModel.self) private var model
-    @State private var isDropTargeted = false
 
     var body: some View {
         Group {
@@ -75,15 +74,28 @@ struct QueuePage: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
-        .onDrop(of: AudioDrop.acceptedTypes, isTargeted: $isDropTargeted) { providers in
-            guard model.canUpload else { return false }
-            model.addDrop(providers)
-            return true
-        }
-        .overlay {
-            if isDropTargeted {
-                DropHighlight(canDrop: model.canUpload, mode: model.uploads.mode)
+        .modifier(QueueDropTarget())
+    }
+}
+
+/// Ins Fenster gezogene Audiodateien, Ordner und Titel aus der Musik-App kommen in die
+/// Warteschlange, auch ohne Player oder Disc. Während des Ziehens zeigt `DropHighlight`, was
+/// beim Loslassen passiert.
+struct QueueDropTarget: ViewModifier {
+    @Environment(AppModel.self) private var model
+    @State private var isTargeted = false
+
+    func body(content: Content) -> some View {
+        content
+            .onDrop(of: AudioDrop.acceptedTypes, isTargeted: $isTargeted) { providers in
+                model.addDrop(providers)
+                return true
             }
-        }
+            .overlay {
+                if isTargeted {
+                    DropHighlight(mode: model.uploads.mode,
+                                  startsTransfer: AppSettings.startUploadsImmediately && model.canUpload)
+                }
+            }
     }
 }
