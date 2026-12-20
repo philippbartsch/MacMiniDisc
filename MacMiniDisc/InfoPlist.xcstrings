@@ -1,0 +1,78 @@
+{
+  "sourceLanguage": "de",
+  "strings": {
+    "Audiodatei": {
+      "comment": "Document type name (CFBundleTypeName)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audiodatei"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio file"
+          }
+        }
+      }
+    },
+    "NSHumanReadableCopyright": {
+      "comment": "Copyright line in the About window",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Freie Software unter der GPL-2.0. Basiert auf netmd-js, Web MiniDisc Pro und atracdenc."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free software under the GPL-2.0. Based on netmd-js, Web MiniDisc Pro and atracdenc."
+          }
+        }
+      }
+    },
+    "NSRemovableVolumesUsageDescription": {
+      "comment": "macOS prompt for access to removable volumes (reading an audio CD)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacMiniDisc liest Audio-CDs im CD-Laufwerk, um ihre Titel auf die MiniDisc zu übertragen. Auf die CD wird nichts geschrieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacMiniDisc reads audio CDs in the CD drive to transfer their tracks to the MiniDisc. Nothing is written to the CD."
+          }
+        }
+      }
+    },
+    "Ordner": {
+      "comment": "Document type name (CFBundleTypeName)",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

@@ -1,0 +1,390 @@
+import NetMDKit
+import SwiftUI
+
+struct ContentView: View {
+    @Environment(AppModel.self) private var model
+    @State private var sidebarSelection: SidebarItem = .disc
+
+    var body: some View {
+        @Bindable var model = model
+
+        NavigationSplitView(columnVisibility: Binding {
+            model.isSidebarHidden ? .detailOnly : .all
+        } set: {
+            model.isSidebarHidden = $0 == .detailOnly
+        }) {
+            SidebarView(selection: $sidebarSelection)
+                .navigationSplitViewColumnWidth(min: 200, ideal: 230)
+        } detail: {
+            Group {
+                if sidebarSelection == .cd {
+                    CDPage()
+                } else if let filter = sidebarSelection.trackFilter {
+                    DetailView(filter: filter)
+                } else {
+                    QueuePage()
+                }
+            }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .themedBackground(.window)
+                .themedToolbarBackground()
+                .overlay(alignment: .bottom) {
+                    if let notice = model.notice {
+                        Label(notice.text, systemImage: notice.systemImage)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                            .glassEffect()
+                            .padding(.bottom, 16)
+                            .transition(.move(edge: .bottom).combined(with: .opacity))
+                    }
+                }
+                .animation(.default, value: model.notice)
+                // Kein Fenstertitel: Den Player nennt links ein eigenes Element mit der Statusanzeige
+                // dahinter (DeviceTitle). Die Symbolleiste zeigt den Titel nicht.
+                .navigationTitle(Text(verbatim: ""))
+                // Ohne Titelfeld: Auch ein leerer Titel hält in der Symbolleiste gut 160 pt frei, sodass
+                // die Glasgruppe bei schmalem Fenster ins Überlaufmenü rückte. Stattdessen hält ein
+                // flexibler Abstand die Elemente rechts; er schrumpft bis auf null.
+                // Die Symbolleiste hängt an der Detailspalte, nicht an der NavigationSplitView: Schließt
+                // das rote Kreuz das Fenster, baut SwiftUI eine Symbolleiste am Split View ohne dessen
+                // Elemente neu auf und macht dabei aus dem Abstand ein 8 pt schmales Glaselement. Beim
+                // Wiederöffnen standen die Elemente dann links mit dem Splitter dazwischen. An der
+                // Detailspalte verschwindet die Symbolleiste mit dem Fenster und entsteht beim Öffnen neu.
+                .toolbar(removing: .title)
+                .toolbar { toolbarItems }
+                // An der Detailspalte statt neben der Rückfrage vor dem Löschen: zwei Rückfragen an
+                // derselben Ansicht vertragen sich nicht immer.
+                .confirmationDialog(
+                    model.cacheCleanup?.title ?? "",
+                    isPresented: Binding { model.cacheCleanup != nil } set: { if !$0 { model.cacheCleanup = nil } },
+                    presenting: model.cacheCleanup
+                ) { _ in
+                    Button("Löschen", role: .destructive) { model.performCacheCleanup() }
+                    Button("Abbrechen", role: .cancel) {}
+                } message: { cleanup in
+                    Text(cleanup.message)
+                }
+        }
+        .onChange(of: model.disc) {
+            sidebarSelection = sidebarSelection.validated(for: model.disc)
+        }
+        // Eine eingelegte Audio-CD zeigt die CD-Seite, außer während einer Übertragung; in die
+        // Warteschlange kommt dabei nichts. Eine ins Fenster gezogene CD zeigt sie immer.
+        .onChange(of: model.cdInsertions) {
+            if !model.uploads.isRunning { sidebarSelection = .cd }
+        }
+        .onChange(of: model.cdDropRequests) {
+            sidebarSelection = .cd
+        }
+        .onChange(of: model.cd.isPresent) {
+            if !model.cd.isPresent && sidebarSelection == .cd { sidebarSelection = .disc }
+            model.followPage(showsCD: sidebarSelection == .cd)
+        }
+        // Der Mini-Player folgt der Seite (CD oder MiniDisc), solange die gewählte Quelle steht.
+        .onChange(of: sidebarSelection, initial: true) {
+            model.followPage(showsCD: sidebarSelection == .cd)
+        }
+        .onChange(of: model.cd.player.isActive) {
+            model.followPage(showsCD: sidebarSelection == .cd)
+        }
+        .onChange(of: model.isMiniDiscActive) {
+            model.followPage(showsCD: sidebarSelection == .cd)
+        }
+        #if DEBUG
+        // Testhilfe für Bildschirmfotos: Eintrag der Seitenleiste wählen, z. B. „queue“ oder „group:1“.
+        .onReceive(DistributedNotificationCenter.default().publisher(for: Notification.Name("MacMiniDisc.debug.sidebar"))) { note in
+            if let item = (note.object as? String).flatMap(SidebarItem.init(debugName:)) { sidebarSelection = item }
+        }
+        #endif
+        .sheet(item: $model.renameRequest) { request in
+            RenameSheet(request: request)
+        }
+        .confirmationDialog(
+            model.deleteRequest?.title ?? "",
+            isPresented: Binding { model.deleteRequest != nil } set: { if !$0 { model.deleteRequest = nil } },
+            presenting: model.deleteRequest
+        ) { request in
+            Button(request.confirmLabel, role: .destructive) { model.performDelete(request) }
+            Button("Abbrechen", role: .cancel) {}
+        } message: { request in
+            Text(request.message)
+        }
+        .dialogSeverity(.critical)
+        .fileImporter(
+            isPresented: $model.isImporting,
+            allowedContentTypes: UploadQueue.importableTypes,
+            allowsMultipleSelection: true
+        ) { result in
+            switch result {
+            case .success(let urls): model.addFiles(urls)
+            case .failure(let error): model.show(error)
+            }
+        }
+        .alert(
+            model.problem?.title ?? "",
+            isPresented: Binding { model.problem != nil } set: { if !$0 { model.problem = nil } },
+            presenting: model.problem
+        ) { problem in
+            Button("OK") { model.problem = nil }
+            if problem.offersReconnect {
+                Button("Erneut verbinden") {
+                    model.problem = nil
+                    model.reconnect()
+                }
+            }
+            Button("Fehlerbericht kopieren") { model.copyErrorReport() }
+        } message: { problem in
+            Text(problem.text)
+        }
+    }
+
+    // Links der Player mit seiner Statusanzeige. Ganz rechts die Glasgruppe mit Neu einlesen,
+    // Finalisieren und Hinzufügen; davor Übertragen und Modus im technischen Look (ToolbarStyle)
+    // ohne Glas.
+    @ToolbarContentBuilder
+    private var toolbarItems: some ToolbarContent {
+        ToolbarItem(placement: .navigation) {
+            DeviceTitle()
+        }
+        .sharedBackgroundVisibility(.hidden)
+        // Wird zum flexiblen Abstand der Symbolleiste. `ToolbarSpacer(.flexible)` schiebt ohne
+        // Titelfeld nichts nach rechts.
+        ToolbarItem {
+            Spacer()
+        }
+        // Ein Element für alle Kästen: Einzelne Elemente ohne Glas stellt macOS ohne Abstand
+        // nebeneinander.
+        ToolbarItem {
+            HStack(spacing: 6) {
+                if model.transferState != .nothingWaiting {
+                    TransferButton(compact: true)
+                        .labelStyle(.titleAndIcon)
+                }
+                RecordingModePicker()
+            }
+        }
+        .sharedBackgroundVisibility(.hidden)
+        // Die Glasgruppe als ein einziges Element statt `ToolbarItemGroup`: Die Gruppe legt
+        // macOS als drei Elemente an und verschiebt sie bei Platzmangel einzeln ins Überlaufmenü,
+        // dann steht Neu einlesen allein in einer eigenen Glaskapsel.
+        ToolbarItem {
+            HStack(spacing: 0) {
+                RefreshButton()
+                FinalizeButton()
+                AddButton()
+            }
+        }
+    }
+}
+
+/// „Neu einlesen“, links in der Glasgruppe.
+struct RefreshButton: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Button {
+            model.refresh()
+        } label: {
+            Label("Neu einlesen", systemImage: "arrow.clockwise")
+        }
+        .disabled(!(model.isConnected || ToolbarDemo.isOn) || model.isRefreshing)
+        .help("Gerätestatus und Disc neu einlesen (⌘R)")
+    }
+}
+
+/// „Titel hinzufügen“, ganz rechts in der Glasgruppe. Blau hervorgehoben, sobald eine
+/// beschreibbare Disc eingelegt ist und Titel hinzukommen können.
+struct AddButton: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        let canAdd = model.canUpload || ToolbarDemo.isOn
+        Button {
+            model.requestImport()
+        } label: {
+            Label {
+                Text("Titel hinzufügen")
+            } icon: {
+                // Eigener blauer Kreis statt `.glassProminent`: Der würde das Plus aus der Glasgruppe
+                // lösen und als eigene Kapsel daneben stellen.
+                if canAdd {
+                    Image(systemName: "plus")
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(.white)
+                        .frame(width: 26, height: 26)
+                        .background(Circle().fill(.blue))
+                } else {
+                    Image(systemName: "plus")
+                }
+            }
+        }
+        .disabled(!canAdd)
+        .help("Audiodateien oder Ordner in \(model.uploads.mode.label) hinzufügen (⌘O). Dateien lassen sich auch ins Fenster ziehen.")
+    }
+}
+
+/// Testhilfe für Bildschirmfotos ohne Player: `-toolbarDemo YES` zeigt die Symbolleiste so, als wäre
+/// ein Player mit beschreibbarer Disc und ungeschriebenem Inhaltsverzeichnis angeschlossen.
+enum ToolbarDemo {
+    #if DEBUG
+    static let isOn = UserDefaults.standard.bool(forKey: "toolbarDemo")
+    #else
+    static let isOn = false
+    #endif
+}
+
+/// „Finalisieren“: Der Player schreibt das Inhaltsverzeichnis sofort, statt erst nach einigen
+/// Minuten oder nach Stopp am Gerät. Nur aktiv, wenn es etwas zu schreiben gibt; das Symbol
+/// wird dann grün.
+struct FinalizeButton: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        Button {
+            model.finalize()
+        } label: {
+            Label {
+                Text("Finalisieren")
+            } icon: {
+                if isPending {
+                    Image(systemName: "checkmark.circle").foregroundStyle(.green)
+                } else {
+                    Image(systemName: "checkmark.circle")
+                }
+            }
+        }
+        .disabled(!(model.canFinalize || ToolbarDemo.isOn))
+        .help(helpText)
+    }
+
+    private var isPending: Bool { model.pendingTOC.isPending || ToolbarDemo.isOn }
+
+    private var helpText: LocalizedStringKey {
+        if isPending {
+            "Inhaltsverzeichnis jetzt auf die Disc schreiben. Danach lässt sich die Disc entnehmen, ohne am Player Stopp zu drücken (⌘S)."
+        } else {
+            "Nichts zu finalisieren: Alle Änderungen stehen auf der Disc."
+        }
+    }
+}
+
+struct DetailView: View {
+    @Environment(AppModel.self) private var model
+    var filter: TrackFilter = .all
+
+    var body: some View {
+        if SidebarDemo.isOn {
+            ConnectedView(filter: filter)
+        } else {
+            connectionView
+        }
+    }
+
+    @ViewBuilder
+    private var connectionView: some View {
+        switch model.connection {
+        case .idle:
+            ContentUnavailableView(
+                "Kein Gerät",
+                systemImage: "cable.connector",
+                description: Text("Schließe einen NetMD-Player per USB an. MacMiniDisc verbindet sich dann von selbst.")
+            )
+        case .connecting:
+            ProgressView("Verbinde …")
+        case .failed(let problem):
+            ProblemView(problem: problem) {
+                Button("Erneut verbinden") { model.reconnect() }
+                    .buttonStyle(.borderedProminent)
+            }
+        case .connected:
+            ConnectedView(filter: filter)
+        }
+    }
+}
+
+/// Verbundenes Gerät: zeigt die Disc oder den passenden Zwischenstand.
+private struct ConnectedView: View {
+    @Environment(AppModel.self) private var model
+    let filter: TrackFilter
+
+    var body: some View {
+        if let disc = model.disc {
+            DiscView(disc: disc, content: model.content, filter: filter)
+        } else {
+            switch model.content {
+            case .noDisc:
+                ContentUnavailableView(
+                    "Keine Disc eingelegt",
+                    systemImage: "opticaldisc",
+                    description: Text("Lege eine MiniDisc ein. Sie wird automatisch eingelesen.")
+                )
+            case .failed(let problem):
+                ProblemView(problem: problem, heading: String(localized: "Disc konnte nicht gelesen werden")) {
+                    Button("Erneut einlesen") { model.refresh() }
+                        .buttonStyle(.borderedProminent)
+                    if problem.offersReconnect {
+                        Button("Erneut verbinden") { model.reconnect() }
+                    }
+                }
+            case .loading(let done, let total):
+                if total > 0 {
+                    ProgressView(value: Double(done), total: Double(total)) {
+                        Text(loadingText(done: done, total: total))
+                    }
+                    .frame(maxWidth: 280)
+                } else {
+                    ProgressView(loadingText(done: done, total: total))
+                }
+            case .unknown, .loaded:
+                ProgressView()
+            }
+        }
+    }
+}
+
+/// Ein Fehler an Stelle des Inhalts: was passiert ist, was helfen kann, und Knöpfe dafür.
+struct ProblemView<Actions: View>: View {
+    @Environment(AppModel.self) private var model
+    let problem: Problem
+    var heading: String?
+    @ViewBuilder var actions: Actions
+
+    var body: some View {
+        ContentUnavailableView {
+            Label(heading ?? problem.title, systemImage: "exclamationmark.triangle")
+        } description: {
+            VStack(spacing: 12) {
+                if heading != nil {
+                    Text(problem.title).fontWeight(.semibold)
+                }
+                Text(problem.message)
+                if !problem.hints.isEmpty {
+                    VStack(alignment: .leading, spacing: 6) {
+                        ForEach(problem.hints, id: \.self) { hint in
+                            Label(hint, systemImage: "lightbulb")
+                                .labelStyle(HintLabelStyle())
+                        }
+                    }
+                    .frame(maxWidth: 460, alignment: .leading)
+                }
+            }
+        } actions: {
+            HStack {
+                actions
+                Button("Fehlerbericht kopieren") { model.copyErrorReport() }
+            }
+        }
+    }
+}
+
+/// Symbol oben bündig vor mehrzeiligem Text.
+private struct HintLabelStyle: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 8) {
+            configuration.icon.foregroundStyle(.orange)
+            configuration.title
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}

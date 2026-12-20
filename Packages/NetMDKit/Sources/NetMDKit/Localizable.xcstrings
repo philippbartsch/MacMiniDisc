@@ -1,0 +1,276 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "Auf der Disc fehlen %@ Minuten Platz." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disc is %@ minutes short of space."
+          }
+        }
+      }
+    },
+    "Auf die Disc passen nur noch %lld Titel (höchstens %lld)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only %lld more tracks fit on the disc (at most %lld)."
+          }
+        }
+      }
+    },
+    "Das Gerät antwortet nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device isn’t responding."
+          }
+        }
+      }
+    },
+    "Das Gerät hat eine leere Antwort geschickt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device sent an empty reply."
+          }
+        }
+      }
+    },
+    "Das Gerät ist nicht bereit (%@)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device isn’t ready (%@)."
+          }
+        }
+      }
+    },
+    "Das Gerät wird gerade von einem anderen Programm benutzt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device is currently being used by another app."
+          }
+        }
+      }
+    },
+    "Das Gerät wird gerade von „%@“ benutzt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device is currently being used by “%@”."
+          }
+        }
+      }
+    },
+    "Das Gerät wurde nicht gefunden. Ist es noch angeschlossen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device wasn’t found. Is it still connected?"
+          }
+        }
+      }
+    },
+    "Das NetMD-Interface des Geräts wurde nicht gefunden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The device’s NetMD interface wasn’t found."
+          }
+        }
+      }
+    },
+    "Der Titel kann nur an den Anfang, das Ende oder in eine Gruppe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The track can only go to the beginning, the end or into a group."
+          }
+        }
+      }
+    },
+    "Die Verbindung zum Gerät ist geschlossen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The connection to the device is closed."
+          }
+        }
+      }
+    },
+    "Diese Gruppe gibt es nicht mehr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This group no longer exists."
+          }
+        }
+      }
+    },
+    "Diesen Titel gibt es nicht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This track doesn’t exist."
+          }
+        }
+      }
+    },
+    "Dieses Gerät unterstützt keine MiniDiscs." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This device doesn’t support MiniDiscs."
+          }
+        }
+      }
+    },
+    "Disc-Titel: leeres Teilstück bei %lld von %lld Bytes" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disc title: empty chunk at %lld of %lld bytes"
+          }
+        }
+      }
+    },
+    "Disc-Titel: zu viele Teilstücke (%lld von %lld Bytes gelesen)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disc title: too many chunks (%lld of %lld bytes read)"
+          }
+        }
+      }
+    },
+    "Ein Titel kann nur in einer Gruppe stehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A track can only be in one group."
+          }
+        }
+      }
+    },
+    "Ein Titel ohne Gruppe kann nicht mitten in eine Gruppe." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A track without a group can’t go into the middle of a group."
+          }
+        }
+      }
+    },
+    "Es ist kein Titel ausgewählt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No track is selected."
+          }
+        }
+      }
+    },
+    "Es kann nur von einem Programm gleichzeitig verwendet werden, z. B. nicht zugleich von MacMiniDisc und Web MiniDisc im Browser. Beende das andere Programm und versuche es erneut." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "It can only be used by one app at a time, e.g. not by MacMiniDisc and Web MiniDisc in a browser at the same time. Quit the other app and try again."
+          }
+        }
+      }
+    },
+    "Gerät konnte nicht konfiguriert werden: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t configure the device: %@"
+          }
+        }
+      }
+    },
+    "Interface konnte nicht geöffnet werden: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t open the interface: %@"
+          }
+        }
+      }
+    },
+    "USB-Fehler: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB error: %@"
+          }
+        }
+      }
+    },
+    "Unbekanntes NetMD-Gerät" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown NetMD device"
+          }
+        }
+      }
+    },
+    "Vom Gerät abgelehnt: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rejected by the device: %@"
+          }
+        }
+      }
+    },
+    "Vom Gerät nicht unterstützt: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not supported by the device: %@"
+          }
+        }
+      }
+    },
+    "Zu viele Zwischenantworten (interim)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Too many interim replies"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

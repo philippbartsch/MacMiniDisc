@@ -1,0 +1,5126 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "%@\nDoppelklick zum Umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@\nDouble-click to rename"
+          }
+        }
+      }
+    },
+    "%@ (begrenzt)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ (limited)"
+          }
+        }
+      }
+    },
+    "%@ LUFS" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ LUFS"
+          }
+        }
+      }
+    },
+    "%@ Mono" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Mono"
+          }
+        }
+      }
+    },
+    "%@ Zwischenspeicher gelöscht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted %@ of cached files"
+          }
+        }
+      }
+    },
+    "%@ Zwischenspeicher löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %@ of cached files?"
+          }
+        }
+      }
+    },
+    "%@ frei in %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ frei in %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ free in %@"
+          }
+        }
+      }
+    },
+    "%@ ist keine Audiodatei." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is not an audio file."
+          }
+        }
+      }
+    },
+    "%@ ließ sich nicht übernehmen. Titel aus der Musik-App, die nur gestreamt werden oder kopiergeschützt sind, lassen sich nicht übertragen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ couldn’t be added. Tracks from the Music app that are only streamed or copy-protected can’t be transferred."
+          }
+        }
+      }
+    },
+    "%@ und %lld weitere" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ und %2$lld weitere"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ and %lld more"
+          }
+        }
+      }
+    },
+    "%@ von %@ belegt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ belegt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ of %@ used"
+          }
+        }
+      }
+    },
+    "%@ werden von der Disc gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ will be deleted from the disc."
+          }
+        }
+      }
+    },
+    "%@ wird von der Disc gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ will be deleted from the disc."
+          }
+        }
+      }
+    },
+    "%@ · %@ belegt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ · %2$@ belegt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ used"
+          }
+        }
+      }
+    },
+    "%@ · Album misst …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · measuring album…"
+          }
+        }
+      }
+    },
+    "%@ · gewählt %@ · %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ · gewählt %2$@ · %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · %@ selected · %@"
+          }
+        }
+      }
+    },
+    "%@ · passt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · fits"
+          }
+        }
+      }
+    },
+    "%@ · passt nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · doesn’t fit"
+          }
+        }
+      }
+    },
+    "%@ – Details zum Player" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ – Player Details"
+          }
+        }
+      }
+    },
+    "%@, nicht beschreibbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, not writable"
+          }
+        }
+      }
+    },
+    "%@, schreibgeschützt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, write-protected"
+          }
+        }
+      }
+    },
+    "%@. Einen Titel hierher ziehen, um ihn aus seiner Gruppe zu nehmen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Drag a track here to remove it from its group."
+          }
+        }
+      }
+    },
+    "%@. Titel hierher ziehen, um sie in diese Gruppe zu verschieben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@. Drag tracks here to move them into this group."
+          }
+        }
+      }
+    },
+    "%@: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: %@"
+          }
+        }
+      }
+    },
+    "%@: %@. Gerechnet mit den Titeln, die schon in der Warteschlange stehen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@. Gerechnet mit den Titeln, die schon in der Warteschlange stehen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: %2$@. Includes the tracks already in the queue."
+          }
+        }
+      }
+    },
+    "%lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld %%"
+          }
+        }
+      }
+    },
+    "%lld Dateien lassen sich nicht übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld files can’t be transferred"
+          }
+        }
+      }
+    },
+    "%lld Punkt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld points"
+          }
+        }
+      }
+    },
+    "%lld Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks"
+          }
+        }
+      }
+    },
+    "%lld Titel in der Warteschlange behalten ihre Dateien (%@) bis zur Übertragung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks in the queue keep their files (%@) until they are transferred."
+          }
+        }
+      }
+    },
+    "%lld Titel löschen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %lld Tracks…"
+          }
+        }
+      }
+    },
+    "%lld Titel löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete %lld tracks?"
+          }
+        }
+      }
+    },
+    "%lld Titel sind auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks are now on the disc."
+          }
+        }
+      }
+    },
+    "%lld Titel sind auf „%@“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Titel sind auf „%2$@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks are now on “%@”."
+          }
+        }
+      }
+    },
+    "%lld Titel warten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks waiting"
+          }
+        }
+      }
+    },
+    "%lld Titel warten in der Warteschlange · Übertragen mit ⌘↩" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks waiting in the queue · Transfer with ⌘↩"
+          }
+        }
+      }
+    },
+    "%lld Titel wurden hinzugefügt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks were added."
+          }
+        }
+      }
+    },
+    "%lld Titel übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks transferred"
+          }
+        }
+      }
+    },
+    "%lld Titel übertragen (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Titel übertragen (%2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer %lld Tracks (%@)"
+          }
+        }
+      }
+    },
+    "%lld Titel übertragen, nicht übertragen: %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Titel übertragen, nicht übertragen: %2$@."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks transferred; not transferred: %@."
+          }
+        }
+      }
+    },
+    "%lld Titel, %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Titel, %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks, %@"
+          }
+        }
+      }
+    },
+    "%lld Titel, %@. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld Titel, %2$@. %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld tracks, %@. %@"
+          }
+        }
+      }
+    },
+    "%lld fehlgeschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld failed"
+          }
+        }
+      }
+    },
+    "%lld warten noch auf „Übertragen“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld still waiting for “Transfer”."
+          }
+        }
+      }
+    },
+    "%lld übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld transferred"
+          }
+        }
+      }
+    },
+    "%lld/%lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld/%lld"
+          }
+        }
+      }
+    },
+    "+ %lld weitere" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "+ %lld more"
+          }
+        }
+      }
+    },
+    "1 Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track"
+          }
+        }
+      }
+    },
+    "1 Titel in der Warteschlange behält seine Datei (%@) bis zur Übertragung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track in the queue keeps its file (%@) until it is transferred."
+          }
+        }
+      }
+    },
+    "1 Titel ist auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track is now on the disc."
+          }
+        }
+      }
+    },
+    "1 Titel ist auf „%@“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track is now on “%@”."
+          }
+        }
+      }
+    },
+    "1 Titel wartet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track waiting"
+          }
+        }
+      }
+    },
+    "1 Titel wartet in der Warteschlange · Übertragen mit ⌘↩" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track waiting in the queue · Transfer with ⌘↩"
+          }
+        }
+      }
+    },
+    "1 Titel übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track transferred"
+          }
+        }
+      }
+    },
+    "1 Titel übertragen (%@)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer 1 Track (%@)"
+          }
+        }
+      }
+    },
+    "1 Titel, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track, %@"
+          }
+        }
+      }
+    },
+    "1 Titel, %@. %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 Titel, %1$@. %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 track, %@. %@"
+          }
+        }
+      }
+    },
+    "1 wartet noch auf „Übertragen“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 still waiting for “Transfer”."
+          }
+        }
+      }
+    },
+    "Abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "Abbruch nach Titel %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canceling after track %lld"
+          }
+        }
+      }
+    },
+    "Abspielen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play"
+          }
+        }
+      }
+    },
+    "Abspielen (Audio-CD)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play (Audio CD)"
+          }
+        }
+      }
+    },
+    "Abspielen (Leertaste)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play (Space)"
+          }
+        }
+      }
+    },
+    "Album" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Album"
+          }
+        }
+      }
+    },
+    "Alle %lld Titel auf der Disc werden gelöscht, dazu der Disc-Titel und die Gruppen." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Der Titel auf der Disc wird gelöscht, dazu der Disc-Titel und die Gruppen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Alle %lld Titel auf der Disc werden gelöscht, dazu der Disc-Titel und die Gruppen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "The track on the disc will be deleted, along with the disc title and the groups."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "All %lld tracks on the disc will be deleted, along with the disc title and the groups."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Alle %lld Titel auf „%@“ werden gelöscht, dazu der Disc-Titel und die Gruppen." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf „%2$@“ %#@titel@ gelöscht, dazu der Disc-Titel und die Gruppen."
+          },
+          "substitutions" : {
+            "titel" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "wird der Titel"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "werden alle %arg Titel"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@tracks@ on “%2$@” will be deleted, along with the disc title and the groups."
+          },
+          "substitutions" : {
+            "tracks" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "The track"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "All %arg tracks"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Alle Titel der Disc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All tracks on the disc"
+          }
+        }
+      }
+    },
+    "Alle Titel wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Select All Tracks"
+          }
+        }
+      }
+    },
+    "Allgemein" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "General"
+          }
+        }
+      }
+    },
+    "An den Anfang" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Top"
+          }
+        }
+      }
+    },
+    "Andere Ausgabe dieser CD bei MusicBrainz wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose another release of this CD on MusicBrainz"
+          }
+        }
+      }
+    },
+    "Angewendet: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applied: %@."
+          }
+        }
+      }
+    },
+    "Angleichen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normalize"
+          }
+        }
+      }
+    },
+    "Anpassung (Album gemeinsam): %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment (shared by the album): %@."
+          }
+        }
+      }
+    },
+    "Anpassung: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adjustment: %@."
+          }
+        }
+      }
+    },
+    "Ans Ende" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Bottom"
+          }
+        }
+      }
+    },
+    "Anschluss" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connection"
+          }
+        }
+      }
+    },
+    "App-Symbol" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App Icon"
+          }
+        }
+      }
+    },
+    "App-Symbol %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App icon %@"
+          }
+        }
+      }
+    },
+    "Audio-CD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Audio CD"
+          }
+        }
+      }
+    },
+    "Audiodateien hierher ziehen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag audio files here"
+          }
+        }
+      }
+    },
+    "Audiodateien oder Ordner in %@ hinzufügen (⌘O). Dateien lassen sich auch ins Fenster ziehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add audio files or folders in %@ (⌘O). You can also drag files into the window."
+          }
+        }
+      }
+    },
+    "Auf %@ umschalten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Switch to %@"
+          }
+        }
+      }
+    },
+    "Auf dem Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this Mac"
+          }
+        }
+      }
+    },
+    "Auf der Disc als Titel %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the disc as track %lld"
+          }
+        }
+      }
+    },
+    "Auf der Disc ist für diese Titel kein Platz mehr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There’s no more room on the disc for these tracks."
+          }
+        }
+      }
+    },
+    "Auf der Disc ist nicht genug Platz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not enough space on the disc"
+          }
+        }
+      }
+    },
+    "Auf der MiniDisc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On the MiniDisc"
+          }
+        }
+      }
+    },
+    "Auf diese Disc kann gerade nichts geschrieben werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing can be written to this disc right now."
+          }
+        }
+      }
+    },
+    "Auf dieser Disc sind keine Titel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no tracks on this disc."
+          }
+        }
+      }
+    },
+    "Aufnahmemodus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording Mode"
+          }
+        }
+      }
+    },
+    "Aufnahmemodus für neue Titel: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recording mode for new tracks: %@"
+          }
+        }
+      }
+    },
+    "Aus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "Aus Gruppe entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from Group"
+          }
+        }
+      }
+    },
+    "Aus der Liste entfernen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove from List"
+          }
+        }
+      }
+    },
+    "Ausgabe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release"
+          }
+        }
+      }
+    },
+    "Ausgabe %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ausgabe %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release %lld of %lld"
+          }
+        }
+      }
+    },
+    "Ausgewählte Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selected Tracks"
+          }
+        }
+      }
+    },
+    "Auswahl abspielen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Selection"
+          }
+        }
+      }
+    },
+    "Auswerfen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eject"
+          }
+        }
+      }
+    },
+    "Automatisch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic"
+          }
+        }
+      }
+    },
+    "Beende das andere Programm. Oft ist es Web MiniDisc im Browser (Tab schließen, notfalls den Browser beenden), eine zweite MacMiniDisc oder eine virtuelle Maschine, an die der Player durchgereicht ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit the other app. Often it’s Web MiniDisc in a browser (close the tab, or quit the browser if needed), a second MacMiniDisc, or a virtual machine the player is passed through to."
+          }
+        }
+      }
+    },
+    "Beim ersten Mal fragt macOS, ob MacMiniDisc auf Wechselmedien zugreifen darf. Ohne diesen Zugriff lässt sich die CD nicht lesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The first time, macOS asks whether MacMiniDisc may access removable volumes. Without this access the CD can’t be read."
+          }
+        }
+      }
+    },
+    "Beispiel: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Example: %@"
+          }
+        }
+      }
+    },
+    "Belegt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Use"
+          }
+        }
+      }
+    },
+    "Belegung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disc usage"
+          }
+        }
+      }
+    },
+    "Benenne Disc um …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renaming disc…"
+          }
+        }
+      }
+    },
+    "Benenne Gruppe um …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renaming group…"
+          }
+        }
+      }
+    },
+    "Benenne Titel %lld um …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Renaming track %lld…"
+          }
+        }
+      }
+    },
+    "Bereit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready"
+          }
+        }
+      }
+    },
+    "Bereit für Übertragung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ready to transfer"
+          }
+        }
+      }
+    },
+    "Bernsteinfarben beleuchtetes LCD wie an Kabelfernbedienungen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Amber backlit LCD like on wired remote controls."
+          }
+        }
+      }
+    },
+    "Blau beleuchtetes LCD mit hellen Punkten wie an späteren Portables und Autoradios." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue backlit LCD with bright dots like on later portables and car stereos."
+          }
+        }
+      }
+    },
+    "Blaues LCD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blue LCD"
+          }
+        }
+      }
+    },
+    "CD %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "CD %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CD %lld of %lld"
+          }
+        }
+      }
+    },
+    "CD lässt sich nicht lesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t Read the CD"
+          }
+        }
+      }
+    },
+    "Cover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover Art"
+          }
+        }
+      }
+    },
+    "Cover aus dem Cover Art Archive von MusicBrainz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cover art from the MusicBrainz Cover Art Archive"
+          }
+        }
+      }
+    },
+    "Daniil Cherednik und Mitwirkende, LGPL-2.1. ATRAC3-Encoder für LP2 und LP4, mit KISS FFT (BSD-3-Clause) und Tabellen aus FFmpeg (LGPL-2.1)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Daniil Cherednik and contributors, LGPL-2.1. ATRAC3 encoder for LP2 and LP4, with KISS FFT (BSD-3-Clause) and tables from FFmpeg (LGPL-2.1)."
+          }
+        }
+      }
+    },
+    "Dank an" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thanks to"
+          }
+        }
+      }
+    },
+    "Darstellung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appearance"
+          }
+        }
+      }
+    },
+    "Das hat nicht geklappt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That didn’t work"
+          }
+        }
+      }
+    },
+    "Das ist eine gepresste MiniDisc (z. B. ein gekauftes Album). Sie lässt sich nur abspielen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This is a pressed MiniDisc (e.g. a purchased album). It can only be played."
+          }
+        }
+      }
+    },
+    "Das kann dieser Player nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This player can’t do that"
+          }
+        }
+      }
+    },
+    "Das lässt sich nicht rückgängig machen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can’t be undone."
+          }
+        }
+      }
+    },
+    "Datei fehlt auf der CD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File missing on the CD"
+          }
+        }
+      }
+    },
+    "Dateiname" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File Name"
+          }
+        }
+      }
+    },
+    "Dauer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "Dazu kommen Dateien, die die Warteschlange nicht mehr braucht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files the queue no longer needs will be deleted too."
+          }
+        }
+      }
+    },
+    "Dekodiere … %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Decoding… %lld %%"
+          }
+        }
+      }
+    },
+    "Der Player antwortet nicht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The player isn’t responding"
+          }
+        }
+      }
+    },
+    "Der Player hat den Befehl abgelehnt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The player rejected the command"
+          }
+        }
+      }
+    },
+    "Der Player meldet nichts zu schreiben · Notfalls am Player Stopp drücken" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The player reported nothing to write · If needed, press Stop on the player"
+          }
+        }
+      }
+    },
+    "Der Stil lässt sich auch per Rechtsklick im Mini-Player wechseln." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You can also change the style by right-clicking in the Mini Player."
+          }
+        }
+      }
+    },
+    "Der Titel passt nicht mehr auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The track no longer fits on the disc."
+          }
+        }
+      }
+    },
+    "Der Titel, der gerade übertragen wird, läuft noch zu Ende; danach wird keiner mehr übertragen, auch keiner, der schon aufbereitet ist. Titel, die auf „Übertragen“ warten, bleiben in der Liste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The track being transferred right now is finished; after that no more tracks are transferred, not even ones already prepared. Tracks waiting for “Transfer” stay in the list."
+          }
+        }
+      }
+    },
+    "Der eingelesene Titel der Audio-CD wird vom Mac gelöscht. Reihst du ihn noch einmal ein, liest MacMiniDisc ihn wieder von der CD." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The imported track from the audio CD will be deleted from this Mac. If you add it to the queue again, MacMiniDisc will read it from the CD again."
+          }
+        }
+      }
+    },
+    "Die %lld Titel passen nicht mehr auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %lld tracks no longer fit on the disc."
+          }
+        }
+      }
+    },
+    "Die %lld eingelesenen Titel der Audio-CD werden vom Mac gelöscht. Reihst du sie noch einmal ein, liest MacMiniDisc sie wieder von der CD." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The %lld imported tracks from the audio CD will be deleted from this Mac. If you add them to the queue again, MacMiniDisc will read them from the CD again."
+          }
+        }
+      }
+    },
+    "Die Anhebung ist gekürzt, damit der Begrenzer höchstens %@ dB dämpft." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The boost is reduced so that the limiter attenuates by at most %@ dB."
+          }
+        }
+      }
+    },
+    "Die CD aus dem Laufwerk auswerfen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eject the CD from the drive."
+          }
+        }
+      }
+    },
+    "Die CD im Laufwerk des Mac. Titel daraus kommen erst auf deinen Wunsch in die Warteschlange." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CD in the Mac’s drive. Its tracks go into the queue only when you ask."
+          }
+        }
+      }
+    },
+    "Die CD wurde nicht vollständig eingelesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CD was not read completely."
+          }
+        }
+      }
+    },
+    "Die Datei lässt sich nicht übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file can’t be transferred"
+          }
+        }
+      }
+    },
+    "Die Disc hat sich inzwischen geändert. Es wurde nichts gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disc has changed in the meantime. Nothing was deleted."
+          }
+        }
+      }
+    },
+    "Die Disc ist nicht beschreibbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disc isn’t writable"
+          }
+        }
+      }
+    },
+    "Die Disc ist schreibgeschützt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disc is write-protected"
+          }
+        }
+      }
+    },
+    "Die Disc ist schreibgeschützt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The disc is write-protected."
+          }
+        }
+      }
+    },
+    "Die Lautheit ließ sich nicht messen (%@). Der Titel bleibt unverändert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The loudness couldn’t be measured (%@). The track stays unchanged."
+          }
+        }
+      }
+    },
+    "Die Lautheit wird gemessen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measuring loudness."
+          }
+        }
+      }
+    },
+    "Die Titel gehen unverändert auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks go to the disc unchanged."
+          }
+        }
+      }
+    },
+    "Die Titel passen nicht mehr auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The tracks no longer fit on the disc."
+          }
+        }
+      }
+    },
+    "Die neue Sprache gilt nach einem Neustart." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new language takes effect after a restart."
+          }
+        }
+      }
+    },
+    "Die neue Sprache gilt nach einem Neustart. Neu starten geht nach der Übertragung." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The new language takes effect after a restart. You can restart once the transfer has finished."
+          }
+        }
+      }
+    },
+    "Die wartenden Titel passen nicht auf die Disc. %@ Entferne Titel oder wähle für neue Titel LP2 oder LP4." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The waiting tracks don’t fit on the disc. %@ Remove tracks or choose LP2 or LP4 for new tracks."
+          }
+        }
+      }
+    },
+    "Die Übertragung wurde abgebrochen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The transfer was canceled."
+          }
+        }
+      }
+    },
+    "Die übrigen Titel des Albums werden noch gemessen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The album’s other tracks are still being measured."
+          }
+        }
+      }
+    },
+    "Diese CD ist mit angehobenen Höhen gemastert. MacMiniDisc senkt sie beim Einlesen wieder ab (De-Emphasis), wie ein CD-Spieler." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This CD was mastered with boosted treble. MacMiniDisc lowers it again while importing (de-emphasis), just like a CD player."
+          }
+        }
+      }
+    },
+    "Diese Disc ist nicht beschreibbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This disc isn’t writable"
+          }
+        }
+      }
+    },
+    "Diese Disc ist nicht beschreibbar (z. B. eine gepresste Disc)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This disc isn’t writable (e.g. a pressed disc)."
+          }
+        }
+      }
+    },
+    "Disc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disc"
+          }
+        }
+      }
+    },
+    "Disc konnte nicht gelesen werden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t read the disc"
+          }
+        }
+      }
+    },
+    "Disc löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase Disc"
+          }
+        }
+      }
+    },
+    "Disc löschen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase Disc…"
+          }
+        }
+      }
+    },
+    "Disc nicht lesbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disc Unreadable"
+          }
+        }
+      }
+    },
+    "Disc umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Disc"
+          }
+        }
+      }
+    },
+    "Disc umbenennen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Disc…"
+          }
+        }
+      }
+    },
+    "Disc-Titel bzw. Gruppe aus dem Album setzen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Set disc title or group from the album"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display"
+          }
+        }
+      }
+    },
+    "Display im Mini-Player" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Display in the Mini Player"
+          }
+        }
+      }
+    },
+    "Doppelte Spielzeit (ATRAC3, 132 kbit/s, kodiert von atracdenc)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Double playing time (ATRAC3, 132 kbps, encoded by atracdenc)"
+          }
+        }
+      }
+    },
+    "Drück am Player Stopp und versuch es noch einmal." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Press Stop on the player and try again."
+          }
+        }
+      }
+    },
+    "Dunkel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dark"
+          }
+        }
+      }
+    },
+    "E-Mail-Adresse" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Email Address"
+          }
+        }
+      }
+    },
+    "Ein Begrenzer hält die Spitzen unter −1 dBTP und dämpft sie um bis zu %@ dB." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A limiter keeps peaks below −1 dBTP and attenuates them by up to %@ dB."
+          }
+        }
+      }
+    },
+    "Ein Begrenzer hält die Spitzen unter −1 dBTP." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A limiter keeps peaks below −1 dBTP."
+          }
+        }
+      }
+    },
+    "Ein Klick aufs Display wechselt zwischen Zeit, Restzeit und Disc-Titel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Click the display to switch between time, remaining time and disc title."
+          }
+        }
+      }
+    },
+    "Ein Objekt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An item"
+          }
+        }
+      }
+    },
+    "Ein Rechtsklick wählt den Stil des Displays." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right-click to choose the display style."
+          }
+        }
+      }
+    },
+    "Ein Titel wurde hinzugefügt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One track was added."
+          }
+        }
+      }
+    },
+    "Ein anderes Programm benutzt den Player" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another app is using the player"
+          }
+        }
+      }
+    },
+    "Ein anderes Programm hat den Player geöffnet. Er lässt sich immer nur von einem Programm gleichzeitig benutzen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Another app has opened the player. It can only be used by one app at a time."
+          }
+        }
+      }
+    },
+    "Eine MiniDisc hat nur begrenzt Platz für Namen, insgesamt knapp 1800 Zeichen. Der neue Name passt nicht mehr hinein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A MiniDisc has limited space for names, just under 1,800 characters in total. The new name no longer fits."
+          }
+        }
+      }
+    },
+    "Eine eingelegte CD zeigt MacMiniDisc nur an; in die Warteschlange kommt sie erst mit „In die Warteschlange“ oder „Einlesen und übertragen“. Auf eine leere MiniDisc kommt „Interpret - Album“ als Disc-Titel, sonst stehen die Titel in einer Gruppe mit dem Albumnamen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacMiniDisc only shows an inserted CD; it goes into the queue only with “Add to Queue” or “Import and Transfer”. An empty MiniDisc gets “Artist - Album” as its disc title, otherwise the tracks go into a group named after the album."
+          }
+        }
+      }
+    },
+    "Einlesen und übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import and Transfer"
+          }
+        }
+      }
+    },
+    "Entfernt übertragene, fehlgeschlagene und abgebrochene Titel aus der Liste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removes transferred, failed and canceled tracks from the list."
+          }
+        }
+      }
+    },
+    "Erneut einlesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
+          }
+        }
+      }
+    },
+    "Erneut lesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read Again"
+          }
+        }
+      }
+    },
+    "Erneut suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search Again"
+          }
+        }
+      }
+    },
+    "Erneut verbinden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reconnect"
+          }
+        }
+      }
+    },
+    "Es ist keine Disc eingelegt, oder sie wird gerade noch gelesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disc is inserted, or it is still being read."
+          }
+        }
+      }
+    },
+    "Es ist keine beschreibbare Disc eingelegt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No writable disc is inserted."
+          }
+        }
+      }
+    },
+    "Es sind %lld Player angeschlossen. MacMiniDisc verwendet einen davon." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld players are connected. MacMiniDisc uses one of them."
+          }
+        }
+      }
+    },
+    "Es werden gerade Titel übertragen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks are being transferred."
+          }
+        }
+      }
+    },
+    "Fehler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error"
+          }
+        }
+      }
+    },
+    "Fehlerbericht in die Zwischenablage kopiert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Error report copied to the clipboard"
+          }
+        }
+      }
+    },
+    "Fehlerbericht kopieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy Error Report"
+          }
+        }
+      }
+    },
+    "Fehlt der Titel in der Datei, nimmt MacMiniDisc den Dateinamen. In der Warteschlange lässt sich der Name vor dem Übertragen noch ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the file has no title, MacMiniDisc uses the file name. You can still change the name in the queue before transferring."
+          }
+        }
+      }
+    },
+    "Finalisieren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finalize"
+          }
+        }
+      }
+    },
+    "Format" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Format"
+          }
+        }
+      }
+    },
+    "Fortschritt beim Einlesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import progress"
+          }
+        }
+      }
+    },
+    "Frei: %@. Der Player meldet die freie Zeit in SP; in LP2 passt doppelt, in LP4 viermal so viel darauf. Die Anzeige folgt dem Aufnahmemodus für neue Titel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free: %@. The player reports free time in SP; LP2 fits twice as much, LP4 four times as much. The display follows the recording mode for new tracks."
+          }
+        }
+      }
+    },
+    "Ganze Disc löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erase the entire disc?"
+          }
+        }
+      }
+    },
+    "Gelöscht werden Dateien, die die Warteschlange nicht mehr braucht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Files the queue no longer needs will be deleted."
+          }
+        }
+      }
+    },
+    "Gemessen wird die gefühlte Lautheit (EBU R128). Leiser machen geht immer; lauter nur bis −1 dBTP, ein Begrenzer fängt höchstens 4 dB Spitzen ab. Standard −16 LUFS. Die Dateien bleiben unverändert." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measures perceived loudness (EBU R128). Tracks can always be made quieter; louder only up to −1 dBTP, with a limiter catching at most 4 dB of peaks. Default −16 LUFS. Your files stay unchanged."
+          }
+        }
+      }
+    },
+    "Gemessen: %@, True Peak %@ dBTP." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gemessen: %1$@, True Peak %2$@ dBTP."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measured: %@, true peak %@ dBTP."
+          }
+        }
+      }
+    },
+    "Gemessen: %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measured: %@."
+          }
+        }
+      }
+    },
+    "Gerät schreibt den Titel …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Device is writing the track…"
+          }
+        }
+      }
+    },
+    "Gerätestatus und Disc neu einlesen (⌘R)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload device status and disc (⌘R)"
+          }
+        }
+      }
+    },
+    "Gerätezustand: Pause" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused"
+          }
+        }
+      }
+    },
+    "Gerätezustand: Wiedergabe" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiedergabe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing"
+          }
+        }
+      }
+    },
+    "Gesamtfortschritt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Overall progress"
+          }
+        }
+      }
+    },
+    "Geschützt: Dieser Titel lässt sich nicht bearbeiten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Protected: this track can’t be edited."
+          }
+        }
+      }
+    },
+    "Gestoppt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stopped"
+          }
+        }
+      }
+    },
+    "Gilt sofort für das Symbol im Dock. Im Finder und im Dock, wenn MacMiniDisc nicht läuft, zeigt macOS immer das dunkle Symbol." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Applies to the Dock icon right away. In the Finder, and in the Dock while MacMiniDisc isn't running, macOS always shows the dark icon."
+          }
+        }
+      }
+    },
+    "Graugrünes LCD wie an tragbaren Recordern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gray-green LCD like on portable recorders."
+          }
+        }
+      }
+    },
+    "Grundlage von netmd-js." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The basis of netmd-js."
+          }
+        }
+      }
+    },
+    "Gruppe anlegen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Group"
+          }
+        }
+      }
+    },
+    "Gruppe auflösen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungroup"
+          }
+        }
+      }
+    },
+    "Gruppe aus %lld Titeln erstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Group from %lld Tracks"
+          }
+        }
+      }
+    },
+    "Gruppe aus Auswahl erstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Group from Selection"
+          }
+        }
+      }
+    },
+    "Gruppe aus diesem Titel erstellen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Create Group from This Track"
+          }
+        }
+      }
+    },
+    "Gruppe ohne Namen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unnamed group"
+          }
+        }
+      }
+    },
+    "Gruppe umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Group"
+          }
+        }
+      }
+    },
+    "Gruppe umbenennen mit vollbreitem Namen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Group with Full-Width Name…"
+          }
+        }
+      }
+    },
+    "Gruppe „%@“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group “%@”"
+          }
+        }
+      }
+    },
+    "Hell" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Light"
+          }
+        }
+      }
+    },
+    "Hilft das nicht: Player ausschalten und wieder einschalten. Bei Batteriebetrieb eine frische Batterie einlegen oder das Netzteil anschließen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If that doesn’t help: turn the player off and on again. On battery power, insert a fresh battery or connect the power adapter."
+          }
+        }
+      }
+    },
+    "Hilft das nicht: USB-Kabel abziehen und wieder einstecken." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If that doesn’t help: unplug the USB cable and plug it back in."
+          }
+        }
+      }
+    },
+    "Hängt der Player an einem USB-Hub, Dock oder Mehrfach-Adapter, steck ihn direkt am Mac ein. Manche Hubs liefern zu wenig Strom oder verlieren die Verbindung zu älteren USB-Geräten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the player is connected through a USB hub, dock or multiport adapter, plug it directly into the Mac. Some hubs supply too little power or lose the connection to older USB devices."
+          }
+        }
+      }
+    },
+    "Hängt die wartenden Titel an die laufende Übertragung an (⌘↩)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds the waiting tracks to the running transfer (⌘↩)."
+          }
+        }
+      }
+    },
+    "Höhe der Übertragungsleiste" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer bar height"
+          }
+        }
+      }
+    },
+    "Hört nach dem laufenden Titel auf. Schon eingelesene Titel bleiben in der Warteschlange." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stops after the current track. Tracks already imported stay in the queue."
+          }
+        }
+      }
+    },
+    "Im CD-Laufwerk" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In the CD Drive"
+          }
+        }
+      }
+    },
+    "Im Finder zeigen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Finder"
+          }
+        }
+      }
+    },
+    "Im Ordner „%@“ sind keine Audiodateien." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder “%@” contains no audio files."
+          }
+        }
+      }
+    },
+    "In Gruppe verschieben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move to Group"
+          }
+        }
+      }
+    },
+    "In Hell ein graugrünes LCD, in Dunkel eine türkis leuchtende Anzeige (VFD)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A gray-green LCD in light mode, a glowing turquoise display (VFD) in dark mode."
+          }
+        }
+      }
+    },
+    "In die Warteschlange" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add to Queue"
+          }
+        }
+      }
+    },
+    "Inhaltsverzeichnis geschrieben · Die Disc lässt sich entnehmen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TOC written · You can remove the disc now"
+          }
+        }
+      }
+    },
+    "Inhaltsverzeichnis jetzt auf die Disc schreiben. Danach lässt sich die Disc entnehmen, ohne am Player Stopp zu drücken (⌘S)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write the table of contents (TOC) to the disc now, so you can remove the disc without pressing Stop on the player (⌘S)."
+          }
+        }
+      }
+    },
+    "Interpret" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artist"
+          }
+        }
+      }
+    },
+    "Interpret - Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Artist - Title"
+          }
+        }
+      }
+    },
+    "Jeder Titel wird auf die Ziel-Lautheit gebracht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Each track is brought to the target loudness."
+          }
+        }
+      }
+    },
+    "Jetzt neu starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restart Now"
+          }
+        }
+      }
+    },
+    "Kein Cover" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Cover Art"
+          }
+        }
+      }
+    },
+    "Kein Gerät" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Device"
+          }
+        }
+      }
+    },
+    "Kein MiniDisc-Gerät" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not a MiniDisc device"
+          }
+        }
+      }
+    },
+    "Kein NetMD-Player angeschlossen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No NetMD player connected"
+          }
+        }
+      }
+    },
+    "Kein Platz mehr für Titelnamen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No more room for track names"
+          }
+        }
+      }
+    },
+    "Kein Player angeschlossen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No player connected"
+          }
+        }
+      }
+    },
+    "Kein Zugriff auf die CD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Access to the CD"
+          }
+        }
+      }
+    },
+    "Kein vollbreiter Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No full-width title"
+          }
+        }
+      }
+    },
+    "Keine Audio-CD" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Audio CD"
+          }
+        }
+      }
+    },
+    "Keine Disc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Disc"
+          }
+        }
+      }
+    },
+    "Keine Disc eingelegt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No disc inserted"
+          }
+        }
+      }
+    },
+    "Keine Namen gefunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No names found"
+          }
+        }
+      }
+    },
+    "Keine Titel gewählt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tracks selected"
+          }
+        }
+      }
+    },
+    "Keine Titel in der Warteschlange" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No tracks in the queue"
+          }
+        }
+      }
+    },
+    "Keine Verbindung zum Player" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No connection to the player"
+          }
+        }
+      }
+    },
+    "Keine beschreibbare MiniDisc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recordable MiniDisc"
+          }
+        }
+      }
+    },
+    "Keine beschreibbare MiniDisc. Lege eine in den Player, um die Titel einzulesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No recordable MiniDisc. Insert one into the player to import the tracks."
+          }
+        }
+      }
+    },
+    "Keinen Titel wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deselect All Tracks"
+          }
+        }
+      }
+    },
+    "Kodiere im Voraus nach %@ … %lld %%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodiere im Voraus nach %1$@ … %2$lld %%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encoding to %@ in advance… %lld %%"
+          }
+        }
+      }
+    },
+    "Kodiere nach %@ … %lld %%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kodiere nach %1$@ … %2$lld %%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encoding to %@… %lld %%"
+          }
+        }
+      }
+    },
+    "Kodiert, wartet auf die Übertragung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encoded, waiting for the transfer"
+          }
+        }
+      }
+    },
+    "Kodiert, wartet auf „Übertragen“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encoded, waiting for “Transfer”"
+          }
+        }
+      }
+    },
+    "Kodiert, wird gleich übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encoded, transferring shortly"
+          }
+        }
+      }
+    },
+    "Kopiergeschützte Titel und Streams, z. B. aus Apple Music, lassen sich nicht übertragen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copy-protected tracks and streams, e.g. from Apple Music, can’t be transferred."
+          }
+        }
+      }
+    },
+    "LCD mit Licht" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Backlit LCD"
+          }
+        }
+      }
+    },
+    "Lautstärke" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loudness"
+          }
+        }
+      }
+    },
+    "Lautstärke angleichen, Ziel %@ LUFS (in den Einstellungen). %@ Gilt für Titel, deren Übertragung noch nicht begonnen hat." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lautstärke angleichen, Ziel %1$@ LUFS (in den Einstellungen). %2$@ Gilt für Titel, deren Übertragung noch nicht begonnen hat."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Normalize loudness, target %@ LUFS (in Settings). %@ Applies to tracks whose transfer hasn’t started yet."
+          }
+        }
+      }
+    },
+    "Lautstärke beim Übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Loudness When Transferring"
+          }
+        }
+      }
+    },
+    "Leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empty"
+          }
+        }
+      }
+    },
+    "Leere Disc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blank Disc"
+          }
+        }
+      }
+    },
+    "Leg eine beschreibbare MiniDisc ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert a recordable MiniDisc."
+          }
+        }
+      }
+    },
+    "Lege Gruppe an …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creating group…"
+          }
+        }
+      }
+    },
+    "Lege eine Audio-CD in das CD-Laufwerk des Mac. Sie erscheint dann in der Seitenleiste." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert an audio CD into the Mac’s CD drive. It then appears in the sidebar."
+          }
+        }
+      }
+    },
+    "Lege eine MiniDisc ein. Sie wird automatisch eingelesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert a MiniDisc. It will be read automatically."
+          }
+        }
+      }
+    },
+    "Lese CD …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading CD …"
+          }
+        }
+      }
+    },
+    "Lese Disc …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading disc…"
+          }
+        }
+      }
+    },
+    "Lese Titel %lld von %lld · %lld %%" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Lese Titel %1$lld von %2$lld · %3$lld %%"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading track %lld of %lld · %lld %%"
+          }
+        }
+      }
+    },
+    "Lese Titel %lld von %lld …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lese Titel %1$lld von %2$lld …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading track %lld of %lld…"
+          }
+        }
+      }
+    },
+    "Lesen fehlgeschlagen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading failed"
+          }
+        }
+      }
+    },
+    "Level 1" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 1"
+          }
+        }
+      }
+    },
+    "Level 2" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 2"
+          }
+        }
+      }
+    },
+    "Level 3" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Level 3"
+          }
+        }
+      }
+    },
+    "Liest Inhaltsverzeichnis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reading TOC"
+          }
+        }
+      }
+    },
+    "Liest die gewählten Titel ein und überträgt sie gleich auf die MiniDisc, jeden Titel, sobald er gelesen ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imports the selected tracks and transfers each one to the MiniDisc as soon as it has been read."
+          }
+        }
+      }
+    },
+    "Liest die gewählten Titel ein. Sie warten in der Warteschlange, bis du „Übertragen“ wählst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imports the selected tracks. They wait in the queue until you choose “Transfer”."
+          }
+        }
+      }
+    },
+    "Liste leeren" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear List"
+          }
+        }
+      }
+    },
+    "Loslassen, um die Titel in %@ auf die Disc zu übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release to transfer the tracks to the disc in %@"
+          }
+        }
+      }
+    },
+    "Loslassen, um die Titel in %@ in die Warteschlange zu legen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Release to add the tracks to the queue in %@"
+          }
+        }
+      }
+    },
+    "Lösch Titel, die du nicht mehr brauchst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete tracks you no longer need."
+          }
+        }
+      }
+    },
+    "Lösche %lld Titel …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleting %lld tracks…"
+          }
+        }
+      }
+    },
+    "Lösche Titel %lld …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleting track %lld…"
+          }
+        }
+      }
+    },
+    "Lösche die Disc …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erasing the disc…"
+          }
+        }
+      }
+    },
+    "Löschen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "Löse Gruppe auf …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungrouping…"
+          }
+        }
+      }
+    },
+    "MacMiniDisc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacMiniDisc"
+          }
+        }
+      }
+    },
+    "MacMiniDisc beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit MacMiniDisc"
+          }
+        }
+      }
+    },
+    "MacMiniDisc ist freie Software unter der GNU General Public License, Version 2. Es gibt KEINERLEI GARANTIE. Der Quelltext von atracdenc liegt dem Projekt bei." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacMiniDisc is free software under the GNU General Public License, version 2. It comes with ABSOLUTELY NO WARRANTY. The source code of atracdenc is included with the project."
+          }
+        }
+      }
+    },
+    "Messung ließ sich nicht starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Measurement couldn’t be started"
+          }
+        }
+      }
+    },
+    "MiniDisc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MiniDisc"
+          }
+        }
+      }
+    },
+    "MiniDisc spielt · Ton nur am Audioausgang des Players" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MiniDisc playing · Sound only from the player's audio output"
+          }
+        }
+      }
+    },
+    "MiniDiscs speichern nur ASCII und Kana. Andere Zeichen werden umgeschrieben." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MiniDiscs store only ASCII and kana. Other characters are converted."
+          }
+        }
+      }
+    },
+    "Mitteilung, wenn die Übertragung fertig ist oder ein Fehler auftritt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notify me when the transfer is finished or an error occurs"
+          }
+        }
+      }
+    },
+    "Mitteilungen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications"
+          }
+        }
+      }
+    },
+    "Mitteilungen sind in den Systemeinstellungen für MacMiniDisc ausgeschaltet." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications for MacMiniDisc are turned off in System Settings."
+          }
+        }
+      }
+    },
+    "Modus" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode"
+          }
+        }
+      }
+    },
+    "Nach dem Einlesen auswerfen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eject after importing"
+          }
+        }
+      }
+    },
+    "Nach oben verschieben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Up"
+          }
+        }
+      }
+    },
+    "Nach unten verschieben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Down"
+          }
+        }
+      }
+    },
+    "Namen und Cover suchen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Look up names and cover art"
+          }
+        }
+      }
+    },
+    "Namen von Hand geändert" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names edited by hand"
+          }
+        }
+      }
+    },
+    "Neu einlesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reload"
+          }
+        }
+      }
+    },
+    "Neue Gruppe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Group"
+          }
+        }
+      }
+    },
+    "Neue Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Tracks"
+          }
+        }
+      }
+    },
+    "Neue Titel gehen gleich auf die Disc, während einer Übertragung hinten dran. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New tracks go to the disc right away, or are added to the end of a running transfer. The mode applies to tracks added afterwards; you can also switch it in the toolbar."
+          }
+        }
+      }
+    },
+    "Neue Titel in %@ aufnehmen: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Neue Titel in %1$@ aufnehmen: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Record new tracks in %@: %@"
+          }
+        }
+      }
+    },
+    "Neue Titel warten in der Warteschlange, bis du „Übertragen“ wählst (⌘↩). LP-Titel werden dort schon kodiert. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New tracks wait in the queue until you choose “Transfer” (⌘↩). LP tracks are already encoded there. The mode applies to tracks added afterwards; you can also switch it in the toolbar."
+          }
+        }
+      }
+    },
+    "Nicht beschreibbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Writable"
+          }
+        }
+      }
+    },
+    "Nicht jeder NetMD-Player kann alles. Ältere Geräte nehmen zum Beispiel kein LP2 oder LP4 an; dann hilft SP." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not every NetMD player supports everything. Older devices, for example, don’t accept LP2 or LP4; use SP instead."
+          }
+        }
+      }
+    },
+    "Nicht verbunden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not Connected"
+          }
+        }
+      }
+    },
+    "Nicht übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Not transferred"
+          }
+        }
+      }
+    },
+    "Nichts zu finalisieren: Alle Änderungen stehen auf der Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to finalize: all changes are on the disc."
+          }
+        }
+      }
+    },
+    "Nichts zu löschen · Der Zwischenspeicher ist leer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to delete · The cache is empty"
+          }
+        }
+      }
+    },
+    "Nichts zu löschen · Die Warteschlange braucht ihre Dateien noch" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing to delete · The queue still needs its files"
+          }
+        }
+      }
+    },
+    "Nr." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No."
+          }
+        }
+      }
+    },
+    "Nur Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title Only"
+          }
+        }
+      }
+    },
+    "Nächster Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Track"
+          }
+        }
+      }
+    },
+    "Nächster Titel (⌥⌘→)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Next Track (⌥⌘→)"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Oder leg eine andere Disc ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Or insert a different disc."
+          }
+        }
+      }
+    },
+    "Ohne E-Mail-Adresse kann MusicBrainz die Anfragen bremsen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Without an email address, MusicBrainz may slow down requests."
+          }
+        }
+      }
+    },
+    "Ohne Gruppe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ungrouped"
+          }
+        }
+      }
+    },
+    "Ohne Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Untitled"
+          }
+        }
+      }
+    },
+    "Passt nicht auf die Disc. %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Doesn’t fit on the disc. %@"
+          }
+        }
+      }
+    },
+    "Pause" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        }
+      }
+    },
+    "Pause (Audio-CD)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause (Audio CD)"
+          }
+        }
+      }
+    },
+    "Pause (Leertaste)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause (Space)"
+          }
+        }
+      }
+    },
+    "Pausiert: Titel %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Paused: track %lld"
+          }
+        }
+      }
+    },
+    "Player" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Player"
+          }
+        }
+      }
+    },
+    "Player wählen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose Player"
+          }
+        }
+      }
+    },
+    "Position im Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position in track"
+          }
+        }
+      }
+    },
+    "Pro Album" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per Album"
+          }
+        }
+      }
+    },
+    "Pro Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per Track"
+          }
+        }
+      }
+    },
+    "Prüfe, ob das USB-Kabel fest steckt, und steck den Player neu ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check that the USB cable is firmly connected, and plug the player in again."
+          }
+        }
+      }
+    },
+    "Prüfe, ob die Disc schreibgeschützt oder voll ist und ob die Tastensperre (Hold) aus ist." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check whether the disc is write-protected or full, and whether the key lock (Hold) is off."
+          }
+        }
+      }
+    },
+    "Prüfe, ob sie sich in QuickTime Player abspielen lässt." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check whether it plays in QuickTime Player."
+          }
+        }
+      }
+    },
+    "Quelle: CD-Text" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: CD-Text"
+          }
+        }
+      }
+    },
+    "Quelle: MusicBrainz" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: MusicBrainz"
+          }
+        }
+      }
+    },
+    "Quelle: macOS (wie im Finder)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source: macOS (as in the Finder)"
+          }
+        }
+      }
+    },
+    "Rot leuchtende LED-Punkte hinter getöntem Glas wie an Hi-Fi-Bausteinen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glowing red LED dots behind tinted glass like on hi-fi components."
+          }
+        }
+      }
+    },
+    "Rote LED" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red LED"
+          }
+        }
+      }
+    },
+    "Rückfragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Confirmations"
+          }
+        }
+      }
+    },
+    "Schließe einen NetMD-Player per USB an. MacMiniDisc verbindet sich dann von selbst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect a NetMD player via USB. MacMiniDisc then connects automatically."
+          }
+        }
+      }
+    },
+    "Schließe einen Player per USB an. MacMiniDisc verbindet sich dann von selbst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect a player via USB. MacMiniDisc then connects automatically."
+          }
+        }
+      }
+    },
+    "Schraffiert: Platz, den die Titel der Warteschlange auf der Disc brauchen werden." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hatched: space the tracks in the queue will take up on the disc."
+          }
+        }
+      }
+    },
+    "Schreibe Inhaltsverzeichnis …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing TOC…"
+          }
+        }
+      }
+    },
+    "Schreibgeschützt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write-Protected"
+          }
+        }
+      }
+    },
+    "Schreibt Inhaltsverzeichnis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Writing TOC"
+          }
+        }
+      }
+    },
+    "Seitenleiste ausblenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hide Sidebar"
+          }
+        }
+      }
+    },
+    "Seitenleiste einblenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Sidebar"
+          }
+        }
+      }
+    },
+    "Spielt: Titel %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playing: track %lld"
+          }
+        }
+      }
+    },
+    "Sprache" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Language"
+          }
+        }
+      }
+    },
+    "Stand" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Status"
+          }
+        }
+      }
+    },
+    "Stefano Brilli und Mitwirkende, GPL-2.0. Das NetMD-Protokoll ist ein Swift-Port davon." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stefano Brilli and contributors, GPL-2.0. The NetMD protocol is a Swift port of it."
+          }
+        }
+      }
+    },
+    "Stereo in voller Qualität (ATRAC, kodiert vom Gerät)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stereo in full quality (ATRAC, encoded by the device)"
+          }
+        }
+      }
+    },
+    "Stille" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Silence"
+          }
+        }
+      }
+    },
+    "Stopp" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop"
+          }
+        }
+      }
+    },
+    "Stopp (⌘.)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stop (⌘.)"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System"
+          }
+        }
+      }
+    },
+    "Systemeinstellungen öffnen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open System Settings"
+          }
+        }
+      }
+    },
+    "Systemeinstellungen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System Settings…"
+          }
+        }
+      }
+    },
+    "Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Title"
+          }
+        }
+      }
+    },
+    "Titel %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track %lld"
+          }
+        }
+      }
+    },
+    "Titel %lld abspielen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Play Track %lld"
+          }
+        }
+      }
+    },
+    "Titel %lld einlesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import track %lld"
+          }
+        }
+      }
+    },
+    "Titel %lld löschen?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete track %lld?"
+          }
+        }
+      }
+    },
+    "Titel %lld umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Track %lld"
+          }
+        }
+      }
+    },
+    "Titel desselben Albums bekommen eine gemeinsame Anpassung und behalten ihr Verhältnis zueinander; Titel ohne Album werden einzeln angepasst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks from the same album get a shared adjustment and keep their relative levels; tracks without an album are adjusted individually."
+          }
+        }
+      }
+    },
+    "Titel hinzufügen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Tracks"
+          }
+        }
+      }
+    },
+    "Titel hinzufügen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Tracks…"
+          }
+        }
+      }
+    },
+    "Titel löschen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Tracks…"
+          }
+        }
+      }
+    },
+    "Titel umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename Track"
+          }
+        }
+      }
+    },
+    "Titel und Zeit als normaler Text, ohne Display." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track and time as plain text, without the display."
+          }
+        }
+      }
+    },
+    "Titel verschieben" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Tracks"
+          }
+        }
+      }
+    },
+    "Titel vor der Übertragung umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename track before transfer"
+          }
+        }
+      }
+    },
+    "Titel, die auf die Disc sollen. Audiodateien lassen sich hierher ziehen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracks to put on the disc. You can drag audio files here."
+          }
+        }
+      }
+    },
+    "Titelname" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Track Name"
+          }
+        }
+      }
+    },
+    "Trotzdem beenden" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quit Anyway"
+          }
+        }
+      }
+    },
+    "Türkis leuchtende Anzeige (VFD) wie an MiniDisc-Decks." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Glowing turquoise display (VFD) like on MiniDisc decks."
+          }
+        }
+      }
+    },
+    "USB-ID" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB ID"
+          }
+        }
+      }
+    },
+    "USB-Name" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "USB Name"
+          }
+        }
+      }
+    },
+    "Umbenennen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
+          }
+        }
+      }
+    },
+    "Umbenennen mit vollbreitem Titel …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename with Full-Width Title…"
+          }
+        }
+      }
+    },
+    "Umbenennen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename…"
+          }
+        }
+      }
+    },
+    "Unbekannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        }
+      }
+    },
+    "Verbinde …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connecting…"
+          }
+        }
+      }
+    },
+    "Verschiebe %lld Titel …" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschiebe %lld Titel …"
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Moving %lld track…"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Moving %lld tracks…"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Verschiebe Titel %lld …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Moving track %lld…"
+          }
+        }
+      }
+    },
+    "Version %@ (%@)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %1$@ (%2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@ (%@)"
+          }
+        }
+      }
+    },
+    "Vierfache Spielzeit (ATRAC3, 66 kbit/s, Joint Stereo, kodiert von atracdenc)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Four times the playing time (ATRAC3, 66 kbps, joint stereo, encoded by atracdenc)"
+          }
+        }
+      }
+    },
+    "Vollbreiter Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full-Width Title"
+          }
+        }
+      }
+    },
+    "Vollbreiter Titel (Japanisch)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full-Width Title (Japanese)"
+          }
+        }
+      }
+    },
+    "Vor dem Löschen der ganzen Disc fragt MacMiniDisc immer." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacMiniDisc always asks before erasing the entire disc."
+          }
+        }
+      }
+    },
+    "Vor dem Löschen von Titeln fragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ask before deleting tracks"
+          }
+        }
+      }
+    },
+    "Vorheriger Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Track"
+          }
+        }
+      }
+    },
+    "Vorheriger Titel (⌥⌘←)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Previous Track (⌥⌘←)"
+          }
+        }
+      }
+    },
+    "Vorschau" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        }
+      }
+    },
+    "Vorspulen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fast Forward"
+          }
+        }
+      }
+    },
+    "Warteschlange" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Queue"
+          }
+        }
+      }
+    },
+    "Wartet auf die Übertragung" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for the transfer"
+          }
+        }
+      }
+    },
+    "Wartet auf „Übertragen“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for “Transfer”"
+          }
+        }
+      }
+    },
+    "Weiter übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continue Transfer"
+          }
+        }
+      }
+    },
+    "Wenn du MacMiniDisc jetzt beendest, fehlt der laufende Titel auf der Disc. Mit „Disc > Übertragung abbrechen“ endet sie sauber nach diesem Titel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you quit MacMiniDisc now, the current track will be missing from the disc. Choose “Disc > Cancel Transfer” to stop cleanly after this track."
+          }
+        }
+      }
+    },
+    "Wiedergabe" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Playback"
+          }
+        }
+      }
+    },
+    "Wird abgebrochen …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Canceling…"
+          }
+        }
+      }
+    },
+    "Wird gespeichert als „%@“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Will be saved as “%@”"
+          }
+        }
+      }
+    },
+    "Wird nur von Geräten angezeigt, die Kanji und Kana darstellen können." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only shown by devices that can display kanji and kana."
+          }
+        }
+      }
+    },
+    "Wirf die Disc aus und schieb den kleinen Schieber an ihrer Kante so, dass das Loch geschlossen ist. Leg sie dann wieder ein." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eject the disc and slide the small tab on its edge so that the hole is closed. Then insert it again."
+          }
+        }
+      }
+    },
+    "Wähl einen kürzeren Namen oder kürze die Namen anderer Titel oder Gruppen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a shorter name, or shorten the names of other tracks or groups."
+          }
+        }
+      }
+    },
+    "Wähl für neue Titel LP2 (doppelte Spielzeit) oder LP4 (vierfache)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose LP2 (double playing time) or LP4 (four times) for new tracks."
+          }
+        }
+      }
+    },
+    "Wähle danach „Erneut verbinden“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then choose “Reconnect”."
+          }
+        }
+      }
+    },
+    "Während der Übertragung zeigt das Dock-Symbol den Fortschritt und die Anzahl der Titel, die noch fehlen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "During a transfer, the Dock icon shows the progress and the number of tracks still to go."
+          }
+        }
+      }
+    },
+    "Während eingelesen oder übertragen wird, lässt sich der Zwischenspeicher nicht leeren. Es wurde nichts gelöscht." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cache can’t be cleared while a CD is being imported or tracks are being transferred. Nothing was deleted."
+          }
+        }
+      }
+    },
+    "Zieh das USB-Kabel am Player ab, warte etwa fünf Sekunden und steck es wieder ein. Im Display sollte danach wieder die PC-Verbindung stehen (z. B. „PC → → MD“)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unplug the USB cable from the player, wait about five seconds and plug it back in. The display should then show the PC connection again (e.g. “PC → → MD”)."
+          }
+        }
+      }
+    },
+    "Ziehe Audiodateien hierher oder wähle „Titel hinzufügen …“ (⌘O)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag audio files here or choose “Add Tracks…” (⌘O)."
+          }
+        }
+      }
+    },
+    "Ziehe Audiodateien hierher oder wähle „Titel hinzufügen …“ (⌘O). Sie warten hier, bis du „Übertragen“ wählst." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag audio files here or choose “Add Tracks…” (⌘O). They wait here until you choose “Transfer”."
+          }
+        }
+      }
+    },
+    "Ziehen ändert die Höhe der Leiste. Doppelklick stellt die Standardhöhe her." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drag to change the height of the bar. Double-click to restore the standard height."
+          }
+        }
+      }
+    },
+    "Ziel-Lautheit" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target Loudness"
+          }
+        }
+      }
+    },
+    "Zuerst gilt der CD-Text auf der CD; die übrigen Namen und das Cover kommen aus der freien Datenbank MusicBrainz und ihrem Cover Art Archive. Gesendet werden nur eine Kennung der CD, die Längen der Titel und die E-Mail-Adresse, die MusicBrainz als Kontakt verlangt. Gefundenes merkt sich MacMiniDisc für das nächste Mal. Auf der CD-Seite lassen sich alle Namen ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CD-Text on the CD comes first; other names and the cover art come from the free MusicBrainz database and its Cover Art Archive. Only an identifier of the CD, the lengths of its tracks and the email address MusicBrainz asks for as a contact are sent. MacMiniDisc remembers what it finds for next time. All names can be changed on the CD page."
+          }
+        }
+      }
+    },
+    "Zurückspulen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rewind"
+          }
+        }
+      }
+    },
+    "Zwischen Mac und Player liegen %lld USB-Hubs (auch Docks und Adapter mit mehreren Anschlüssen zählen). Steck den Player möglichst direkt am Mac ein, notfalls über einen einfachen USB-C-Adapter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are %lld USB hubs between the Mac and the player (docks and adapters with several ports count too). If possible, plug the player directly into the Mac, or use a simple USB-C adapter if necessary."
+          }
+        }
+      }
+    },
+    "Zwischen Mac und Player liegt ein USB-Hub (auch Docks und Adapter mit mehreren Anschlüssen zählen). Steck den Player möglichst direkt am Mac ein, notfalls über einen einfachen USB-C-Adapter." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is a USB hub between the Mac and the player (docks and adapters with several ports count too). If possible, plug the player directly into the Mac, or use a simple USB-C adapter if necessary."
+          }
+        }
+      }
+    },
+    "Zwischenspeicher leeren …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear Cache…"
+          }
+        }
+      }
+    },
+    "asivery und Mitwirkende, GPL-2.0. Funktionale Vorlage." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "asivery and contributors, GPL-2.0. The model for the app’s features."
+          }
+        }
+      }
+    },
+    "direkt am Mac" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "directly to the Mac"
+          }
+        }
+      }
+    },
+    "eingelesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "imported"
+          }
+        }
+      }
+    },
+    "kein Zugriff" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "no access"
+          }
+        }
+      }
+    },
+    "liest Infos …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "reading info …"
+          }
+        }
+      }
+    },
+    "lässt sich nicht lesen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "can’t be read"
+          }
+        }
+      }
+    },
+    "macOS erlaubt MacMiniDisc nicht, Wechselmedien zu lesen. Das lässt sich unter Systemeinstellungen > Datenschutz & Sicherheit > Dateien und Ordner > MacMiniDisc > Wechselmedien ändern." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS doesn’t allow MacMiniDisc to read removable volumes. You can change this in System Settings > Privacy & Security > Files & Folders > MacMiniDisc > Removable Volumes."
+          }
+        }
+      }
+    },
+    "misst …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "measuring…"
+          }
+        }
+      }
+    },
+    "nach Übertragung %@ frei" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ free after transfer"
+          }
+        }
+      }
+    },
+    "nicht messbar" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "not measurable"
+          }
+        }
+      }
+    },
+    "passt nicht, %@ fehlen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doesn’t fit, %@ short"
+          }
+        }
+      }
+    },
+    "passt nicht, zu viele Titel" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "doesn’t fit, too many tracks"
+          }
+        }
+      }
+    },
+    "unbekannt" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unknown"
+          }
+        }
+      }
+    },
+    "wartet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "waiting"
+          }
+        }
+      }
+    },
+    "· Pre-Emphasis" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· Pre-emphasis"
+          }
+        }
+      }
+    },
+    "Über MacMiniDisc" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "About MacMiniDisc"
+          }
+        }
+      }
+    },
+    "Übertrage %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertrage %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring %lld of %lld"
+          }
+        }
+      }
+    },
+    "Übertrage %lld von %lld, %lld warten" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertrage %1$lld von %2$lld, %3$lld warten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring %lld of %lld, %lld waiting"
+          }
+        }
+      }
+    },
+    "Übertrage %lld von %lld, 1 wartet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertrage %1$lld von %2$lld, 1 wartet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring %lld of %lld, 1 waiting"
+          }
+        }
+      }
+    },
+    "Übertrage Titel %lld von %lld" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Übertrage Titel %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring track %lld of %lld"
+          }
+        }
+      }
+    },
+    "Übertrage … %lld %%" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring… %lld %%"
+          }
+        }
+      }
+    },
+    "Übertragen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer"
+          }
+        }
+      }
+    },
+    "Übertragen bringt die Titel der Warteschlange auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer puts the tracks in the queue onto the disc."
+          }
+        }
+      }
+    },
+    "Übertragung abbrechen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel Transfer"
+          }
+        }
+      }
+    },
+    "Übertragung abgebrochen" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer canceled"
+          }
+        }
+      }
+    },
+    "Übertragung fertig" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer complete"
+          }
+        }
+      }
+    },
+    "Übertragung mit Fehlern" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfer finished with errors"
+          }
+        }
+      }
+    },
+    "Übertragung sofort starten" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start transfer immediately"
+          }
+        }
+      }
+    },
+    "Überträgt die wartenden Titel auf die Disc (⌘↩)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transfers the waiting tracks to the disc (⌘↩)."
+          }
+        }
+      }
+    },
+    "Überträgt …" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Transferring…"
+          }
+        }
+      }
+    },
+    "über %lld USB-Hubs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "via %lld USB hubs"
+          }
+        }
+      }
+    },
+    "über einen USB-Hub" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "via a USB hub"
+          }
+        }
+      }
+    },
+    "„%@“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”"
+          }
+        }
+      }
+    },
+    "„%@“ enthält keine Audiodaten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” contains no audio data."
+          }
+        }
+      }
+    },
+    "„%@“ hat den Player geöffnet. Er lässt sich immer nur von einem Programm gleichzeitig benutzen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” has opened the player. It can only be used by one app at a time."
+          }
+        }
+      }
+    },
+    "„%@“ ist auf die Disc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now on the disc."
+          }
+        }
+      }
+    },
+    "„%@“ ist auf „%@“." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%1$@“ ist auf „%2$@“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is now on “%@”."
+          }
+        }
+      }
+    },
+    "„%@“ ist keine Audiodatei." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is not an audio file."
+          }
+        }
+      }
+    },
+    "„%@“ ist keine Datei auf diesem Mac, sondern ein Link, etwa auf einen gestreamten Titel. Übertragen lassen sich nur Audiodateien, die auf dem Mac liegen und nicht kopiergeschützt sind." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” isn’t a file on this Mac but a link, for example to a streamed track. Only audio files that are stored on the Mac and aren’t copy-protected can be transferred."
+          }
+        }
+      }
+    },
+    "„%@“ ist kopiergeschützt (etwa aus Apple Music oder dem iTunes Store) und lässt sich nicht übertragen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” is copy-protected (for example from Apple Music or the iTunes Store) and can’t be transferred."
+          }
+        }
+      }
+    },
+    "„%@“: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%1$@“: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@”: %@"
+          }
+        }
+      }
+    },
+    "„01 Das Lied“ aus „01 Das Lied.mp3“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“01 The Song” from “01 The Song.mp3”"
+          }
+        }
+      }
+    },
+    "„Das Lied“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“The Song”"
+          }
+        }
+      }
+    },
+    "„Die Band - Das Lied“, ohne Interpret nur „Das Lied“" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“The Band - The Song”, without an artist just “The Song”"
+          }
+        }
+      }
+    },
+    "„System“ folgt der Einstellung in den Systemeinstellungen. Gilt für alle Fenster von MacMiniDisc." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“System” follows the setting in System Settings. Applies to all MacMiniDisc windows."
+          }
+        }
+      }
+    },
+    "„System“ folgt der Sprache von macOS, auch der Einstellung für einzelne Apps unter „Systemeinstellungen > Allgemein > Sprache & Region“." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“System” follows the macOS language, including the per-app setting under “System Settings > General > Language & Region”."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

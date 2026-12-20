@@ -1,0 +1,116 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "Auf der CD sind keine Audiotitel." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CD has no audio tracks."
+          }
+        }
+      }
+    },
+    "Das Inhaltsverzeichnis der CD lässt sich nicht lesen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t read the CD’s table of contents: %@"
+          }
+        }
+      }
+    },
+    "Der Titel lässt sich nicht speichern: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t save the track: %@"
+          }
+        }
+      }
+    },
+    "Der Titel lässt sich nicht von der CD lesen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t read the track from the CD: %@"
+          }
+        }
+      }
+    },
+    "Die Antwort von MusicBrainz lässt sich nicht lesen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The response from MusicBrainz can’t be read."
+          }
+        }
+      }
+    },
+    "Die CD ist nicht mehr im Laufwerk." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The CD is no longer in the drive."
+          }
+        }
+      }
+    },
+    "Die CD lässt sich nicht auswerfen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t eject the CD: %@"
+          }
+        }
+      }
+    },
+    "MusicBrainz antwortet mit Fehler %lld." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MusicBrainz responded with error %lld."
+          }
+        }
+      }
+    },
+    "MusicBrainz ist gerade überlastet. Später noch einmal versuchen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MusicBrainz is busy right now. Try again later."
+          }
+        }
+      }
+    },
+    "Unerwartetes Audioformat auf der CD: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unexpected audio format on the CD: %@"
+          }
+        }
+      }
+    },
+    "macOS erlaubt keinen Zugriff auf die CD." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS doesn’t allow access to the CD."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

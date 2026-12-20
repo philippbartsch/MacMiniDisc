@@ -1,0 +1,450 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		8A4D1E00000000000000000A /* NetMDKit in Frameworks */ = {isa = PBXBuildFile; productRef = 8A4D1E00000000000000000B /* NetMDKit */; };
+		8A4D1E000000000000000013 /* AudioPipeline in Frameworks */ = {isa = PBXBuildFile; productRef = 8A4D1E000000000000000014 /* AudioPipeline */; };
+		8A4D1E000000000000000021 /* AudioCD in Frameworks */ = {isa = PBXBuildFile; productRef = 8A4D1E000000000000000022 /* AudioCD */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		8A4D1E00000000000000001B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A4D1E000000000000000006 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 8A4D1E000000000000000005;
+			remoteInfo = MacMiniDisc;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		8A4D1E000000000000000001 /* MacMiniDisc.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacMiniDisc.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		8A4D1E000000000000000015 /* MacMiniDiscTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = MacMiniDiscTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		8A4D1E000000000000000002 /* MacMiniDisc */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacMiniDisc;
+			sourceTree = "<group>";
+		};
+		8A4D1E000000000000000016 /* MacMiniDiscTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = MacMiniDiscTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		8A4D1E000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8A4D1E00000000000000000A /* NetMDKit in Frameworks */,
+				8A4D1E000000000000000013 /* AudioPipeline in Frameworks */,
+				8A4D1E000000000000000021 /* AudioCD in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A4D1E000000000000000019 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		8A4D1E000000000000000003 = {
+			isa = PBXGroup;
+			children = (
+				8A4D1E000000000000000002 /* MacMiniDisc */,
+				8A4D1E000000000000000016 /* MacMiniDiscTests */,
+				8A4D1E000000000000000004 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		8A4D1E000000000000000004 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				8A4D1E000000000000000001 /* MacMiniDisc.app */,
+				8A4D1E000000000000000015 /* MacMiniDiscTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		8A4D1E000000000000000005 /* MacMiniDisc */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A4D1E00000000000000000E /* Build configuration list for PBXNativeTarget "MacMiniDisc" */;
+			buildPhases = (
+				8A4D1E000000000000000020 /* Build-Nummer setzen */,
+				8A4D1E000000000000000007 /* Sources */,
+				8A4D1E000000000000000008 /* Frameworks */,
+				8A4D1E000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				8A4D1E000000000000000002 /* MacMiniDisc */,
+			);
+			name = MacMiniDisc;
+			packageProductDependencies = (
+				8A4D1E00000000000000000B /* NetMDKit */,
+				8A4D1E000000000000000014 /* AudioPipeline */,
+				8A4D1E000000000000000022 /* AudioCD */,
+			);
+			productName = MacMiniDisc;
+			productReference = 8A4D1E000000000000000001 /* MacMiniDisc.app */;
+			productType = "com.apple.product-type.application";
+		};
+		8A4D1E000000000000000017 /* MacMiniDiscTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8A4D1E00000000000000001D /* Build configuration list for PBXNativeTarget "MacMiniDiscTests" */;
+			buildPhases = (
+				8A4D1E000000000000000018 /* Sources */,
+				8A4D1E000000000000000019 /* Frameworks */,
+				8A4D1E00000000000000001A /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				8A4D1E00000000000000001C /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				8A4D1E000000000000000016 /* MacMiniDiscTests */,
+			);
+			name = MacMiniDiscTests;
+			productName = MacMiniDiscTests;
+			productReference = 8A4D1E000000000000000015 /* MacMiniDiscTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8A4D1E000000000000000006 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					8A4D1E000000000000000005 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+					8A4D1E000000000000000017 = {
+						CreatedOnToolsVersion = 26.0;
+						TestTargetID = 8A4D1E000000000000000005;
+					};
+				};
+			};
+			buildConfigurationList = 8A4D1E00000000000000000D /* Build configuration list for PBXProject "MacMiniDisc" */;
+			developmentRegion = de;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				de,
+				en,
+				Base,
+			);
+			mainGroup = 8A4D1E000000000000000003;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				8A4D1E00000000000000000C /* XCLocalSwiftPackageReference "Packages/NetMDKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8A4D1E000000000000000004 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				8A4D1E000000000000000005 /* MacMiniDisc */,
+				8A4D1E000000000000000017 /* MacMiniDiscTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		8A4D1E000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A4D1E00000000000000001A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		8A4D1E000000000000000020 /* Build-Nummer setzen */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/Config/Info.plist",
+			);
+			name = "Build-Nummer setzen";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Info.plist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Build-Nummer (CFBundleVersion) = UTC-Zeitstempel des Builds, z. B. 20261213.095312.\n# Jeder Build bekommt so eine größere Nummer; macOS hält ihn sonst für den alten und zeigt\n# in Spotlight und Mitteilungen weiter das alte Symbol. UTC, damit die Zeitumstellung nichts zurückdreht.\n# Die Phase läuft bei jedem Build und schreibt nur ihre deklarierte Ausgabe (Skript-Sandbox bleibt an):\n# eine Kopie von Config/Info.plist mit der Nummer, die Xcode dann als INFOPLIST_FILE verarbeitet.\n# GENERATE_INFOPLIST_FILE ist aus, weil Xcode sonst CFBundleVersion fest aus CURRENT_PROJECT_VERSION setzt.\nset -eu\nbuild_number=$(date -u +%Y%m%d.%H%M%S)\n/bin/cp \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_OUTPUT_FILE_0\"\n/usr/libexec/PlistBuddy -c \"Add :CFBundleVersion string $build_number\" \"$SCRIPT_OUTPUT_FILE_0\"\necho \"Build-Nummer $build_number\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8A4D1E000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8A4D1E000000000000000018 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		8A4D1E00000000000000001C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 8A4D1E000000000000000005 /* MacMiniDisc */;
+			targetProxy = 8A4D1E00000000000000001B /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		8A4D1E00000000000000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		8A4D1E000000000000000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		8A4D1E000000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.macminidisc.MacMiniDisc;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		8A4D1E000000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEPLOYMENT_POSTPROCESSING = YES;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = NO;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "$(DERIVED_FILE_DIR)/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.macminidisc.MacMiniDisc;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRIP_INSTALLED_PRODUCT = YES;
+				STRIP_STYLE = debugging;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		8A4D1E00000000000000001E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.macminidisc.MacMiniDiscTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacMiniDisc.app/Contents/MacOS/MacMiniDisc";
+			};
+			name = Debug;
+		};
+		8A4D1E00000000000000001F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = local.macminidisc.MacMiniDiscTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 6.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/MacMiniDisc.app/Contents/MacOS/MacMiniDisc";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		8A4D1E00000000000000000D /* Build configuration list for PBXProject "MacMiniDisc" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A4D1E00000000000000000F /* Debug */,
+				8A4D1E000000000000000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8A4D1E00000000000000000E /* Build configuration list for PBXNativeTarget "MacMiniDisc" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A4D1E000000000000000011 /* Debug */,
+				8A4D1E000000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		8A4D1E00000000000000001D /* Build configuration list for PBXNativeTarget "MacMiniDiscTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A4D1E00000000000000001E /* Debug */,
+				8A4D1E00000000000000001F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		8A4D1E00000000000000000C /* XCLocalSwiftPackageReference "Packages/NetMDKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/NetMDKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8A4D1E00000000000000000B /* NetMDKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = NetMDKit;
+		};
+		8A4D1E000000000000000014 /* AudioPipeline */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AudioPipeline;
+		};
+		8A4D1E000000000000000022 /* AudioCD */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AudioCD;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 8A4D1E000000000000000006 /* Project object */;
+}

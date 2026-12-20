@@ -1,0 +1,96 @@
+{
+  "sourceLanguage" : "de",
+  "strings" : {
+    "Ausgabeformat nicht möglich" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Output format not possible"
+          }
+        }
+      }
+    },
+    "Beim Kodieren nach ATRAC3 ist ein Fehler aufgetreten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An error occurred while encoding to ATRAC3."
+          }
+        }
+      }
+    },
+    "Der ATRAC3-Encoder ist schon abgeschlossen." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ATRAC3 encoder has already finished."
+          }
+        }
+      }
+    },
+    "Der ATRAC3-Encoder lässt sich nicht starten." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The ATRAC3 encoder can’t be started."
+          }
+        }
+      }
+    },
+    "Die Datei enthält keine Audiospur." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file contains no audio track."
+          }
+        }
+      }
+    },
+    "Die Datei lässt sich nicht lesen: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file can’t be read: %@"
+          }
+        }
+      }
+    },
+    "Die dekodierten Daten lassen sich nicht speichern: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The decoded data can’t be saved: %@"
+          }
+        }
+      }
+    },
+    "Puffer %d" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buffer %d"
+          }
+        }
+      }
+    },
+    "unbekannter Fehler" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "unknown error"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}
