@@ -1,6 +1,26 @@
 import NetMDKit
 import SwiftUI
 
+/// Breiten des Hauptfensters. Die Seitenleiste lässt sich höchstens auf `sidebarMaxWidth` aufziehen,
+/// und das Fenster wird nicht schmaler als `minWidth`: So bleibt neben der breitesten Seitenleiste
+/// immer `detailMinWidth` für die Detailspalte. Ohne Obergrenze ließ sich die Seitenleiste breiter
+/// ziehen, als neben dem Inhalt der Detailspalte Platz war; dann rutschte die Seitenleiste links und
+/// die Detailspalte rechts aus dem Fenster.
+enum WindowLayout {
+    static let sidebarMinWidth: CGFloat = 200
+    static let sidebarIdealWidth: CGFloat = 230
+    static let sidebarMaxWidth: CGFloat = 360
+    /// Platz für die Symbolleiste mit Player, Übertragen (nur Symbol), Modus und Glasgruppe sowie
+    /// für die Knöpfe der CD-Seite.
+    static let detailMinWidth: CGFloat = 480
+    static let minWidth: CGFloat = sidebarMaxWidth + detailMinWidth
+    /// Höhe unter der Symbolleiste (52 pt): Das Fenster ist mindestens 700 pt hoch. Die Seitenleiste
+    /// braucht am vollsten (Audio-CD mit Interpret, Warteschlange mit fünf Titeln und „+ N weitere“,
+    /// Disc mit vier Einträgen und „nach Übertragung“, gemessen mit `-sidebarDemo full`) 595 pt
+    /// Inhalt und 112 pt Mini-Player, also ein 760 pt hohes Fenster; darunter scrollt sie dann.
+    static let minHeight: CGFloat = 648
+}
+
 struct ContentView: View {
     @Environment(AppModel.self) private var model
     @State private var sidebarSelection: SidebarItem = .disc
@@ -18,7 +38,9 @@ struct ContentView: View {
             model.isSidebarHidden = $0 == .detailOnly
         }) {
             SidebarView(selection: $sidebarSelection)
-                .navigationSplitViewColumnWidth(min: 200, ideal: 230)
+                .navigationSplitViewColumnWidth(
+                    min: WindowLayout.sidebarMinWidth, ideal: WindowLayout.sidebarIdealWidth, max: WindowLayout.sidebarMaxWidth
+                )
         } detail: {
             Group {
                 if sidebarSelection == .cd {

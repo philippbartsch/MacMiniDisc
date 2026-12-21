@@ -4,10 +4,13 @@ import NetMDKit
 /// Testhilfe für Bildschirmfotos ohne Player: `-sidebarDemo waiting` zeigt eine erfundene Disc mit
 /// Gruppen und eine Warteschlange, als wäre ein Player angeschlossen. Weitere Fälle: `transfer`
 /// (eine Übertragung läuft), `cancelling` (dieselbe, nach „Abbrechen“), `nofit` (die wartenden
-/// Titel passen nicht), `empty` (leere Warteschlange). Übersieht dabei alle angeschlossenen Player. Nur im Debug-Build.
+/// Titel passen nicht), `empty` (leere Warteschlange), `full` (so viele wartende Titel, dass die
+/// Seitenleiste „+ 2 weitere“ zeigt, und vier Einträge unter der Disc: die Seitenleiste, nach der
+/// sich die kleinste Fensterhöhe richtet). Übersieht dabei alle
+/// angeschlossenen Player. Nur im Debug-Build.
 enum SidebarDemo {
     enum Scenario: String {
-        case waiting, transfer, cancelling, nofit, empty
+        case waiting, transfer, cancelling, nofit, empty, full
     }
 
     #if DEBUG
@@ -35,7 +38,13 @@ enum SidebarDemo {
                       encoding: .sp, channels: .stereo, flags: .unprotected)
         }
         // Wie in netmd-js: Gruppe 0 ohne Titel hält die Titel ohne Gruppe.
-        let groups = [
+        // `full` hat eine dritte Gruppe, also vier Einträge unter der Disc.
+        let groups = scenario == .full ? [
+            DiscGroup(index: 0, title: nil, fullWidthTitle: nil, tracks: Array(tracks[10...])),
+            DiscGroup(index: 1, title: "Seite A", fullWidthTitle: nil, tracks: Array(tracks[0..<5])),
+            DiscGroup(index: 2, title: "Seite B", fullWidthTitle: nil, tracks: Array(tracks[5..<9])),
+            DiscGroup(index: 3, title: "Bonus", fullWidthTitle: nil, tracks: Array(tracks[9..<10])),
+        ] : [
             DiscGroup(index: 0, title: nil, fullWidthTitle: nil, tracks: Array(tracks[9...])),
             DiscGroup(index: 1, title: "Seite A", fullWidthTitle: nil, tracks: Array(tracks[0..<5])),
             DiscGroup(index: 2, title: "Seite B", fullWidthTitle: nil, tracks: Array(tracks[5..<9])),
@@ -59,6 +68,9 @@ enum SidebarDemo {
             return ([], false)
         case .waiting, .nofit:
             return ([item("Abendrot", 252), item("Sandbank", 228), item("Fernweh", 305), item("Heimweg", 211)], false)
+        case .full:
+            return ([item("Abendrot", 252), item("Sandbank", 228), item("Fernweh", 305), item("Heimweg", 211),
+                     item("Polarlicht", 244), item("Zugvögel", 198), item("Treibgut", 263)], false)
         case .transfer, .cancelling:
             return ([item("Abendrot", 252, .done(track: 11), released: true),
                      item("Sandbank", 228, .transferring(0.42), released: true),

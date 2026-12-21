@@ -154,7 +154,7 @@ private struct CDHeader: View {
     var body: some View {
         // Gleich hoch wie das Cover: Die Zeile mit Anzahl und Spielzeit steht an seiner Unterkante.
         HStack(alignment: .top, spacing: 16) {
-            CDCover(image: model.cd.cover)
+            CDCover(image: model.cd.cover, isLoading: model.cd.isFetchingCover)
             details
                 .frame(maxHeight: .infinity)
         }
@@ -226,11 +226,15 @@ private struct CDHeader: View {
 }
 
 /// Das Cover aus dem Cover Art Archive von MusicBrainz, quadratisch mit kleinem Radius; ohne Cover
-/// ein leeres Feld mit dem Symbol einer CD. Ein Klick zeigt das Cover groß in einem Pop-up daneben.
+/// ein leeres Feld mit dem Symbol einer CD. Solange es lädt, dreht sich an Stelle des Symbols eine
+/// Ladeanimation; ersetzt ein neues Cover ein altes, liegt sie abgedunkelt darüber. Ein Klick zeigt
+/// das Cover groß in einem Pop-up daneben.
 private struct CDCover: View {
     @Environment(AppModel.self) private var model
     let image: NSImage?
+    let isLoading: Bool
     @State private var isEnlarged = false
+    @Environment(\.colorScheme) private var colorScheme
     static let size: CGFloat = 96
 
     var body: some View {
@@ -243,11 +247,27 @@ private struct CDCover: View {
                     .aspectRatio(contentMode: .fill)
             } else {
                 shape.fill(.quaternary.opacity(0.5))
-                Image(systemName: "opticaldisc")
-                    .font(.system(size: 36, weight: .ultraLight))
-                    .foregroundStyle(.tertiary)
+                if !isLoading {
+                    Image(systemName: "opticaldisc")
+                        .font(.system(size: 36, weight: .ultraLight))
+                        .foregroundStyle(.tertiary)
+                        .transition(.opacity)
+                }
+            }
+            if isLoading {
+                ZStack {
+                    if image != nil {
+                        Rectangle().fill(.black.opacity(0.45))
+                    }
+                    ProgressView()
+                        // Über einem Cover hell auf dem abgedunkelten Bild.
+                        .environment(\.colorScheme, image == nil ? colorScheme : .dark)
+                }
+                .transition(.opacity)
             }
         }
+        .animation(.easeInOut(duration: 0.2), value: isLoading)
+        .animation(.easeInOut(duration: 0.2), value: image == nil)
         .frame(width: Self.size, height: Self.size)
         .clipShape(shape)
         .overlay(shape.strokeBorder(.separator))
@@ -256,7 +276,7 @@ private struct CDCover: View {
         .pointerStyle(image == nil ? nil : PointerStyle.link)
         .help(image == nil ? "" : String(localized: "Cover aus dem Cover Art Archive von MusicBrainz. Klicken zum Vergrößern."))
         .accessibilityElement()
-        .accessibilityLabel(image == nil ? "Kein Cover" : "Cover")
+        .accessibilityLabel(isLoading ? "Cover wird geladen" : image == nil ? "Kein Cover" : "Cover")
         .accessibilityAddTraits(image == nil ? [] : .isButton)
         .accessibilityAction { enlarge() }
         .popover(isPresented: $isEnlarged, arrowEdge: .trailing) {

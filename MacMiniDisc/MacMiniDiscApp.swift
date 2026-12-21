@@ -10,7 +10,7 @@ struct MacMiniDiscApp: App {
         Window("MacMiniDisc", id: "main") {
             ContentView()
                 .environment(model)
-                .frame(minWidth: 760, minHeight: 460)
+                .frame(minWidth: WindowLayout.minWidth, minHeight: WindowLayout.minHeight)
                 .task {
                     // Unter Unit-Tests läuft die App nur als Gastgeber; sie greift nicht aufs Gerät zu.
                     guard !AppEnvironment.isRunningTests else { return }

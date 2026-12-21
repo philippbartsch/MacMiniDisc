@@ -74,6 +74,15 @@ final class AudioCDModel {
     private(set) var cover: NSImage?
     /// Dasselbe Cover in 1200 Pixeln für die vergrößerte Ansicht; lädt erst, wenn sie aufgeht.
     private(set) var largeCover: NSImage?
+    /// Das Cover der gewählten Ausgabe lädt gerade aus dem Cover Art Archive.
+    private(set) var isLoadingCover = false
+
+    /// Ob ein Cover von MusicBrainz unterwegs sein kann: Die Suche nach den Ausgaben läuft noch
+    /// (das Cover kommt mit ihnen), oder das Bild selbst lädt. Die CD-Seite zeigt dann eine
+    /// Ladeanimation im Cover.
+    var isFetchingCover: Bool {
+        isLoadingCover || (isLookingUpNames && cover == nil && AppSettings.cdLookUpMusicBrainz)
+    }
     /// Spielt die CD über den Mac ab (Mini-Player, wenn er die CD zeigt).
     let player = CDPlayer()
     private(set) var isImporting = false
@@ -210,6 +219,7 @@ final class AudioCDModel {
         coverTask?.cancel()
         coverReleaseID = nil
         cover = nil
+        isLoadingCover = false
         largeCoverReleaseID = nil
         largeCover = nil
         isEjecting = false
@@ -336,9 +346,11 @@ final class AudioCDModel {
         largeCover = nil
         guard let release else {
             cover = nil
+            isLoadingCover = false
             return
         }
         let volume = volume
+        isLoadingCover = true
         coverTask = Task {
             let image: NSImage?
             do {
@@ -351,6 +363,7 @@ final class AudioCDModel {
             }
             guard !Task.isCancelled, self.volume == volume, coverReleaseID == release.id else { return }
             cover = image
+            isLoadingCover = false
             // Nach einem Fehler versucht es die nächste Wahl einer Ausgabe oder „Erneut suchen“ noch einmal.
             if image == nil { coverReleaseID = nil }
         }

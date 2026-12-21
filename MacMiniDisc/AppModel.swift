@@ -392,6 +392,26 @@ final class AppModel {
                           let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "main" }) else { return }
                     window.setFrame(NSRect(x: values[0], y: values[1], width: values[2], height: values[3]), display: true)
                     appLog.info("Testhilfe Fenster: Rahmen \(String(describing: window.frame), privacy: .public)")
+                case let divider where divider.hasPrefix("divider "):
+                    // Trennlinie der Seitenleiste verschieben wie mit der Maus, etwa „divider 900“:
+                    // Der Split View fragt dabei dieselben Grenzen ab wie beim Ziehen.
+                    guard let position = Double(divider.dropFirst(8)),
+                          let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "main" }),
+                          let split = window.contentView.flatMap(Self.firstSplitView(in:)) else { return }
+                    split.setPosition(position, ofDividerAt: 0)
+                    let widths = split.arrangedSubviews.map { "\(Int($0.frame.width))" }.joined(separator: " + ")
+                    appLog.info("Testhilfe Trennlinie: \(widths, privacy: .public) in \(Int(window.frame.width)) pt")
+                case "scroll":
+                    // Höhe von Inhalt und sichtbarem Bereich jeder Scroll-Ansicht ins Protokoll, etwa
+                    // um zu sehen, ob die Seitenleiste bei dieser Fensterhöhe scrollen müsste.
+                    guard let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "main" }),
+                          let content = window.contentView else { return }
+                    for scroll in Self.scrollViews(in: content) {
+                        let document = scroll.documentView?.frame.height ?? 0
+                        let visible = scroll.contentView.bounds.height
+                        let inset = scroll.contentView.contentInsets.top + scroll.contentView.contentInsets.bottom
+                        appLog.info("Testhilfe Scroll-Ansicht x \(Int(scroll.convert(scroll.bounds, to: nil).minX), privacy: .public): Inhalt \(document, privacy: .public), sichtbar \(visible - inset, privacy: .public) (Ränder \(inset, privacy: .public)) in \(Int(window.frame.height)) pt")
+                    }
                 case "toolbar":
                     // Elemente der Symbolleiste ins Protokoll, etwa um zu sehen, ob der flexible
                     // Abstand ein echter ist (NSToolbarFlexibleSpaceItem) oder ein schmales Element.
@@ -596,6 +616,22 @@ final class AppModel {
         monitor.start()
         startAudioCD()
     }
+
+    #if DEBUG
+    /// Alle Scroll-Ansichten in der Ansicht, für die Testhilfe „scroll“.
+    private static func scrollViews(in view: NSView) -> [NSScrollView] {
+        (view as? NSScrollView).map { [$0] } ?? view.subviews.flatMap(scrollViews(in:))
+    }
+
+    /// Der erste Split View in der Ansicht, für die Testhilfe „divider“.
+    private static func firstSplitView(in view: NSView) -> NSSplitView? {
+        if let split = view as? NSSplitView { return split }
+        for subview in view.subviews {
+            if let split = firstSplitView(in: subview) { return split }
+        }
+        return nil
+    }
+    #endif
 
     private func devicesChanged(_ list: [NetMDUSBDevice]) {
         #if DEBUG
