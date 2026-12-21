@@ -104,7 +104,7 @@ struct PlaylistTransferSheet: View {
         let tracks = playlist.tracks
         var parts = [
             tracks.count == 1 ? String(localized: "1 Titel") : String(localized: "\(tracks.count) Titel"),
-            String(localized: "\(formatDuration(playlist.trackDuration)) in \(playlist.mode.label)"),
+            String(localized: "\(formatMinutes(playlist.trackDuration)) in \(playlist.mode.label)"),
         ]
         let notes = playlist.entries.count - tracks.count
         if notes == 1 {
@@ -278,9 +278,9 @@ private struct DiscFitBox: View {
                     Spacer(minLength: 8)
                     Group {
                         if fit.space.fits {
-                            Text("danach \(formatFrames(max(fit.space.framesLeftAfter, 0) * FreeTime.factor(playlist.mode))) frei")
+                            Text("danach \(formatMinutes(frames: max(fit.space.framesLeftAfter, 0) * FreeTime.factor(playlist.mode))) frei")
                         } else if fit.space.framesLeftAfter < 0 {
-                            Text("\(formatFrames(-fit.space.framesLeftAfter)) fehlen")
+                            Text("\(formatMinutes(frames: -fit.space.framesLeftAfter)) fehlen")
                         } else {
                             Text("zu viele Titel")
                         }
@@ -296,16 +296,16 @@ private struct DiscFitBox: View {
                                     notes: 0, fits: fit.space.fits, used: used, hatchTracks: true)
                 VStack(alignment: .leading, spacing: 2) {
                     if fit.queuedFrames > 0 {
-                        Text("\(formatFrames(fit.usedFrames)) belegt · \(formatFrames(fit.queuedFrames)) in der Warteschlange")
+                        Text("\(formatMinutes(frames: fit.usedFrames)) belegt · \(formatMinutes(frames: fit.queuedFrames)) in der Warteschlange")
                     }
                     HStack(spacing: 12) {
                         if fit.queuedFrames == 0 {
-                            Text("\(formatFrames(fit.usedFrames)) belegt")
+                            Text("\(formatMinutes(frames: fit.usedFrames)) belegt")
                         }
-                        Text("+ \(formatFrames(fit.space.frames - fit.queuedFrames)) aus der Playlist")
+                        Text("+ \(formatMinutes(frames: fit.space.frames - fit.queuedFrames)) aus der Playlist")
                             .foregroundStyle(.tint)
                         Spacer(minLength: 4)
-                        Text("von \(formatFrames(fit.totalFrames))")
+                        Text("von \(formatMinutes(frames: fit.totalFrames))")
                     }
                 }
                 .font(.system(size: 11))

@@ -20,6 +20,11 @@ func formatMinutes(_ seconds: Double) -> String {
     return String(format: "%d:%02d", total / 60, total % 60)
 }
 
+/// Frames (512 pro Sekunde) als „m:ss“ ohne Stunden, siehe `formatMinutes(_:)`.
+func formatMinutes(frames: Int) -> String {
+    formatMinutes(Double(frames) / Double(framesPerSecond))
+}
+
 /// Frames (512 pro Sekunde) als „m:ss“ bzw. „h:mm:ss“.
 func formatFrames(_ frames: Int) -> String {
     formatDuration(Double(frames) / Double(framesPerSecond))
