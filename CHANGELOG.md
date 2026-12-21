@@ -6,7 +6,7 @@ Notable changes to MacMiniDisc, newest first. Every merge of a feature branch in
 
 ### Added
 
-- Playlist Composer, a notepad for planning MiniDisc playlists in its own fixed-width window. Open it with the Composer button next to “On this Mac” in the sidebar or with Window › Playlist Composer (⌥⌘P). Drag in tracks from the CD page, files and folders from the Finder, or tracks from the Music app, reorder them, and add notes as placeholders with an estimated length. Several playlists, each with a target disc (MD 60, 74, 80 or the inserted MD) and a recording mode; the bar shows how much time is used and left. Everything saves itself.
+- Playlist Composer, a notepad for planning MiniDisc playlists in its own fixed-width window. Open it with the clipboard button above the queue in the sidebar or with Window › Playlist Composer (⌥⌘P). Drag in tracks from the CD page, files and folders from the Finder, or tracks from the Music app, reorder them, and add notes as placeholders with an estimated length. Several playlists, each with a target disc (MD 60, 74, 80 or the inserted MD) and a recording mode; the bar shows how much time is used and left. Everything saves itself.
 - Tracks from an audio CD are saved losslessly (Apple Lossless) as soon as they go into a playlist, so the playlist no longer needs the CD. If the CD was ejected first, the composer saves the missing tracks the next time the CD is inserted. On the CD page, “Add to Playlist Composer” in the context menu does the same.
 - “To the MiniDisc…” puts the playlist's tracks into the queue in their order, in the playlist's mode, and can transfer them right away. Notes are skipped, and a blank disc can take the playlist's name as its title. The playlist stays in the composer.
 

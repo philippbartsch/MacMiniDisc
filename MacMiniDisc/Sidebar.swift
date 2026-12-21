@@ -437,7 +437,9 @@ private struct AreaHeader<Accessory: View>: View {
         }
         .font(.system(size: 10, weight: .bold, design: .monospaced))
         .lineLimit(1)
-        .padding(.horizontal, 4)
+        // Nur links eingerückt wie die Zeilen im Kasten; rechts schließt ein Knopf bündig mit
+        // dem Kasten darunter ab.
+        .padding(.leading, 4)
         .padding(.bottom, 6)
     }
 }
@@ -448,9 +450,9 @@ extension AreaHeader where Accessory == EmptyView {
     }
 }
 
-/// Öffnet den Playlist-Composer oder holt ihn nach vorn, rechts in der Überschrift „Auf dem Mac“.
-/// Klein im technischen Look und in der Schrift der Überschrift; ist die Seitenleiste schmal,
-/// steht nur das Symbol da.
+/// Öffnet den Playlist-Planer oder holt ihn nach vorn: ein Klemmbrett rechts in der Überschrift
+/// „Auf dem Mac“, bündig mit der rechten Kante der Warteschlange darunter. Klein im technischen
+/// Look, nur das Symbol; der Name steht im Tooltip.
 private struct ComposerButton: View {
     @Environment(\.openWindow) private var openWindow
 
@@ -458,31 +460,17 @@ private struct ComposerButton: View {
         Button {
             openWindow(id: PlaylistComposerView.windowID)
         } label: {
-            ViewThatFits(in: .horizontal) {
-                label(showsTitle: true)
-                label(showsTitle: false)
-            }
+            // Ein Notizzettel; „music.note.list“ steht schon für „Ohne Gruppe“.
+            Image(systemName: "list.bullet.clipboard")
+                .font(.system(size: 11, weight: .semibold))
+                .frame(width: 10)
         }
         .buttonStyle(MiniBoxButtonStyle())
         // So hoch wie die Schrift der Überschrift: Der Kasten ragt etwas darüber hinaus, die
         // Zeile bleibt gleich hoch.
         .padding(.vertical, -4)
-        .accessibilityLabel("Playlist-Planer")
-        .help("Playlist-Planer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)")
-    }
-
-    private func label(showsTitle: Bool) -> some View {
-        HStack(spacing: 4) {
-            // Ein Notizzettel; „music.note.list“ steht schon für „Ohne Gruppe“.
-            Image(systemName: "list.bullet.clipboard")
-                .font(.system(size: 10, weight: .semibold))
-            if showsTitle {
-                Text("Planer")
-                    .textCase(.uppercase)
-                    .tracking(0.6)
-            }
-        }
-        .fixedSize()
+        .accessibilityLabel("Playlist-Planer öffnen")
+        .help("Playlist-Planer öffnen")
     }
 }
 
