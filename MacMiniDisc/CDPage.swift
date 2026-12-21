@@ -407,7 +407,7 @@ private struct CDActionBar: View {
                     .accessibilityLabel("Fortschritt beim Einlesen")
                 Group {
                     if cd.importPurpose == .composer {
-                        Text("Sichere Titel \(status.current) von \(status.total) für den Playlist-Composer …")
+                        Text("Sichere Titel \(status.current) von \(status.total) für den Playlist-Planer …")
                     } else {
                         Text("Lese Titel \(status.current) von \(status.total) …")
                     }
@@ -421,7 +421,7 @@ private struct CDActionBar: View {
                 }
                 .buttonStyle(ToolbarButtonStyle(isDestructive: true))
                 .help(cd.importPurpose == .composer
-                      ? Text("Hört nach dem laufenden Titel auf. Schon gesicherte Titel bleiben im Playlist-Composer.")
+                      ? Text("Hört nach dem laufenden Titel auf. Schon gesicherte Titel bleiben im Playlist-Planer.")
                       : Text("Hört nach dem laufenden Titel auf. Schon eingelesene Titel bleiben in der Warteschlange."))
             } else {
                 // Im schmalen Fenster ohne abgeschnittene Knöpfe: dann „Auswerfen“ und der Hinweis
@@ -618,7 +618,7 @@ private struct CDTrackTable: View {
             if let number = numbers.min() {
                 Button("Abspielen") { model.playCD(track: number) }
                     .disabled(!cd.canPlay)
-                Button("Zum Playlist-Composer hinzufügen") {
+                Button("Zum Playlist-Planer hinzufügen") {
                     model.composer.addCDTracks(numbers.sorted())
                     openWindow(id: PlaylistComposerView.windowID)
                 }

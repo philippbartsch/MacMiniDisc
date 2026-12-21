@@ -583,8 +583,8 @@ private struct ComposerStatusBadge: View {
                 .font(.system(size: 10))
                 .foregroundStyle(.orange)
                 .help(entry.album.isEmpty
-                      ? Text("Lege die CD ein, dann sichert der Composer den Titel von selbst.")
-                      : Text("Lege die CD „\(entry.album)“ ein, dann sichert der Composer den Titel von selbst."))
+                      ? Text("Lege die CD ein, dann sichert der Planer den Titel von selbst.")
+                      : Text("Lege die CD „\(entry.album)“ ein, dann sichert der Planer den Titel von selbst."))
         case .missingFile:
             Label("Datei fehlt", systemImage: "exclamationmark.triangle")
                 .font(.system(size: 10))
@@ -616,7 +616,7 @@ private struct ComposerDropZone: View {
                         .font(.system(size: 28, weight: .light))
                     Text("Titel hierher ziehen")
                         .font(.system(size: 13, weight: .semibold))
-                    Text("Von der CD-Seite, aus dem Finder oder der Musik-App. CD-Titel sichert der Composer gleich verlustfrei, die CD wird danach nicht mehr gebraucht.")
+                    Text("Von der CD-Seite, aus dem Finder oder der Musik-App. CD-Titel sichert der Planer gleich verlustfrei, die CD wird danach nicht mehr gebraucht.")
                         .font(.system(size: 11))
                         .multilineTextAlignment(.center)
                         .foregroundStyle(.readableSecondary)

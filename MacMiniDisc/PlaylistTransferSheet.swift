@@ -48,7 +48,7 @@ struct PlaylistTransferSheet: View {
                             if let fit, fit.trackCount > 0 {
                                 Text("Nur auf einer leeren Disc. Diese hat schon \(fit.trackCount) Titel.")
                             } else {
-                                Text("Nur auf einer leeren Disc. Gruppen legt der Composer nicht an.")
+                                Text("Nur auf einer leeren Disc. Gruppen legt der Planer nicht an.")
                             }
                         }
                         .font(.system(size: 11))
@@ -70,9 +70,9 @@ struct PlaylistTransferSheet: View {
 
             Group {
                 if allReady {
-                    Text("„Übertragen“ startet sofort, „In die Warteschlange“ lässt die Titel dort warten. Die Playlist bleibt im Composer.")
+                    Text("„Übertragen“ startet sofort, „In die Warteschlange“ lässt die Titel dort warten. Die Playlist bleibt im Planer.")
                 } else {
-                    Text("Erst wenn alle Titel bereit sind, kommen sie in die Warteschlange. Fehlende CD-Titel sichert der Composer, sobald ihre CD im Laufwerk liegt.")
+                    Text("Erst wenn alle Titel bereit sind, kommen sie in die Warteschlange. Fehlende CD-Titel sichert der Planer, sobald ihre CD im Laufwerk liegt.")
                 }
             }
                 .font(.system(size: 11))

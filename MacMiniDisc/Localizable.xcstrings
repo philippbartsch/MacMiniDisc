@@ -1911,16 +1911,6 @@
         }
       }
     },
-    "Composer" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Composer"
-          }
-        }
-      }
-    },
     "Cover" : {
       "localizations" : {
         "en" : {
@@ -2811,7 +2801,7 @@
         }
       }
     },
-    "Erst wenn alle Titel bereit sind, kommen sie in die Warteschlange. Fehlende CD-Titel sichert der Composer, sobald ihre CD im Laufwerk liegt." : {
+    "Erst wenn alle Titel bereit sind, kommen sie in die Warteschlange. Fehlende CD-Titel sichert der Planer, sobald ihre CD im Laufwerk liegt." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3279,7 +3269,7 @@
         }
       }
     },
-    "Hört nach dem laufenden Titel auf. Schon gesicherte Titel bleiben im Playlist-Composer." : {
+    "Hört nach dem laufenden Titel auf. Schon gesicherte Titel bleiben im Playlist-Planer." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3867,7 +3857,7 @@
         }
       }
     },
-    "Lege die CD ein, dann sichert der Composer den Titel von selbst." : {
+    "Lege die CD ein, dann sichert der Planer den Titel von selbst." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -3877,7 +3867,7 @@
         }
       }
     },
-    "Lege die CD „%@“ ein, dann sichert der Composer den Titel von selbst." : {
+    "Lege die CD „%@“ ein, dann sichert der Planer den Titel von selbst." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4691,7 +4681,7 @@
         }
       }
     },
-    "Nur auf einer leeren Disc. Gruppen legt der Composer nicht an." : {
+    "Nur auf einer leeren Disc. Gruppen legt der Planer nicht an." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4847,6 +4837,16 @@
         }
       }
     },
+    "Planer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composer"
+          }
+        }
+      }
+    },
     "Player" : {
       "localizations" : {
         "en" : {
@@ -4917,7 +4917,7 @@
         }
       }
     },
-    "Playlist-Composer" : {
+    "Playlist-Planer" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -4927,7 +4927,7 @@
         }
       }
     },
-    "Playlist-Composer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)" : {
+    "Playlist-Planer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -5137,12 +5137,12 @@
         }
       }
     },
-    "Sichere Titel %lld von %lld für den Playlist-Composer …" : {
+    "Sichere Titel %lld von %lld für den Playlist-Planer …" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sichere Titel %1$lld von %2$lld für den Playlist-Composer …"
+            "value" : "Sichere Titel %1$lld von %2$lld für den Playlist-Planer …"
           }
         },
         "en" : {
@@ -5667,7 +5667,7 @@
         }
       }
     },
-    "Von der CD-Seite, aus dem Finder oder der Musik-App. CD-Titel sichert der Composer gleich verlustfrei, die CD wird danach nicht mehr gebraucht." : {
+    "Von der CD-Seite, aus dem Finder oder der Musik-App. CD-Titel sichert der Planer gleich verlustfrei, die CD wird danach nicht mehr gebraucht." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6017,7 +6017,7 @@
         }
       }
     },
-    "Zum Playlist-Composer hinzufügen" : {
+    "Zum Playlist-Planer hinzufügen" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
@@ -6743,7 +6743,7 @@
         }
       }
     },
-    "„Übertragen“ startet sofort, „In die Warteschlange“ lässt die Titel dort warten. Die Playlist bleibt im Composer." : {
+    "„Übertragen“ startet sofort, „In die Warteschlange“ lässt die Titel dort warten. Die Playlist bleibt im Planer." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {

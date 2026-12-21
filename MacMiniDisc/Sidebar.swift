@@ -467,8 +467,8 @@ private struct ComposerButton: View {
         // So hoch wie die Schrift der Überschrift: Der Kasten ragt etwas darüber hinaus, die
         // Zeile bleibt gleich hoch.
         .padding(.vertical, -4)
-        .accessibilityLabel("Playlist-Composer")
-        .help("Playlist-Composer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)")
+        .accessibilityLabel("Playlist-Planer")
+        .help("Playlist-Planer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)")
     }
 
     private func label(showsTitle: Bool) -> some View {
@@ -477,7 +477,7 @@ private struct ComposerButton: View {
             Image(systemName: "list.bullet.clipboard")
                 .font(.system(size: 10, weight: .semibold))
             if showsTitle {
-                Text("Composer")
+                Text("Planer")
                     .textCase(.uppercase)
                     .tracking(0.6)
             }
