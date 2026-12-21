@@ -455,36 +455,95 @@ extension AreaHeader where Accessory == EmptyView {
 /// Look, nur das Symbol; der Name steht im Tooltip.
 private struct ComposerButton: View {
     @Environment(\.openWindow) private var openWindow
+    /// Gedrückt, solange die Maus auf dem Knopf unten ist (die Maus geht an `MouseArea`).
+    @State private var isPressed = false
 
     var body: some View {
-        Button {
-            openWindow(id: PlaylistComposerView.windowID)
-        } label: {
+        Button(action: open) {
             // Ein Notizzettel; „music.note.list“ steht schon für „Ohne Gruppe“.
             Image(systemName: "list.bullet.clipboard")
                 .font(.system(size: 11, weight: .semibold))
                 .frame(width: 10)
         }
-        .buttonStyle(MiniBoxButtonStyle())
-        // So hoch wie die Schrift der Überschrift: Der Kasten ragt etwas darüber hinaus, die
+        .buttonStyle(MiniBoxButtonStyle(isActive: isPressed))
+        // Maus und Tooltip über AppKit: `.help` zeigte sich an diesem kleinen Knopf in der
+        // Seitenleiste nicht. Tastatur und VoiceOver bedienen weiter den Knopf darunter.
+        .overlay {
+            MouseArea(toolTip: String(localized: "Playlist-Planer öffnen"), isPressed: $isPressed, action: open)
+        }
+        // Etwas höher als die Schrift der Überschrift: Der Kasten ragt darüber hinaus, die
         // Zeile bleibt gleich hoch.
         .padding(.vertical, -4)
         .accessibilityLabel("Playlist-Planer öffnen")
-        .help("Playlist-Planer öffnen")
+    }
+
+    private func open() {
+        openWindow(id: PlaylistComposerView.windowID)
+    }
+}
+
+/// Klickfläche mit Tooltip aus AppKit über einem SwiftUI-Knopf. Der Tooltip eines `NSView` kommt
+/// verlässlich, auch in der Scroll-Ansicht der Seitenleiste; ein Klick löst `action` aus, wenn die
+/// Maus über der Fläche losgelassen wird, wie bei einem Knopf.
+private struct MouseArea: NSViewRepresentable {
+    let toolTip: String
+    @Binding var isPressed: Bool
+    let action: () -> Void
+
+    func makeNSView(context: Context) -> AreaView {
+        let view = AreaView()
+        update(view)
+        return view
+    }
+
+    func updateNSView(_ view: AreaView, context: Context) {
+        update(view)
+    }
+
+    private func update(_ view: AreaView) {
+        view.toolTip = toolTip
+        view.action = action
+        view.onPress = { isPressed = $0 }
+    }
+
+    final class AreaView: NSView {
+        var action: () -> Void = {}
+        var onPress: (Bool) -> Void = { _ in }
+
+        // Auch im Hintergrund: Der erste Klick öffnet den Planer, statt nur das Fenster zu holen.
+        override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+        override func mouseDown(with event: NSEvent) {
+            onPress(true)
+        }
+
+        override func mouseDragged(with event: NSEvent) {
+            onPress(isInside(event))
+        }
+
+        override func mouseUp(with event: NSEvent) {
+            onPress(false)
+            if isInside(event) { action() }
+        }
+
+        private func isInside(_ event: NSEvent) -> Bool {
+            bounds.contains(convert(event.locationInWindow, from: nil))
+        }
     }
 }
 
 /// Kleiner Knopf im technischen Look für Überschriften: Kasten und Rahmen wie in der Symbolleiste,
-/// aber nur so hoch wie nötig.
+/// aber nur so hoch wie nötig. `isActive` zeichnet ihn gedrückt.
 private struct MiniBoxButtonStyle: ButtonStyle {
+    var isActive = false
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .foregroundStyle(.primary)
-            .padding(.horizontal, 6)
-            .frame(height: 18)
-            .background { ToolbarBox(isPressed: configuration.isPressed, isEnabled: isEnabled) }
+            .padding(.horizontal, 7)
+            .frame(height: 20)
+            .background { ToolbarBox(isPressed: configuration.isPressed || isActive, isEnabled: isEnabled) }
             .contentShape(Rectangle())
     }
 }

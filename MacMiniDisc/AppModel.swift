@@ -438,6 +438,23 @@ final class AppModel {
                           let window = NSApp.windows.first(where: { $0.identifier?.rawValue == id }) else { return }
                     window.setFrame(NSRect(x: values[0], y: values[1], width: values[2], height: values[3]), display: true)
                     appLog.info("Testhilfe Fenster: Rahmen \(String(describing: window.frame), privacy: .public)")
+                case let click where click.hasPrefix("click "):
+                    // „click 209 189“: Mausklick ins Hauptfenster, Punkte von oben links, ohne die
+                    // echte Maus zu bewegen. Ins Protokoll kommt, welche Ansicht getroffen wird.
+                    let values = click.split(separator: " ").dropFirst().compactMap { Double($0) }
+                    guard values.count == 2,
+                          let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "main" }),
+                          let content = window.contentView else { return }
+                    let point = NSPoint(x: values[0], y: window.frame.height - values[1])
+                    let hit = content.hitTest(point)
+                    appLog.info("Testhilfe Klick: \(hit.map { String(describing: type(of: $0)) } ?? "nichts", privacy: .public), Tooltip \(hit?.toolTip ?? "keiner", privacy: .public)")
+                    for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+                        guard let event = NSEvent.mouseEvent(with: type, location: point, modifierFlags: [],
+                                                             timestamp: ProcessInfo.processInfo.systemUptime,
+                                                             windowNumber: window.windowNumber, context: nil,
+                                                             eventNumber: 0, clickCount: 1, pressure: 1) else { continue }
+                        window.sendEvent(event)
+                    }
                 case let divider where divider.hasPrefix("divider "):
                     // Trennlinie der Seitenleiste verschieben wie mit der Maus, etwa „divider 900“:
                     // Der Split View fragt dabei dieselben Grenzen ab wie beim Ziehen.
