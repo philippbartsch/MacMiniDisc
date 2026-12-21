@@ -225,26 +225,23 @@ struct MatrixDisplayTests {
         #expect(Marquee.offset(length: 20, columns: 14, elapsed: 5.6) == 0)
     }
 
-    @Test("Disc-Symbol: immer zwei gegenüberliegende Tortenstücke sind aus und wandern im Uhrzeigersinn weiter")
+    @Test("Disc-Symbol: immer genau eins der sechs Tortenstücke ist aus und wandert im Uhrzeigersinn weiter")
     func discRing() {
         func lit(at time: TimeInterval) -> [Bool] {
             (0..<DiscRing.slices).map { DiscRing.isLit($0, ring: .spinning, time: time) }
         }
-        // Schritt 0: Stück 0 (ab 12 Uhr) und Stück 3 (ab 6 Uhr) sind aus, die übrigen leuchten
-        #expect(lit(at: 0.05) == [false, true, true, false, true, true])
-        // 0,15 s später: das dunkle Paar ist ein Stück im Uhrzeigersinn weiter
-        #expect(lit(at: 0.2) == [true, false, true, true, false, true])
-        #expect(lit(at: 0.35) == [true, true, false, true, true, false])
+        // Schritt 0: Stück 0 (ab 12 Uhr) ist aus
+        #expect(lit(at: 0.05) == [false, true, true, true, true, true])
+        // 0,15 s später: Stück 1 geht aus, Stück 0 wieder an
+        #expect(lit(at: 0.2) == [true, false, true, true, true, true])
         for step in 0..<DiscRing.slices {
-            let slices = lit(at: 0.05 + Double(step) * DiscRing.step)
-            #expect(slices.filter { !$0 }.count == 2)
-            // die beiden dunklen Stücke liegen einander gegenüber
-            for slice in slices.indices where !slices[slice] {
-                #expect(!slices[(slice + DiscRing.slices / 2) % DiscRing.slices])
-            }
+            #expect(lit(at: 0.05 + Double(step) * DiscRing.step).filter { !$0 }.count == 1)
         }
-        // nach einer halben Umdrehung (drei Schritte, 0,45 s) wie am Anfang
-        #expect(lit(at: 0.5) == lit(at: 0.05))
+        let before = lit(at: 0.2), after = lit(at: 0.35)
+        #expect(zip(before, after).filter { !$0 && $1 }.count == 1)
+        #expect(zip(before, after).filter { $0 && !$1 }.count == 1)
+        // nach einer Umdrehung von 0,9 s wie am Anfang
+        #expect(lit(at: 0.95) == lit(at: 0.05))
 
         #expect(DiscRing.isLit(2, ring: .still, time: 0))
         #expect(!DiscRing.isLit(2, ring: .off, time: 0))

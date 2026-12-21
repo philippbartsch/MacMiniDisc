@@ -14,13 +14,11 @@ enum WindowLayout {
     /// für die Knöpfe der CD-Seite.
     static let detailMinWidth: CGFloat = 480
     static let minWidth: CGFloat = sidebarMaxWidth + detailMinWidth
-    /// Höhe unter der Symbolleiste, bei der die Seitenleiste ohne Scrollbalken auskommt, wenn sie am
-    /// vollsten ist: Audio-CD mit Interpret, Warteschlange mit fünf Titeln und „+ N weitere“, Disc
-    /// mit vier Einträgen (Gruppen und „Ohne Gruppe“) und der Zeile „nach Übertragung“, darunter
-    /// der Mini-Player. Gemessen mit `-sidebarDemo full`: 595 pt Inhalt und 112 pt Mini-Player.
-    /// Mit der Symbolleiste (52 pt) ist das Fenster mindestens 760 pt hoch. Jeder weitere Eintrag
-    /// braucht 25 pt; erst dann scrollt die Seitenleiste.
-    static let minHeight: CGFloat = 708
+    /// Höhe unter der Symbolleiste (52 pt): Das Fenster ist mindestens 700 pt hoch. Die Seitenleiste
+    /// braucht am vollsten (Audio-CD mit Interpret, Warteschlange mit fünf Titeln und „+ N weitere“,
+    /// Disc mit vier Einträgen und „nach Übertragung“, gemessen mit `-sidebarDemo full`) 595 pt
+    /// Inhalt und 112 pt Mini-Player, also ein 760 pt hohes Fenster; darunter scrollt sie dann.
+    static let minHeight: CGFloat = 648
 }
 
 struct ContentView: View {
