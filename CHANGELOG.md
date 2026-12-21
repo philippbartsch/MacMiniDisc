@@ -2,7 +2,7 @@
 
 Notable changes to MacMiniDisc, newest first. Every merge of a feature branch into `main` raises the minor version. Versions 0.3.0 and later are on the [Releases](../../releases) page as a DMG; earlier versions were not published.
 
-## Unreleased
+## 0.6.0 – 2026-12-21
 
 ### Added
 
