@@ -323,7 +323,11 @@ struct SidebarView: View {
         let items = model.uploads.items
         let shown = items.prefix(Self.queuePreviewLimit)
         return VStack(alignment: .leading, spacing: 0) {
-            AreaHeader(title: "Auf dem Mac", systemImage: "laptopcomputer")
+            // Rechts daneben der Weg zum Playlist-Composer: Seine Playlists liegen auf dem Mac, und
+            // aus ihm kommen die Titel in die Warteschlange darunter.
+            AreaHeader(title: "Auf dem Mac", systemImage: "laptopcomputer") {
+                ComposerButton()
+            }
             VStack(alignment: .leading, spacing: 0) {
                 row(.queue, title: String(localized: "Warteschlange"),
                     systemImage: model.uploads.isRunning ? "arrow.down.circle" : "tray.full",
@@ -410,24 +414,90 @@ struct SidebarView: View {
 }
 
 /// Überschrift eines Bereichs: wo die Titel darunter liegen, „Auf der MiniDisc“ oder „Auf dem Mac“.
-private struct AreaHeader: View {
+/// Rechts kann ein kleiner Knopf stehen (`accessory`); er macht die Zeile nicht höher.
+private struct AreaHeader<Accessory: View>: View {
     let title: LocalizedStringKey
     let systemImage: String
+    @ViewBuilder var accessory: Accessory
 
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: systemImage)
-                .font(.system(size: 10, weight: .semibold))
-            Text(title)
-                .textCase(.uppercase)
-                .tracking(0.6)
+            HStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 10, weight: .semibold))
+                Text(title)
+                    .textCase(.uppercase)
+                    .tracking(0.6)
+            }
+            .foregroundStyle(.readableSecondary)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 8)
+            accessory
         }
         .font(.system(size: 10, weight: .bold, design: .monospaced))
-        .foregroundStyle(.readableSecondary)
+        .lineLimit(1)
         .padding(.horizontal, 4)
         .padding(.bottom, 6)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+extension AreaHeader where Accessory == EmptyView {
+    init(title: LocalizedStringKey, systemImage: String) {
+        self.init(title: title, systemImage: systemImage) { EmptyView() }
+    }
+}
+
+/// Öffnet den Playlist-Composer oder holt ihn nach vorn, rechts in der Überschrift „Auf dem Mac“.
+/// Klein im technischen Look und in der Schrift der Überschrift; ist die Seitenleiste schmal,
+/// steht nur das Symbol da.
+private struct ComposerButton: View {
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Button {
+            openWindow(id: PlaylistComposerView.windowID)
+        } label: {
+            ViewThatFits(in: .horizontal) {
+                label(showsTitle: true)
+                label(showsTitle: false)
+            }
+        }
+        .buttonStyle(MiniBoxButtonStyle())
+        // So hoch wie die Schrift der Überschrift: Der Kasten ragt etwas darüber hinaus, die
+        // Zeile bleibt gleich hoch.
+        .padding(.vertical, -4)
+        .accessibilityLabel("Playlist-Composer")
+        .help("Playlist-Composer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)")
+    }
+
+    private func label(showsTitle: Bool) -> some View {
+        HStack(spacing: 4) {
+            // Ein Notizzettel; „music.note.list“ steht schon für „Ohne Gruppe“.
+            Image(systemName: "list.bullet.clipboard")
+                .font(.system(size: 10, weight: .semibold))
+            if showsTitle {
+                Text("Composer")
+                    .textCase(.uppercase)
+                    .tracking(0.6)
+            }
+        }
+        .fixedSize()
+    }
+}
+
+/// Kleiner Knopf im technischen Look für Überschriften: Kasten und Rahmen wie in der Symbolleiste,
+/// aber nur so hoch wie nötig.
+private struct MiniBoxButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(.primary)
+            .padding(.horizontal, 6)
+            .frame(height: 18)
+            .background { ToolbarBox(isPressed: configuration.isPressed, isEnabled: isEnabled) }
+            .contentShape(Rectangle())
     }
 }
 

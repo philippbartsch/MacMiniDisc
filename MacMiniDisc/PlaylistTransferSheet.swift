@@ -94,7 +94,7 @@ struct PlaylistTransferSheet: View {
             .buttonStyle(ToolbarButtonStyle())
         }
         .padding(20)
-        .frame(width: 420)
+        .frame(width: PlaylistComposerView.width)
         .frame(minHeight: 460)
         .themedBackground(.window)
     }

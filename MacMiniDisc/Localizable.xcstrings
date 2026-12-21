@@ -1911,6 +1911,16 @@
         }
       }
     },
+    "Composer" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Composer"
+          }
+        }
+      }
+    },
     "Cover" : {
       "localizations" : {
         "en" : {
@@ -4913,6 +4923,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Playlist Composer"
+          }
+        }
+      }
+    },
+    "Playlist-Composer öffnen: Titel von CDs und vom Mac zu Playlists zusammenstellen (⌥⌘P)" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open the Playlist Composer: put together playlists from CD tracks and files on the Mac (⌥⌘P)"
           }
         }
       }

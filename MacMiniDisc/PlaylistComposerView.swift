@@ -15,8 +15,12 @@ struct PlaylistComposerView: View {
     /// Meldungen zu Abgelegtem, das sich nicht aufnehmen ließ.
     @State private var dropErrors: [String] = []
 
-    static let minWidth: CGFloat = 420
+    /// Feste Breite des Fensters; nur die Höhe lässt sich ziehen. Der Bogen „Auf die MiniDisc …“
+    /// ist genauso breit.
+    static let width: CGFloat = 420
     static let minHeight: CGFloat = 480
+    /// Name des Fensters für `openWindow(id:)`.
+    static let windowID = "composer"
 
     /// Was sich hineinziehen lässt: Titel der CD-Seite (als Text), Dateien, Ordner, Titel der Musik-App.
     static let dropTypes: [UTType] = AudioDrop.acceptedTypes + [.utf8PlainText, .plainText]

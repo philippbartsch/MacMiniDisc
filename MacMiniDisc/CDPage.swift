@@ -620,7 +620,7 @@ private struct CDTrackTable: View {
                     .disabled(!cd.canPlay)
                 Button("Zum Playlist-Composer hinzufügen") {
                     model.composer.addCDTracks(numbers.sorted())
-                    openWindow(id: "composer")
+                    openWindow(id: PlaylistComposerView.windowID)
                 }
                 .disabled(cd.discID == nil)
                 Divider()
