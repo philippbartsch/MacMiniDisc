@@ -70,6 +70,16 @@ struct MacMiniDiscApp: App {
             DiscMenuCommands(model: model)
         }
 
+        // Der Playlist-Composer: ein eigenes Fenster neben dem Hauptfenster, über
+        // Fenster > Playlist-Composer (⌥⌘P) oder das Kontextmenü eines CD-Titels.
+        Window("Playlist-Composer", id: "composer") {
+            PlaylistComposerView()
+                .environment(model)
+                .frame(minWidth: PlaylistComposerView.minWidth, minHeight: PlaylistComposerView.minHeight)
+        }
+        .defaultSize(width: 440, height: 720)
+        .keyboardShortcut("p", modifiers: [.command, .option])
+
         Settings {
             SettingsView()
                 .environment(model)

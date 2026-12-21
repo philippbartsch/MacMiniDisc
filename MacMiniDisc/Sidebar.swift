@@ -191,7 +191,7 @@ struct SidebarView: View {
             VStack(alignment: .leading, spacing: 0) {
                 if model.cd.isPresent {
                     cdArea
-                    FlowArrow(isActive: model.cd.isImporting)
+                    FlowArrow(isActive: model.cd.isImporting && model.cd.importPurpose == .queue)
                 }
                 queueArea
                 FlowArrow(isActive: hasWaitingItems)
@@ -632,8 +632,9 @@ private struct CapacityBar: View {
     }
 }
 
-/// Schräge Streifen: Platz, der erst belegt wird.
-private struct Hatching: View {
+/// Schräge Streifen: Platz, der erst belegt wird. Auch im Playlist-Composer für die geschätzte
+/// Zeit der Notizen.
+struct Hatching: View {
     let color: Color
 
     var body: some View {

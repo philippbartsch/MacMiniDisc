@@ -19,7 +19,13 @@ final class CDPlayer {
         case stopped, playing, paused
     }
 
-    private(set) var state: State = .stopped
+    private(set) var state: State = .stopped {
+        didSet {
+            if state == .stopped && oldValue != .stopped { onStopped?() }
+        }
+    }
+    /// Die Wiedergabe ist zu Ende oder gestoppt: Der Playlist-Composer darf die CD jetzt lesen.
+    @ObservationIgnored var onStopped: (() -> Void)?
     /// Nummer des Titels (wie auf der CD, ab 1), der spielt oder pausiert ist; `nil` im Stopp.
     private(set) var track: Int?
     /// Sekunden im Titel, zweimal pro Sekunde nachgeführt.

@@ -308,7 +308,15 @@ final class UploadQueue {
     /// Datei, die sich nicht übertragen lässt.
     func makeItems(for urls: [URL]) async -> (items: [UploadItem], errors: [String]) {
         let template = TrackTitleTemplate.current
-        var newItems: [UploadItem] = []
+        let (files, errors) = await Self.readFiles(urls)
+        return (files.map { makeItem($0.url, $0.metadata, template) }, errors)
+    }
+
+    /// Die Audiodateien unter `urls` mit ihren Metadaten: Dateien direkt, aus Ordnern alle
+    /// Audiodateien darin in der Reihenfolge des Albums. Dazu eine Meldung je Datei, die sich
+    /// nicht übertragen lässt. Auch für den Playlist-Composer.
+    static func readFiles(_ urls: [URL]) async -> (files: [(url: URL, metadata: AudioMetadata)], errors: [String]) {
+        var found: [(url: URL, metadata: AudioMetadata)] = []
         var errors: [String] = []
         for url in urls {
             if (try? url.resourceValues(forKeys: [.isDirectoryKey]))?.isDirectory == true,
@@ -325,23 +333,21 @@ final class UploadQueue {
                     case .failure(let message): errors.append(message.text)
                     }
                 }
-                for entry in AudioFolder.albumOrder(entries, url: \.url, metadata: \.metadata) {
-                    newItems.append(makeItem(entry.url, entry.metadata, template))
-                }
+                found += AudioFolder.albumOrder(entries, url: \.url, metadata: \.metadata)
                 continue
             }
             let type = (try? url.resourceValues(forKeys: [.contentTypeKey]))?.contentType
                 ?? UTType(filenameExtension: url.pathExtension)
-            guard let type, Self.supportedTypes.contains(where: { type.conforms(to: $0) }) else {
+            guard let type, supportedTypes.contains(where: { type.conforms(to: $0) }) else {
                 errors.append(String(localized: "„\(url.lastPathComponent)“ ist keine Audiodatei."))
                 continue
             }
             switch await readMetadata(url) {
-            case .success(let metadata): newItems.append(makeItem(url, metadata, template))
+            case .success(let metadata): found.append((url, metadata))
             case .failure(let message): errors.append(message.text)
             }
         }
-        return (newItems, errors)
+        return (found, errors)
     }
 
     private struct Message: Error {
@@ -350,7 +356,7 @@ final class UploadQueue {
 
     /// Metadaten einer Datei, die sich übertragen lässt: Sie hat Audiodaten und ist nicht
     /// kopiergeschützt.
-    private func readMetadata(_ url: URL) async -> Result<AudioMetadata, Message> {
+    private static func readMetadata(_ url: URL) async -> Result<AudioMetadata, Message> {
         let name = url.lastPathComponent
         do {
             let metadata = try await AudioPipeline.metadata(of: url)

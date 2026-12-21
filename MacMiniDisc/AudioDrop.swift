@@ -15,8 +15,9 @@ enum AudioDrop {
     }
 
     /// Liest die abgelegten Objekte: Datei-URLs direkt, versprochene Dateien als Kopie im
-    /// eigenen Ordner. Liefert eine Meldung je Objekt, das keine Datei ist.
-    static func receive(_ providers: [NSItemProvider]) async -> (urls: [URL], errors: [String]) {
+    /// eigenen Ordner (`into`; der Playlist-Composer nimmt einen, der beim Beenden bleibt).
+    /// Liefert eine Meldung je Objekt, das keine Datei ist.
+    static func receive(_ providers: [NSItemProvider], into target: URL = folder) async -> (urls: [URL], errors: [String]) {
         var urls: [URL] = []
         var errors: [String] = []
         for provider in providers {
@@ -28,7 +29,7 @@ enum AudioDrop {
                 urls.append(url)
             } else if let type = types.compactMap(UTType.init).first(where: { $0.conforms(to: .audio) }) {
                 do {
-                    urls.append(try await loadFile(provider, type: type))
+                    urls.append(try await loadFile(provider, type: type, into: target))
                 } catch {
                     appLog.error("Versprochene Datei: \(error.localizedDescription, privacy: .public)")
                     errors.append(String(localized: "\(name) ließ sich nicht übernehmen. Titel aus der Musik-App, die nur gestreamt werden oder kopiergeschützt sind, lassen sich nicht übertragen."))
@@ -53,7 +54,7 @@ enum AudioDrop {
 
     /// Lässt die Datei schreiben und kopiert sie in einen eigenen Ordner; die übergebene Datei
     /// gibt es nur während des Aufrufs.
-    private static func loadFile(_ provider: NSItemProvider, type: UTType) async throws -> URL {
+    private static func loadFile(_ provider: NSItemProvider, type: UTType, into folder: URL) async throws -> URL {
         let target = folder.appendingPathComponent(UUID().uuidString, isDirectory: true)
         let suggested = provider.suggestedName
         return try await withCheckedThrowingContinuation { continuation in

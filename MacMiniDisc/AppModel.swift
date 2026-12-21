@@ -66,6 +66,7 @@ final class AppModel {
         renameRequest = nil
         deleteRequest = nil
         cacheCleanup = nil
+        composer.isTransferSheetShown = false
     }
     /// Seitenleiste im Hauptfenster ausgeblendet, über Fenster > „Seitenleiste ausblenden“ (⌃⌘S)
     /// oder den Knopf in der Symbolleiste.
@@ -119,6 +120,9 @@ final class AppModel {
     let uploads = UploadQueue()
     /// Die Audio-CD im Laufwerk des Mac.
     let cd = AudioCDModel()
+    /// Der Playlist-Composer in seinem eigenen Fenster: geplante Playlists, getrennt von der
+    /// Warteschlange.
+    let composer = PlaylistComposer()
     /// Von Audio-CDs eingereihte Titel: Nach der Übertragung bekommen sie Disc-Titel oder Gruppe.
     @ObservationIgnored var cdBatches: [CDBatch] = []
     /// Zählt eingelegte CDs; die Seitenleiste wählt dann die CD-Seite.
@@ -233,6 +237,10 @@ final class AppModel {
     func start() {
         guard monitor == nil else { return }
         dockTile = DockTileController(uploads: uploads)
+        // Der Composer sichert CD-Titel, sobald ihre CD bereitliegt und nicht spielt.
+        composer.attach(cd)
+        cd.onContentChanged = { [weak self] in self?.composer.cdChanged() }
+        cd.player.onStopped = { [weak self] in self?.composer.saveMissingCDTracks() }
         AudioDrop.removeReceivedFiles()
         AudioCDModel.removeWorkFiles()
         uploads.removeWorkFiles()
@@ -302,6 +310,41 @@ final class AppModel {
                 ) else { return }
                 let handled = NSApp.mainMenu?.performKeyEquivalent(with: event) ?? false
                 appLog.info("Testhilfe ⌘\(key, privacy: .public): \(handled ? "vom Menü ausgeführt" : "nicht ausgeführt", privacy: .public)")
+            }
+        }
+        // Testhilfe: „Auf die MiniDisc …“ im Playlist-Composer öffnen („sheet“) oder schließen
+        // („close“), eine Playlist zeigen („playlist:2“), Dateien hinzufügen („add:<Pfade>“),
+        // CD-Titel aufnehmen („cd:1,5“), einreihen wie „In die Warteschlange“ („enqueue“).
+        DistributedNotificationCenter.default().addObserver(
+            forName: Notification.Name("MacMiniDisc.debug.composer"), object: nil, queue: .main
+        ) { [weak self] notification in
+            let action = notification.object as? String ?? ""
+            MainActor.assumeIsolated {
+                guard let self else { return }
+                switch action {
+                case "sheet": self.composer.isTransferSheetShown = true
+                case "close": self.composer.isTransferSheetShown = false
+                case let item where item.hasPrefix("add:"):
+                    // „add:<Pfad>\n<Pfad>“ fügt Dateien hinzu wie beim Hineinziehen.
+                    let urls = item.dropFirst(4).split(separator: "\n").map { URL(filePath: String($0)) }
+                    Task { _ = await self.composer.addFiles(urls) }
+                case let item where item.hasPrefix("cd:"):
+                    // „cd:1,5“ nimmt Titel der eingelegten CD auf wie „Zum Playlist-Composer hinzufügen“.
+                    self.composer.addCDTracks(item.dropFirst(3).split(separator: ",").compactMap { Int($0) })
+                case "enqueue":
+                    // Wie „In die Warteschlange“ im Dialog.
+                    guard let playlist = self.composer.current else { return }
+                    Task {
+                        let result = await self.enqueuePlaylist(playlist, discTitle: false, transfer: false)
+                        appLog.info("Testhilfe Playlist einreihen: \(String(describing: result), privacy: .public)")
+                    }
+                case let item where item.hasPrefix("playlist:"):
+                    // „playlist:2“ zeigt die zweite Playlist.
+                    if let index = Int(item.dropFirst(9)), self.composer.playlists.indices.contains(index - 1) {
+                        self.composer.selectedID = self.composer.playlists[index - 1].id
+                    }
+                default: break
+                }
             }
         }
         // Testhilfe: Quit-Apple-Event an sich selbst, wie „Beenden“ im Dock.
@@ -386,10 +429,13 @@ final class AppModel {
                         menu.performActionForItem(at: index)
                         break
                     }
-                case let frame where frame.hasPrefix("frame "):
-                    let values = frame.split(separator: " ").dropFirst().compactMap { Double($0) }
+                case let frame where frame.hasPrefix("frame ") || frame.hasPrefix("frame:"):
+                    // „frame:composer x y Breite Höhe“ legt ein anderes Fenster hin als das Hauptfenster.
+                    let parts = frame.split(separator: " ")
+                    let id = parts.first.map { $0.hasPrefix("frame:") ? String($0.dropFirst(6)) : "main" } ?? "main"
+                    let values = parts.dropFirst().compactMap { Double($0) }
                     guard values.count == 4,
-                          let window = NSApp.windows.first(where: { $0.identifier?.rawValue == "main" }) else { return }
+                          let window = NSApp.windows.first(where: { $0.identifier?.rawValue == id }) else { return }
                     window.setFrame(NSRect(x: values[0], y: values[1], width: values[2], height: values[3]), display: true)
                     appLog.info("Testhilfe Fenster: Rahmen \(String(describing: window.frame), privacy: .public)")
                 case let divider where divider.hasPrefix("divider "):
@@ -719,6 +765,7 @@ final class AppModel {
     /// `timeout`) und das Gerät schließen. Reißt ein Befehl mittendrin ab, kann der Player
     /// danach hängen.
     func shutDown(timeout: Duration = .seconds(3)) async {
+        composer.saveNow()
         AudioDrop.removeReceivedFiles()
         cd.cancelImport()
         AudioCDModel.removeWorkFiles()
