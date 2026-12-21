@@ -380,14 +380,15 @@ enum Marquee {
     }
 }
 
-/// Das Disc-Symbol oben links: eine Scheibe aus sechs Tortenstücken. Dreht sich die Disc, ist
-/// immer genau ein Stück aus, und dieses dunkle Stück wandert im Uhrzeigersinn weiter: Bei jedem
-/// Schritt geht das nächste aus und das vorige wieder an. Wie bei einem echten LCD ist jedes
-/// Stück nur an oder aus.
+/// Das Disc-Symbol oben links: eine Scheibe aus sechs Tortenstücken. Dreht sich die Disc,
+/// leuchten immer zwei gegenüberliegende Stücke, alle anderen sind aus, und das Paar wandert im
+/// Uhrzeigersinn weiter: Bei jedem Schritt gehen die beiden nächsten Stücke an und die vorigen
+/// aus. Wie bei einem echten LCD ist jedes Stück nur an oder aus.
 enum DiscRing {
     static let slices = 6
     /// Zeit pro Schritt: drei Bilder des Displays (20 Bilder/s), damit jeder Schritt gleich lang
-    /// steht. Eine Umdrehung dauert 0,9 s.
+    /// steht. Das Paar dreht sich so schnell wie zuvor das dunkle Stück, 60° je Schritt; nach drei
+    /// Schritten (0,45 s) sieht die Scheibe wieder aus wie am Anfang.
     static let step: TimeInterval = 0.15
 
     /// Ob ein Stück leuchtet. Stück 0 beginnt bei 12 Uhr, gezählt wird im Uhrzeigersinn.
@@ -402,8 +403,9 @@ enum DiscRing {
             return blinkOn
         case .spinning:
             guard !reduceMotion else { return true }
-            let dark = Int((max(0, time) / step).rounded(.down)) % slices
-            return slice != dark
+            let pairs = slices / 2
+            let lit = Int((max(0, time) / step).rounded(.down)) % pairs
+            return slice % pairs == lit
         }
     }
 }

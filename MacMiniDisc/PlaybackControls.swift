@@ -353,6 +353,18 @@ private final class MutedSliderCell: NSSliderCell {
             .bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
     }
 
+    /// Knopf so groß, wie er gezeichnet wird. Das Rechteck des System-Knopfs ist beim Mini-Regler
+    /// 16 pt breit; der runde Knopf darin blieb deshalb bei 0 und bei voller Lautstärke 3 pt vor
+    /// dem Ende der Spur stehen. AppKit rechnet auch Klicks und Ziehen über dieses Rechteck in den
+    /// Wert um, Knopf und Mauszeiger bleiben also beisammen.
+    override func knobRect(flipped: Bool) -> NSRect {
+        let bar = barRect(flipped: flipped)
+        let d = Self.knobDiameter
+        let range = maxValue - minValue
+        let fraction = range > 0 ? min(max((doubleValue - minValue) / range, 0), 1) : 0
+        return NSRect(x: bar.minX + (bar.width - d) * fraction, y: bar.midY - d / 2, width: d, height: d)
+    }
+
     override func drawBar(inside rect: NSRect, flipped: Bool) {
         let track = NSRect(x: rect.minX, y: rect.midY - Self.trackHeight / 2, width: rect.width, height: Self.trackHeight)
         let radius = Self.trackHeight / 2

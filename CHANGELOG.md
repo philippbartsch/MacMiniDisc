@@ -2,6 +2,18 @@
 
 Notable changes to MacMiniDisc, newest first. Every merge of a feature branch into `main` raises the minor version. Versions 0.3.0 and later are on the [Releases](../../releases) page as a DMG; earlier versions were not published.
 
+## Unreleased
+
+### Changed
+
+- The disc symbol in the Mini Player display now spins with two opposite slices lit, instead of one dark slice.
+- The sidebar can be at most 360 pt wide, and the window at least 840 pt (was 760 pt), so the content always has room next to the widest sidebar.
+
+### Fixed
+
+- The volume slider's knob now reaches both ends of the track at 0 and at full volume.
+- Dragging the sidebar very wide no longer pushes the sidebar out of the window on the left and the content out on the right.
+
 ## 0.5.0 – 2026-12-20
 
 ### Added
