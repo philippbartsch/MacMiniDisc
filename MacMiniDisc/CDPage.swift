@@ -405,16 +405,24 @@ private struct CDActionBar: View {
                 ProgressView(value: Double(status.current - 1) + status.fraction, total: Double(status.total))
                     .frame(maxWidth: 160)
                     .accessibilityLabel("Fortschritt beim Einlesen")
-                Text("Lese Titel \(status.current) von \(status.total) …")
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .foregroundStyle(.readableSecondary)
+                Group {
+                    if cd.importPurpose == .composer {
+                        Text("Sichere Titel \(status.current) von \(status.total) für den Playlist-Planer …")
+                    } else {
+                        Text("Lese Titel \(status.current) von \(status.total) …")
+                    }
+                }
+                .monospacedDigit()
+                .lineLimit(1)
+                .foregroundStyle(.readableSecondary)
                 Spacer()
                 Button("Abbrechen") {
                     model.cancelCDImport()
                 }
                 .buttonStyle(ToolbarButtonStyle(isDestructive: true))
-                .help("Hört nach dem laufenden Titel auf. Schon eingelesene Titel bleiben in der Warteschlange.")
+                .help(cd.importPurpose == .composer
+                      ? Text("Hört nach dem laufenden Titel auf. Schon gesicherte Titel bleiben im Playlist-Planer.")
+                      : Text("Hört nach dem laufenden Titel auf. Schon eingelesene Titel bleiben in der Warteschlange."))
             } else {
                 // Im schmalen Fenster ohne abgeschnittene Knöpfe: dann „Auswerfen“ und der Hinweis
                 // zum Platz nur als Symbol (der Text steht im Tooltip).
@@ -519,6 +527,7 @@ private struct CompactLabelStyle: LabelStyle {
 /// Lautsprecher, sein Knopf wird zu Pause.
 private struct CDTrackTable: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openWindow) private var openWindow
     @State private var selection: Set<AudioCDModel.Track.ID> = []
 
     var body: some View {
@@ -592,8 +601,16 @@ private struct CDTrackTable: View {
             }
             .width(min: 90, ideal: 150, max: 220)
         } rows: {
+            let discID = cd.discID
             ForEach(cd.tracks) { track in
-                TableRow(track)
+                // In den Playlist-Composer ziehen: der angefasste Titel oder alle ausgewählten.
+                if let discID {
+                    TableRow(track)
+                        .draggable(CDTrackDrag(discID: discID, numbers: selection.contains(track.number) && selection.count > 1
+                                               ? Array(selection) : [track.number]))
+                } else {
+                    TableRow(track)
+                }
             }
         }
         .themedScrollBackground(.content)
@@ -601,6 +618,11 @@ private struct CDTrackTable: View {
             if let number = numbers.min() {
                 Button("Abspielen") { model.playCD(track: number) }
                     .disabled(!cd.canPlay)
+                Button("Zum Playlist-Planer hinzufügen") {
+                    model.composer.addCDTracks(numbers.sorted())
+                    openWindow(id: PlaylistComposerView.windowID)
+                }
+                .disabled(cd.discID == nil)
                 Divider()
             }
             Button("Alle Titel wählen") { cd.selectAll(true) }

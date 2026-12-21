@@ -62,7 +62,8 @@ extension AudioCDModel {
         return player.state == .playing ? .playing : .ready
     }
 
-    /// Kennung der CD bei MusicBrainz, aus dem Inhaltsverzeichnis.
+    /// Kennung der CD bei MusicBrainz, aus dem Inhaltsverzeichnis. Auch der Playlist-Composer
+    /// erkennt eine CD daran wieder.
     var discID: String? {
         content.flatMap { MusicBrainzDisc(toc: $0.toc) }?.id
     }

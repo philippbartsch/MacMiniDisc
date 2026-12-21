@@ -13,6 +13,18 @@ func formatDuration(_ seconds: Double) -> String {
     return String(format: "%d:%02d", minutes, secs)
 }
 
+/// Sekunden als „m:ss“ ohne Stunden, wie man Spielzeiten einer MiniDisc nennt: „80:00“,
+/// in LP2 „160:00“. Für den Playlist-Composer.
+func formatMinutes(_ seconds: Double) -> String {
+    let total = Int(seconds.rounded(.down))
+    return String(format: "%d:%02d", total / 60, total % 60)
+}
+
+/// Frames (512 pro Sekunde) als „m:ss“ ohne Stunden, siehe `formatMinutes(_:)`.
+func formatMinutes(frames: Int) -> String {
+    formatMinutes(Double(frames) / Double(framesPerSecond))
+}
+
 /// Frames (512 pro Sekunde) als „m:ss“ bzw. „h:mm:ss“.
 func formatFrames(_ frames: Int) -> String {
     formatDuration(Double(frames) / Double(framesPerSecond))

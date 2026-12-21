@@ -89,6 +89,15 @@ final class AudioCDModel {
     private(set) var isEjecting = false
     /// Titel, die das laufende Einlesen von der CD liest; die aus dem Zwischenspeicher zählen nicht.
     private(set) var readingNumbers: [Int] = []
+    /// Wofür das laufende Einlesen ist: für die Warteschlange oder zum Sichern für den
+    /// Playlist-Composer.
+    private(set) var importPurpose = ImportPurpose.queue
+
+    enum ImportPurpose {
+        case queue
+        case composer
+    }
+
     /// Eingelesene Titel dieser CD.
     @ObservationIgnored private(set) var cache: CDTrackCache
     /// Ordner für eingelesene Titel und die Abschnitte für die Warteschlange.
@@ -115,6 +124,9 @@ final class AudioCDModel {
 
     /// Eine CD ist erschienen (zum Anzeigen der CD-Seite).
     @ObservationIgnored var onInserted: (() -> Void)?
+    /// Das Inhaltsverzeichnis einer CD ist gelesen, oder die CD ist fort: Der Playlist-Composer
+    /// sichert dann Titel, die ihm noch fehlen.
+    @ObservationIgnored var onContentChanged: (() -> Void)?
     @ObservationIgnored private var monitor: CDMonitor?
     @ObservationIgnored private var readTask: Task<Void, Never>?
     @ObservationIgnored private var importTask: Task<Void, Never>?
@@ -223,6 +235,7 @@ final class AudioCDModel {
         largeCoverReleaseID = nil
         largeCover = nil
         isEjecting = false
+        onContentChanged?()
         if !cache.numbers.isEmpty {
             appLog.info("Audio-CD: Zwischenspeicher mit \(self.cache.numbers.count, privacy: .public) Titeln gelöscht")
         }
@@ -240,6 +253,7 @@ final class AudioCDModel {
         }
         player.load(content.files)
         phase = .ready
+        onContentChanged?()
     }
 
     #if DEBUG
@@ -463,8 +477,29 @@ final class AudioCDModel {
         trackDone: @escaping @MainActor (Track, CDImportedTrack) -> Void,
         completion: @escaping @MainActor (Error?) -> Void
     ) {
+        importTracks(selectedTracks, alignment: alignment, purpose: .queue, trackDone: trackDone, completion: completion)
+    }
+
+    /// Liest Titel für den Playlist-Composer ein, ohne die Auswahl der CD-Seite zu ändern. Jeder
+    /// Titel kommt einzeln, mit unveränderten Grenzen, an `trackDone`; schon eingelesene kommen aus
+    /// dem Zwischenspeicher.
+    func readForComposer(
+        _ numbers: [Int],
+        trackDone: @escaping @MainActor (Track, CDImportedTrack) -> Void,
+        completion: @escaping @MainActor (Error?) -> Void
+    ) {
+        let chosen = numbers.sorted().compactMap { number in tracks.first { $0.number == number } }
+        importTracks(chosen, alignment: 1, purpose: .composer, trackDone: trackDone, completion: completion)
+    }
+
+    private func importTracks(
+        _ chosen: [Track],
+        alignment: Int,
+        purpose: ImportPurpose,
+        trackDone: @escaping @MainActor (Track, CDImportedTrack) -> Void,
+        completion: @escaping @MainActor (Error?) -> Void
+    ) {
         guard let content, !isImporting else { return }
-        let chosen = selectedTracks
         guard !chosen.isEmpty else { return }
         try? FileManager.default.createDirectory(at: cache.folder, withIntermediateDirectories: true)
         var jobs: [CDImportTrack] = []
@@ -502,6 +537,7 @@ final class AudioCDModel {
         // Das Laufwerk kann nicht zugleich für die Wiedergabe und das Einlesen lesen.
         player.stop()
         isImporting = true
+        importPurpose = purpose
         let emphasized = jobs.filter { $0.hasPreEmphasis && $0.cachedSampleCount == nil }.count
         appLog.info("Audio-CD: lese \(toRead.count, privacy: .public) Titel ein\(jobs.count > toRead.count ? ", \(jobs.count - toRead.count) aus dem Zwischenspeicher" : "", privacy: .public), Grenzen auf \(alignment, privacy: .public) Samples\(emphasized > 0 ? ", De-Emphasis für \(emphasized)" : "", privacy: .public)")
         let start = Date()

@@ -6,6 +6,10 @@ struct MacMiniDiscApp: App {
     @NSApplicationDelegateAdaptor private var appDelegate: AppDelegate
     @State private var model = AppModel()
 
+    init() {
+        ToolTips.register()
+    }
+
     var body: some Scene {
         Window("MacMiniDisc", id: "main") {
             ContentView()
@@ -69,6 +73,19 @@ struct MacMiniDiscApp: App {
             }
             DiscMenuCommands(model: model)
         }
+
+        // Der Playlist-Composer: ein eigenes Fenster neben dem Hauptfenster, über
+        // Fenster > Playlist-Composer (⌥⌘P), den Knopf in der Symbolleiste oder das Kontextmenü
+        // eines CD-Titels. Fest breit, nur die Höhe lässt sich ziehen.
+        Window("Playlist-Planer", id: PlaylistComposerView.windowID) {
+            PlaylistComposerView()
+                .environment(model)
+                .frame(width: PlaylistComposerView.width)
+                .frame(minHeight: PlaylistComposerView.minHeight, maxHeight: .infinity)
+        }
+        .defaultSize(width: PlaylistComposerView.width, height: 720)
+        .windowResizability(.contentSize)
+        .keyboardShortcut("p", modifiers: [.command, .option])
 
         Settings {
             SettingsView()
@@ -137,6 +154,23 @@ enum AppEnvironment {
 ///
 /// Dateien, die mit MacMiniDisc geöffnet werden („Öffnen mit“, `open -a`), kommen in die
 /// Upload-Warteschlange. Eine ganze Audio-CD zeigt nur die CD-Seite.
+/// Tooltips der App: schneller und etwas größer als die von macOS (1,5 s, 11 pt). Die Werte stehen
+/// nur in der Registrierung; wer sie global mit `defaults write -g` setzt, behält seine eigenen.
+/// AppKit liest sie beim ersten Tooltip, deshalb so früh wie möglich.
+enum ToolTips {
+    /// Millisekunden, bis ein Tooltip erscheint.
+    static let initialDelay = 300
+    /// Schriftgröße in Punkt.
+    static let fontSize = 12
+
+    static func register() {
+        UserDefaults.standard.register(defaults: [
+            "NSInitialToolTipDelay": initialDelay,
+            "NSToolTipsFontSize": fontSize,
+        ])
+    }
+}
+
 final class AppDelegate: NSObject, NSApplicationDelegate {
     /// Für die Einstellungen („Jetzt neu starten“).
     @MainActor static weak var shared: AppDelegate?

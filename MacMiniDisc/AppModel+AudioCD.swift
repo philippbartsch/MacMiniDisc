@@ -11,6 +11,9 @@ struct CDBatch: Identifiable {
     var artist: String
     /// Disc-Titel bzw. Gruppe setzen (Einstellung beim Einreihen).
     var setsNames: Bool
+    /// Auf eine MiniDisc mit Titeln kommt eine Gruppe mit dem Album; ohne nur der Disc-Titel auf
+    /// eine leere (Playlist-Composer).
+    var groupsOnUsedDisc = true
     /// Einträge der Warteschlange.
     var itemIDs: Set<UUID> = []
     /// Auf der Disc gelandet, als Titel (ab 0).
@@ -277,6 +280,8 @@ extension AppModel {
 
     private func cdImportFinished(_ batchID: UUID, transfer: Bool, streamed: Bool, error: Error?) {
         if streamed { uploads.expectIncoming(0) }
+        // Hat der Composer gewartet, ist die CD jetzt frei.
+        composer.saveMissingCDTracks()
         let ids = cdBatches.first { $0.id == batchID }?.itemIDs ?? []
         if ids.isEmpty { cdBatches.removeAll { $0.id == batchID } }
         if let error, !(error is CancellationError) {
@@ -333,7 +338,7 @@ extension AppModel {
             guard batch.setsNames, !batch.album.isEmpty, let disc, canEdit else { continue }
             if batch.discWasEmpty == true {
                 setDiscTitle(for: batch, disc: disc)
-            } else {
+            } else if batch.groupsOnUsedDisc {
                 createAlbumGroup(for: batch, disc: disc)
             }
         }

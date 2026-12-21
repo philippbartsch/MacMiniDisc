@@ -19,6 +19,7 @@ xattr -dr com.apple.quarantine /Applications/MacMiniDisc.app
 - Transfer audio files in SP, LP2 or LP4 (ATRAC3). Drag them in from the Finder or the Music app. The queue fills even without a player connected, encodes LP tracks ahead of time, checks the free space and can even out the loudness.
 - Copy audio CDs from a drive on the Mac, with track names from CD-Text or [MusicBrainz](https://musicbrainz.org) and cover art from the Cover Art Archive. Play them through the Mac with their own volume slider.
 - Edit the disc: rename the disc and tracks (also full-width), move, group and delete tracks, control playback, undo.
+- Plan playlists in the Playlist Composer: drag in tracks from CDs and files, reorder them, see how they fit on a 60, 74 or 80 minute disc, then send them to the queue in that order. CD tracks are saved losslessly right away, so the CD is not needed later.
 - German and English interface, light and dark appearance.
 
 ## Limitations

@@ -191,7 +191,7 @@ struct SidebarView: View {
             VStack(alignment: .leading, spacing: 0) {
                 if model.cd.isPresent {
                     cdArea
-                    FlowArrow(isActive: model.cd.isImporting)
+                    FlowArrow(isActive: model.cd.isImporting && model.cd.importPurpose == .queue)
                 }
                 queueArea
                 FlowArrow(isActive: hasWaitingItems)
@@ -323,7 +323,11 @@ struct SidebarView: View {
         let items = model.uploads.items
         let shown = items.prefix(Self.queuePreviewLimit)
         return VStack(alignment: .leading, spacing: 0) {
-            AreaHeader(title: "Auf dem Mac", systemImage: "laptopcomputer")
+            // Rechts daneben der Weg zum Playlist-Composer: Seine Playlists liegen auf dem Mac, und
+            // aus ihm kommen die Titel in die Warteschlange darunter.
+            AreaHeader(title: "Auf dem Mac", systemImage: "laptopcomputer") {
+                ComposerButton()
+            }
             VStack(alignment: .leading, spacing: 0) {
                 row(.queue, title: String(localized: "Warteschlange"),
                     systemImage: model.uploads.isRunning ? "arrow.down.circle" : "tray.full",
@@ -410,24 +414,71 @@ struct SidebarView: View {
 }
 
 /// Überschrift eines Bereichs: wo die Titel darunter liegen, „Auf der MiniDisc“ oder „Auf dem Mac“.
-private struct AreaHeader: View {
+/// Rechts kann ein kleiner Knopf stehen (`accessory`); er macht die Zeile nicht höher.
+private struct AreaHeader<Accessory: View>: View {
     let title: LocalizedStringKey
     let systemImage: String
+    @ViewBuilder var accessory: Accessory
 
     var body: some View {
         HStack(spacing: 6) {
-            Image(systemName: systemImage)
-                .font(.system(size: 10, weight: .semibold))
-            Text(title)
-                .textCase(.uppercase)
-                .tracking(0.6)
+            HStack(spacing: 6) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 10, weight: .semibold))
+                Text(title)
+                    .textCase(.uppercase)
+                    .tracking(0.6)
+            }
+            .foregroundStyle(.readableSecondary)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isHeader)
+            Spacer(minLength: 8)
+            accessory
         }
         .font(.system(size: 10, weight: .bold, design: .monospaced))
-        .foregroundStyle(.readableSecondary)
-        .padding(.horizontal, 4)
+        .lineLimit(1)
+        // Nur links eingerückt wie die Zeilen im Kasten; rechts schließt ein Knopf bündig mit
+        // dem Kasten darunter ab.
+        .padding(.leading, 4)
         .padding(.bottom, 6)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+extension AreaHeader where Accessory == EmptyView {
+    init(title: LocalizedStringKey, systemImage: String) {
+        self.init(title: title, systemImage: systemImage) { EmptyView() }
+    }
+}
+
+/// Öffnet den Playlist-Planer oder holt ihn nach vorn: ein Klemmbrett rechts in der Überschrift
+/// „Auf dem Mac“, ohne Rahmen, bündig mit der rechten Kante der Warteschlange darunter. Der Name
+/// steht im Tooltip.
+private struct ComposerButton: View {
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Button {
+            openWindow(id: PlaylistComposerView.windowID)
+        } label: {
+            // Ein Notizzettel; „music.note.list“ steht schon für „Ohne Gruppe“.
+            Image(systemName: "list.bullet.clipboard")
+                .font(.system(size: 14, weight: .medium))
+        }
+        .buttonStyle(HeaderIconButtonStyle())
+        // Etwas höher als die Schrift der Überschrift: Das Symbol ragt darüber hinaus, die Zeile
+        // bleibt gleich hoch.
+        .padding(.vertical, -3)
+        .accessibilityLabel("Playlist-Planer öffnen")
+        .help("Playlist-Planer öffnen")
+    }
+}
+
+/// Knopf nur aus einem Symbol, in der Farbe der Überschrift; gedrückt kräftiger.
+private struct HeaderIconButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .foregroundStyle(configuration.isPressed ? AnyShapeStyle(.primary) : AnyShapeStyle(.readableSecondary))
+            .contentShape(Rectangle())
     }
 }
 
@@ -632,8 +683,9 @@ private struct CapacityBar: View {
     }
 }
 
-/// Schräge Streifen: Platz, der erst belegt wird.
-private struct Hatching: View {
+/// Schräge Streifen: Platz, der erst belegt wird. Auch im Playlist-Composer für die geschätzte
+/// Zeit der Notizen.
+struct Hatching: View {
     let color: Color
 
     var body: some View {
