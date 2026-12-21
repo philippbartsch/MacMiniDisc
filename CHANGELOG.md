@@ -6,8 +6,10 @@ Notable changes to MacMiniDisc, newest first. Every merge of a feature branch in
 
 ### Changed
 
-- The disc symbol in the Mini Player display now spins with two opposite slices lit, instead of one dark slice.
+- The disc symbol in the Mini Player display now spins with two opposite slices dark, instead of one.
 - The sidebar can be at most 360 pt wide, and the window at least 840 pt (was 760 pt), so the content always has room next to the widest sidebar.
+- The window is at least 760 pt tall (was 512 pt), so the sidebar fits without scrolling even when the CD, a full queue and a disc with four groups are shown.
+- The CD cover shows a loading animation while it comes from MusicBrainz.
 
 ### Fixed
 
