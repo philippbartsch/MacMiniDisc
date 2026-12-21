@@ -72,7 +72,7 @@ extension AppModel {
                 do {
                     try FileManager.default.copyItem(at: source, to: copy)
                 } catch {
-                    failures.append("„\(entry.title)“: \(error.localizedDescription)")
+                    failures.append(String(localized: "„\(entry.title)“") + ": " + error.localizedDescription)
                     continue
                 }
                 url = copy

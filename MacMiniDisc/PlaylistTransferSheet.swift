@@ -9,6 +9,8 @@ struct PlaylistTransferSheet: View {
     @Environment(\.dismiss) private var dismiss
     let playlist: Playlist
     @State private var setsDiscTitle = true
+    /// Schmaler als das Fenster des Planers, damit sich der Bogen links und rechts davon absetzt.
+    static let width: CGFloat = PlaylistComposerView.width - 50
     @State private var isWorking = false
     @State private var errors: [String] = []
 
@@ -94,7 +96,7 @@ struct PlaylistTransferSheet: View {
             .buttonStyle(ToolbarButtonStyle())
         }
         .padding(20)
-        .frame(width: PlaylistComposerView.width)
+        .frame(width: Self.width)
         .frame(minHeight: 460)
         .themedBackground(.window)
     }
@@ -263,7 +265,7 @@ private struct DiscFitBox: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if let fit {
-                let name = fit.discTitle.isEmpty ? String(localized: "die Disc") : "„\(fit.discTitle)“"
+                let name = fit.discTitle.isEmpty ? String(localized: "die Disc") : String(localized: "„\(fit.discTitle)“")
                 HStack(spacing: 8) {
                     Image(systemName: fit.space.fits ? "checkmark.circle" : "exclamationmark.triangle.fill")
                         .foregroundStyle(fit.space.fits ? .green : .orange)

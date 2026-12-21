@@ -15,9 +15,8 @@ struct PlaylistComposerView: View {
     /// Meldungen zu Abgelegtem, das sich nicht aufnehmen ließ.
     @State private var dropErrors: [String] = []
 
-    /// Feste Breite des Fensters; nur die Höhe lässt sich ziehen. Der Bogen „Auf die MiniDisc …“
-    /// ist genauso breit.
-    static let width: CGFloat = 420
+    /// Feste Breite des Fensters; nur die Höhe lässt sich ziehen.
+    static let width: CGFloat = 440
     static let minHeight: CGFloat = 480
     /// Name des Fensters für `openWindow(id:)`.
     static let windowID = "composer"
