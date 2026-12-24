@@ -165,6 +165,7 @@ struct CDDetails: View {
                         if let url = URL(string: "https://musicbrainz.org/cdtoc/\(id)") {
                             Link(id, destination: url)
                                 .font(.callout.monospaced())
+                                .themedLink()
                                 .lineLimit(1)
                                 .truncationMode(.middle)
                                 .help("Die CD bei MusicBrainz ansehen. Kennt MusicBrainz sie nicht, lässt sie sich dort eintragen.")

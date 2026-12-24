@@ -1,8 +1,8 @@
 import SwiftUI
 
 /// Wie das Punktmatrix-Display im Mini-Player aussieht, gewählt unter Einstellungen > Darstellung.
-/// Die Stile folgen MiniDisc-Geräten der 90er. „Automatisch“ nimmt in Hell das LCD und in Dunkel
-/// die Leuchtanzeige; „Aus“ zeigt Titel und Zeit wie früher als normalen Text.
+/// Die Stile folgen MiniDisc-Geräten der 90er. „Automatisch“ nimmt in Hell und Retro das LCD und
+/// in Dunkel die Leuchtanzeige; „Aus“ zeigt Titel und Zeit wie früher als normalen Text.
 enum MatrixDisplayStyle: String, CaseIterable, Identifiable {
     case automatic
     case lcd
@@ -29,7 +29,7 @@ enum MatrixDisplayStyle: String, CaseIterable, Identifiable {
     /// Ein Satz zum Stil für die Einstellungen.
     var detail: String {
         switch self {
-        case .automatic: String(localized: "In Hell ein graugrünes LCD, in Dunkel eine türkis leuchtende Anzeige (VFD).")
+        case .automatic: String(localized: "In Hell und Retro ein graugrünes LCD, in Dunkel eine türkis leuchtende Anzeige (VFD).")
         case .lcd: String(localized: "Graugrünes LCD wie an tragbaren Recordern.")
         case .backlit: String(localized: "Bernsteinfarben beleuchtetes LCD wie an Kabelfernbedienungen.")
         case .blue: String(localized: "Blau beleuchtetes LCD mit hellen Punkten wie an späteren Portables und Autoradios.")

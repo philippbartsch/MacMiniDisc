@@ -15,6 +15,7 @@ struct MacMiniDiscApp: App {
             ContentView()
                 .environment(model)
                 .frame(minWidth: WindowLayout.minWidth, minHeight: WindowLayout.minHeight)
+                .themedRoot()
                 .task {
                     // Unter Unit-Tests läuft die App nur als Gastgeber; sie greift nicht aufs Gerät zu.
                     guard !AppEnvironment.isRunningTests else { return }
@@ -82,6 +83,7 @@ struct MacMiniDiscApp: App {
                 .environment(model)
                 .frame(width: PlaylistComposerView.width)
                 .frame(minHeight: PlaylistComposerView.minHeight, maxHeight: .infinity)
+                .themedRoot()
         }
         .defaultSize(width: PlaylistComposerView.width, height: 720)
         .windowResizability(.contentSize)
@@ -90,6 +92,7 @@ struct MacMiniDiscApp: App {
         Settings {
             SettingsView()
                 .environment(model)
+                .themedRoot()
         }
         // Wächst mit, wenn z. B. der Hinweis zu ausgeschalteten Mitteilungen dazukommt.
         .windowResizability(.contentSize)

@@ -90,6 +90,7 @@ struct TrackPlayButton: View {
 struct MiniPlayer: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.themeVariant) private var variant
     @AppStorage(SettingsKey.matrixDisplay) private var displayStyle: MatrixDisplayStyle = .automatic
     /// Was das Display zeigt; ein Klick darauf schaltet weiter.
     @State private var displayPage = MatrixDisplayContent.Page.elapsed
@@ -98,7 +99,11 @@ struct MiniPlayer: View {
 
     var body: some View {
         let look = displayStyle.look(for: colorScheme)
-        VStack(alignment: .leading, spacing: 8) {
+        let hasKeys = variant == .retro
+        // Die Tasten in Retro sind 3 pt höher als die Symbole sonst. Die Abstände darum sind
+        // entsprechend knapper, damit der Mini-Player immer gleich hoch ist und der Seitenleiste
+        // gleich viel Platz lässt (`WindowLayout.minHeight`).
+        VStack(alignment: .leading, spacing: hasKeys ? 6 : 8) {
             Group {
                 if let look {
                     MatrixDisplay(input: displayInput, statusDate: statusDate, look: look, hint: displayHint) {
@@ -112,10 +117,13 @@ struct MiniPlayer: View {
             controls
         }
         .padding(.horizontal, look == nil ? 14 : 10)
-        .padding(.vertical, 10)
+        .padding(.top, hasKeys ? 9 : 10)
+        .padding(.bottom, 10)
         .background(alignment: .top) {
-            ThemedDivider()
+            HousingSeam()
         }
+        // Deckt in Retro ab, was in der Seitenleiste darunter durchscrollt.
+        .themedBackground(.chrome)
         .onChange(of: model.deviceStatus) {
             statusDate = .now
         }
@@ -188,11 +196,13 @@ struct MiniPlayer: View {
     /// Zurück, Abspielen oder Pause, Stopp und Weiter, links; bei der Audio-CD folgt in derselben
     /// Zeile die Lautstärke. Knöpfe und Abstände sind bei beiden Quellen gleich und Abspielen und
     /// Pause gleich breit: Beim Wechsel der Quelle oder zwischen Abspielen und Pause springt nichts,
-    /// weder das Display in der Höhe noch ein Knopf zur Seite.
+    /// weder das Display in der Höhe noch ein Knopf zur Seite. In Retro sind es Tasten wie am
+    /// Kassettendeck; ohne Lautstärkeregler füllen Rillen im Gehäuse den Platz daneben.
     private var controls: some View {
         // Nur für die CD: Die Lautstärke der MiniDisc lässt sich über USB nicht einstellen.
         let isCD = model.playbackSource == .cd
-        return HStack(spacing: 12) {
+        let hasKeys = variant == .retro
+        return HStack(spacing: hasKeys ? 4 : 12) {
             Group {
                 Button { model.transport(.previous) } label: {
                     Label("Vorheriger Titel", systemImage: "backward.end.fill")
@@ -224,13 +234,17 @@ struct MiniPlayer: View {
                 .help("Nächster Titel (⌥⌘→)")
             }
             .labelStyle(.iconOnly)
-            .buttonStyle(.borderless)
             .font(.title3)
             .disabled(!model.canControlSource)
             if isCD {
                 volumeControl
+                    .padding(.leading, hasKeys ? 8 : 0)
+            } else if hasKeys {
+                HousingGrooves()
+                    .padding(.leading, 8)
             }
         }
+        .modifier(TransportButtons())
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -285,6 +299,36 @@ struct MiniPlayer: View {
             isPaused: model.deviceStatus?.state == .paused,
             hasDisc: model.disc != nil
         )
+    }
+}
+
+/// Knöpfe des Mini-Players: in Retro Tasten, sonst Symbole ohne Rahmen.
+private struct TransportButtons: ViewModifier {
+    @Environment(\.themeVariant) private var variant
+
+    func body(content: Content) -> some View {
+        if variant == .retro {
+            content.buttonStyle(TransportKeyStyle())
+        } else {
+            content.buttonStyle(.borderless)
+        }
+    }
+}
+
+/// Taste des Mini-Players in Retro. Alle vier sind gleich groß.
+private struct TransportKeyStyle: ButtonStyle {
+    static let size = CGSize(width: 27, height: 20)
+
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 11, weight: .semibold))
+            .foregroundStyle(.primary.opacity(isEnabled ? 0.85 : 0.4))
+            .offset(y: KeyCap.labelOffset(isPressed: configuration.isPressed))
+            .frame(width: Self.size.width, height: Self.size.height)
+            .background { KeyCap(isPressed: configuration.isPressed, isEnabled: isEnabled) }
+            .contentShape(Rectangle())
     }
 }
 

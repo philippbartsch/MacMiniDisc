@@ -5,6 +5,8 @@ import AppKit
 enum AppAppearance: String, CaseIterable, Identifiable {
     case system
     case light
+    /// Beiges Gehäuse und cremefarbenes Papier; für macOS eine helle Darstellung.
+    case retro
     case dark
 
     var id: Self { self }
@@ -13,15 +15,20 @@ enum AppAppearance: String, CaseIterable, Identifiable {
         switch self {
         case .system: String(localized: "System")
         case .light: String(localized: "Hell")
+        case .retro: String(localized: "Retro")
         case .dark: String(localized: "Dunkel")
         }
     }
+
+    /// Ob die Fenster die Farben und den Zierrat von „Retro“ nehmen (`Theme.Variant`). „System“
+    /// wechselt nur zwischen Hell und Dunkel.
+    var usesRetroTheme: Bool { self == .retro }
 
     /// `nil` folgt der Einstellung des Systems.
     var nsAppearance: NSAppearance? {
         switch self {
         case .system: nil
-        case .light: NSAppearance(named: .aqua)
+        case .light, .retro: NSAppearance(named: .aqua)
         case .dark: NSAppearance(named: .darkAqua)
         }
     }

@@ -14,7 +14,7 @@ enum SettingsKey {
     static let notifications = "notifications"
     /// Neue Titel gleich übertragen statt auf „Übertragen“ zu warten.
     static let startUploadsImmediately = "startUploadsImmediately"
-    /// Darstellung der App (`AppAppearance`): System, Hell oder Dunkel.
+    /// Darstellung der App (`AppAppearance`): System, Hell, Retro oder Dunkel.
     static let appearance = "appearance"
     /// App-Symbol im Dock (`AppIconStyle`): dunkel oder hell.
     static let appIcon = "appIcon"
@@ -135,14 +135,19 @@ private struct SettingsPane<Content: View>: View {
     @ViewBuilder var content: Content
 
     var body: some View {
-        Form {
+        PaperForm {
             content
         }
-        .formStyle(.grouped)
         .themedScrollBackground(.window)
         .scrollDisabled(true)
         .frame(width: 480)
         .fixedSize(horizontal: false, vertical: true)
+        // Wie im Hauptfenster enden die Reiter oben in Retro mit den Farbstreifen. Sie liegen im
+        // Abstand über dem ersten Abschnitt, die Höhe des Reiters bleibt gleich.
+        .overlay(alignment: .top) {
+            RetroOnly { StripeBand() }
+        }
+        .themedToolbarBackground(retroOnly: true)
     }
 }
 
@@ -170,53 +175,59 @@ struct GeneralSettings: View {
     var body: some View {
         SettingsPane {
             Section {
-                Picker("Sprache", selection: $language) {
-                    ForEach(AppLanguage.allCases) { language in
-                        Text(verbatim: language.label).tag(language)
-                    }
-                }
-                .pickerStyle(.segmented)
-                if language.resolvedLocalization() != AppLanguage.running {
-                    HStack {
-                        Text(model.uploads.isRunning
-                             ? "Die neue Sprache gilt nach einem Neustart. Neu starten geht nach der Übertragung."
-                             : "Die neue Sprache gilt nach einem Neustart.")
-                        Spacer()
-                        Button("Jetzt neu starten") {
-                            AppDelegate.shared?.relaunch()
+                PaperRows {
+                    Picker("Sprache", selection: $language) {
+                        ForEach(AppLanguage.allCases) { language in
+                            Text(verbatim: language.label).tag(language)
                         }
-                        .disabled(model.uploads.isRunning)
+                    }
+                    .pickerStyle(.segmented)
+                    if language.resolvedLocalization() != AppLanguage.running {
+                        HStack {
+                            Text(model.uploads.isRunning
+                                 ? "Die neue Sprache gilt nach einem Neustart. Neu starten geht nach der Übertragung."
+                                 : "Die neue Sprache gilt nach einem Neustart.")
+                            Spacer()
+                            Button("Jetzt neu starten") {
+                                AppDelegate.shared?.relaunch()
+                            }
+                            .untinted()
+                            .disabled(model.uploads.isRunning)
+                        }
                     }
                 }
             } footer: {
                 SettingsFooter(Text("„System“ folgt der Sprache von macOS, auch der Einstellung für einzelne Apps unter „Systemeinstellungen > Allgemein > Sprache & Region“."))
             }
-            .themedRowBackground()
             .onChange(of: language) {
                 language.save()
             }
 
             Section {
-                Toggle("Vor dem Löschen von Titeln fragen", isOn: $confirmDeleteTracks)
+                PaperRows {
+                    Toggle("Vor dem Löschen von Titeln fragen", isOn: $confirmDeleteTracks)
+                }
             } header: {
                 Text("Rückfragen")
             } footer: {
                 SettingsFooter(Text("Vor dem Löschen der ganzen Disc fragt MacMiniDisc immer."))
             }
-            .themedRowBackground()
 
             Section {
-                Toggle("Mitteilung, wenn die Übertragung fertig ist oder ein Fehler auftritt", isOn: $notifications)
-                if notifications && notificationsDenied {
-                    HStack {
-                        Text("Mitteilungen sind in den Systemeinstellungen für MacMiniDisc ausgeschaltet.")
-                            .font(.callout)
-                            .foregroundStyle(.readableSecondary)
-                        Spacer()
-                        Button("Systemeinstellungen …") {
-                            if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
-                                NSWorkspace.shared.open(url)
+                PaperRows {
+                    Toggle("Mitteilung, wenn die Übertragung fertig ist oder ein Fehler auftritt", isOn: $notifications)
+                    if notifications && notificationsDenied {
+                        HStack {
+                            Text("Mitteilungen sind in den Systemeinstellungen für MacMiniDisc ausgeschaltet.")
+                                .font(.callout)
+                                .foregroundStyle(.readableSecondary)
+                            Spacer()
+                            Button("Systemeinstellungen …") {
+                                if let url = URL(string: "x-apple.systempreferences:com.apple.Notifications-Settings.extension") {
+                                    NSWorkspace.shared.open(url)
+                                }
                             }
+                            .untinted()
                         }
                     }
                 }
@@ -225,7 +236,6 @@ struct GeneralSettings: View {
             } footer: {
                 SettingsFooter(Text("Während der Übertragung zeigt das Dock-Symbol den Fortschritt und die Anzahl der Titel, die noch fehlen."))
             }
-            .themedRowBackground()
         }
         .task(id: notifications) {
             if notifications { await Notifier.shared.requestAuthorizationIfNeeded() }
@@ -246,52 +256,56 @@ struct AppearanceSettings: View {
     var body: some View {
         SettingsPane {
             Section {
-                Picker("Darstellung", selection: $appearance) {
-                    ForEach(AppAppearance.allCases) { appearance in
-                        Text(appearance.label).tag(appearance)
+                PaperRows {
+                    Picker("Darstellung", selection: $appearance) {
+                        ForEach(AppAppearance.allCases) { appearance in
+                            Text(appearance.label).tag(appearance)
+                        }
                     }
+                    .pickerStyle(.segmented)
                 }
-                .pickerStyle(.segmented)
             } footer: {
                 SettingsFooter(Text("„System“ folgt der Einstellung in den Systemeinstellungen. Gilt für alle Fenster von MacMiniDisc."))
             }
-            .themedRowBackground()
             .onChange(of: appearance) {
                 appearance.apply()
             }
 
             Section {
-                LabeledContent("App-Symbol") {
-                    HStack(spacing: 12) {
-                        ForEach(AppIconStyle.allCases) { style in
-                            iconChoice(style)
+                PaperRows {
+                    LabeledContent("App-Symbol") {
+                        HStack(spacing: 12) {
+                            ForEach(AppIconStyle.allCases) { style in
+                                iconChoice(style)
+                            }
                         }
                     }
                 }
             } footer: {
                 SettingsFooter(Text("Gilt sofort für das Symbol im Dock. Im Finder und im Dock, wenn MacMiniDisc nicht läuft, zeigt macOS immer das dunkle Symbol."))
             }
-            .themedRowBackground()
             .onChange(of: appIcon) {
                 appIcon.apply()
             }
 
             Section {
-                Picker("Display im Mini-Player", selection: $matrixDisplay) {
-                    ForEach(MatrixDisplayStyle.allCases) { style in
-                        Text(style.label).tag(style)
+                PaperRows {
+                    Picker("Display im Mini-Player", selection: $matrixDisplay) {
+                        ForEach(MatrixDisplayStyle.allCases) { style in
+                            Text(style.label).tag(style)
+                        }
                     }
-                }
-                if let look = matrixDisplay.look(for: colorScheme) {
-                    LabeledContent("Vorschau") {
-                        MatrixDisplay(input: .preview, statusDate: previewStart, look: look, tickLimit: .infinity)
-                            .frame(width: 180)
+                    .untinted()
+                    if let look = matrixDisplay.look(for: colorScheme) {
+                        LabeledContent("Vorschau") {
+                            MatrixDisplay(input: .preview, statusDate: previewStart, look: look, tickLimit: .infinity)
+                                .frame(width: 180)
+                        }
                     }
                 }
             } footer: {
                 SettingsFooter(Text(displayFooter))
             }
-            .themedRowBackground()
         }
     }
 
@@ -341,16 +355,18 @@ struct TransferSettings: View {
         @Bindable var uploads = model.uploads
         SettingsPane {
             Section {
-                Picker("Aufnahmemodus", selection: $uploads.mode) {
-                    ForEach(RecordingMode.allCases) { mode in
-                        Text(mode.label).tag(mode)
+                PaperRows {
+                    Picker("Aufnahmemodus", selection: $uploads.mode) {
+                        ForEach(RecordingMode.allCases) { mode in
+                            Text(mode.label).tag(mode)
+                        }
                     }
+                    .pickerStyle(.segmented)
+                    Text(uploads.mode.detail)
+                        .font(.callout)
+                        .foregroundStyle(.readableSecondary)
+                    Toggle("Übertragung sofort starten", isOn: $startImmediately)
                 }
-                .pickerStyle(.segmented)
-                Text(uploads.mode.detail)
-                    .font(.callout)
-                    .foregroundStyle(.readableSecondary)
-                Toggle("Übertragung sofort starten", isOn: $startImmediately)
             } header: {
                 Text("Neue Titel")
             } footer: {
@@ -358,21 +374,22 @@ struct TransferSettings: View {
                      ? "Neue Titel gehen gleich auf die Disc, während einer Übertragung hinten dran. Ohne Player oder beschreibbare Disc warten sie in der Warteschlange. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten."
                      : "Neue Titel warten in der Warteschlange, bis du „Übertragen“ wählst (⌘↩). LP-Titel werden dort schon kodiert. Der Modus gilt für Titel, die danach dazukommen; er lässt sich auch in der Symbolleiste umschalten."))
             }
-            .themedRowBackground()
 
             Section {
-                Picker("Titelname", selection: $titleTemplate) {
-                    ForEach(TrackTitleTemplate.allCases, id: \.self) { template in
-                        Text(template.label).tag(template)
+                PaperRows {
+                    Picker("Titelname", selection: $titleTemplate) {
+                        ForEach(TrackTitleTemplate.allCases, id: \.self) { template in
+                            Text(template.label).tag(template)
+                        }
                     }
+                    .untinted()
+                    Text("Beispiel: \(titleTemplate.example)")
+                        .font(.callout)
+                        .foregroundStyle(.readableSecondary)
                 }
-                Text("Beispiel: \(titleTemplate.example)")
-                    .font(.callout)
-                    .foregroundStyle(.readableSecondary)
             } footer: {
                 SettingsFooter(Text("Fehlt der Titel in der Datei, nimmt MacMiniDisc den Dateinamen. In der Warteschlange lässt sich der Name vor dem Übertragen noch ändern."))
             }
-            .themedRowBackground()
 
         }
     }
@@ -390,31 +407,33 @@ struct AudioCDSettings: View {
     var body: some View {
         SettingsPane {
             Section {
-                CDAutoOpenRows()
-                Toggle("Nach dem Einlesen auswerfen", isOn: $cdEjectAfterImport)
-                Toggle("Disc-Titel bzw. Gruppe aus dem Album setzen", isOn: $cdSetsDiscTitle)
+                PaperRows {
+                    CDAutoOpenRows()
+                    Toggle("Nach dem Einlesen auswerfen", isOn: $cdEjectAfterImport)
+                    Toggle("Disc-Titel bzw. Gruppe aus dem Album setzen", isOn: $cdSetsDiscTitle)
+                }
             } header: {
                 Text("Audio-CD")
             } footer: {
                 SettingsFooter(Text("Eine eingelegte CD zeigt MacMiniDisc nur an; in die Warteschlange kommt sie erst mit „In die Warteschlange“ oder „Einlesen und übertragen“. Auf eine leere MiniDisc kommt „Interpret - Album“ als Disc-Titel, sonst stehen die Titel in einer Gruppe mit dem Albumnamen."))
             }
-            .themedRowBackground()
 
             Section {
-                Toggle("Namen und Cover suchen", isOn: $cdLookUpMusicBrainz)
-                TextField("E-Mail-Adresse", text: $musicBrainzContact, prompt: Text(verbatim: "name@example.org"))
-                    .disabled(!cdLookUpMusicBrainz)
-                if cdLookUpMusicBrainz && !musicBrainzContact.contains("@") {
-                    Label("Ohne E-Mail-Adresse kann MusicBrainz die Anfragen bremsen.", systemImage: "exclamationmark.triangle")
-                        .font(.callout)
-                        .foregroundStyle(.readableSecondary)
+                PaperRows {
+                    Toggle("Namen und Cover suchen", isOn: $cdLookUpMusicBrainz)
+                    TextField("E-Mail-Adresse", text: $musicBrainzContact, prompt: Text(verbatim: "name@example.org"))
+                        .disabled(!cdLookUpMusicBrainz)
+                    if cdLookUpMusicBrainz && !musicBrainzContact.contains("@") {
+                        Label("Ohne E-Mail-Adresse kann MusicBrainz die Anfragen bremsen.", systemImage: "exclamationmark.triangle")
+                            .font(.callout)
+                            .foregroundStyle(.readableSecondary)
+                    }
                 }
             } header: {
                 Text(verbatim: "MusicBrainz")
             } footer: {
                 SettingsFooter(Text("Zuerst gilt der CD-Text auf der CD; die übrigen Namen und das Cover kommen aus der freien Datenbank MusicBrainz und ihrem Cover Art Archive. Gesendet werden nur eine Kennung der CD, die Längen der Titel und die E-Mail-Adresse, die MusicBrainz als Kontakt verlangt. Gefundenes merkt sich MacMiniDisc für das nächste Mal. Auf der CD-Seite lassen sich alle Namen ändern."))
             }
-            .themedRowBackground()
         }
     }
 }
@@ -447,6 +466,7 @@ private struct CDAutoOpenRows: View {
                     .help(other.path(percentEncoded: false))
                 Spacer()
                 Button("Diese Kopie nehmen") { autoOpen.enable() }
+                    .untinted()
                     .help("Beim Einlegen diese Kopie von MacMiniDisc öffnen: \(autoOpen.app.path(percentEncoded: false))")
             }
             .font(.callout)
@@ -470,33 +490,34 @@ struct LoudnessSettings: View {
         @Bindable var uploads = model.uploads
         SettingsPane {
             Section {
-                Picker("Angleichen", selection: $uploads.loudnessMode) {
-                    ForEach(LoudnessMode.allCases) { mode in
-                        Text(mode.label).tag(mode)
+                PaperRows {
+                    Picker("Angleichen", selection: $uploads.loudnessMode) {
+                        ForEach(LoudnessMode.allCases) { mode in
+                            Text(mode.label).tag(mode)
+                        }
                     }
-                }
-                .pickerStyle(.segmented)
-                Text(uploads.loudnessMode.detail)
-                    .font(.callout)
-                    .foregroundStyle(.readableSecondary)
-                LabeledContent("Ziel-Lautheit") {
-                    HStack(spacing: 8) {
-                        Slider(value: $uploads.loudnessTarget, in: LoudnessPlanner.targetRange, step: 1)
-                            .frame(width: 170)
-                            .labelsHidden()
-                            .accessibilityLabel("Ziel-Lautheit")
-                        Text("\(LoudnessLabel.number(uploads.loudnessTarget)) LUFS")
-                            .monospacedDigit()
-                            .frame(width: 80, alignment: .trailing)
+                    .pickerStyle(.segmented)
+                    Text(uploads.loudnessMode.detail)
+                        .font(.callout)
+                        .foregroundStyle(.readableSecondary)
+                    LabeledContent("Ziel-Lautheit") {
+                        HStack(spacing: 8) {
+                            Slider(value: $uploads.loudnessTarget, in: LoudnessPlanner.targetRange, step: 1)
+                                .frame(width: 170)
+                                .labelsHidden()
+                                .accessibilityLabel("Ziel-Lautheit")
+                            Text("\(LoudnessLabel.number(uploads.loudnessTarget)) LUFS")
+                                .monospacedDigit()
+                                .frame(width: 80, alignment: .trailing)
+                        }
                     }
+                    .disabled(uploads.loudnessMode == .off)
                 }
-                .disabled(uploads.loudnessMode == .off)
             } header: {
                 Text("Lautstärke beim Übertragen")
             } footer: {
                 SettingsFooter(Text("Gemessen wird die gefühlte Lautheit (EBU R128). Leiser machen geht immer; lauter nur bis −1 dBTP, ein Begrenzer fängt höchstens 4 dB Spitzen ab. Standard −16 LUFS. Die Dateien bleiben unverändert."))
             }
-            .themedRowBackground()
         }
     }
 }

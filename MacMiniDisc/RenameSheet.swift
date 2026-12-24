@@ -64,19 +64,23 @@ struct RenameSheet: View {
             Text(request.heading)
                 .font(.headline)
 
-            Form {
+            PaperForm {
                 Section {
-                    TextField("Titel", text: $title, prompt: Text("Ohne Titel"))
-                        .onChange(of: title) { limit(&title, to: TitleLimits.maxHalfWidthLength) }
-                    note(for: title, sanitized: sanitizedTitle, max: TitleLimits.maxHalfWidthLength)
+                    PaperRows {
+                        TextField("Titel", text: $title, prompt: Text("Ohne Titel"))
+                            .onChange(of: title) { limit(&title, to: TitleLimits.maxHalfWidthLength) }
+                        note(for: title, sanitized: sanitizedTitle, max: TitleLimits.maxHalfWidthLength)
+                    }
                 } header: {
                     Text("Titel")
                 }
 
                 Section {
-                    TextField("Vollbreiter Titel", text: $fullWidthTitle, prompt: Text("Kein vollbreiter Titel"))
-                        .onChange(of: fullWidthTitle) { limit(&fullWidthTitle, to: TitleLimits.maxFullWidthLength) }
-                    note(for: fullWidthTitle, sanitized: sanitizedFullWidth, max: TitleLimits.maxFullWidthLength)
+                    PaperRows {
+                        TextField("Vollbreiter Titel", text: $fullWidthTitle, prompt: Text("Kein vollbreiter Titel"))
+                            .onChange(of: fullWidthTitle) { limit(&fullWidthTitle, to: TitleLimits.maxFullWidthLength) }
+                        note(for: fullWidthTitle, sanitized: sanitizedFullWidth, max: TitleLimits.maxFullWidthLength)
+                    }
                 } header: {
                     Text("Vollbreiter Titel (Japanisch)")
                 } footer: {
@@ -84,18 +88,18 @@ struct RenameSheet: View {
                         .foregroundStyle(.readableSecondary)
                 }
             }
-            .formStyle(.grouped)
             .themedScrollBackground(.window)
 
             if !fits {
                 Label("Auf der Disc ist für diese Titel kein Platz mehr.", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.warningTint)
             }
 
             HStack {
                 Spacer()
                 Button("Abbrechen", role: .cancel) { dismiss() }
                     .keyboardShortcut(.cancelAction)
+                    .untinted()
                 Button("Umbenennen") { save() }
                     .keyboardShortcut(.defaultAction)
                     .disabled(!changed || !fits || !canSave)

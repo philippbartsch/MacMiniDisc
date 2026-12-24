@@ -108,7 +108,11 @@ private struct MatrixDisplayCanvas: View {
         }
         .background { MatrixDisplayBackground(palette: palette) }
         .clipShape(shape)
-        .overlay { shape.strokeBorder(Color.black.opacity(0.45), lineWidth: 1) }
+        .overlay { MatrixDisplayFrame() }
+        .background {
+            // Lichtkante unter der Blende: Das Display sitzt im beigen Gehäuse.
+            RetroOnly { shape.fill(.white.opacity(0.7)).offset(y: 1) }
+        }
     }
 
     private func draw(_ context: inout GraphicsContext, size: CGSize, palette: MatrixDisplayPalette) {
@@ -250,6 +254,29 @@ private struct MatrixDisplayBackground: View {
             }
             LinearGradient(colors: [.black.opacity(0.3), .clear], startPoint: .top, endPoint: .bottom)
                 .frame(height: 4)
+        }
+    }
+}
+
+/// Rahmen des Displays: eine feine Linie, in Retro eine dunkle Blende wie an einem
+/// Kassettendeck, die oben einen Schatten auf die Anzeige wirft. Sie liegt im Innenabstand des
+/// Displays (`MatrixDisplayMetrics.padding`), Maße und Zeichen bleiben gleich.
+private struct MatrixDisplayFrame: View {
+    private static let bezelWidth: CGFloat = 2.5
+    @Environment(\.themeVariant) private var variant
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: ToolbarStyle.cornerRadius, style: .continuous)
+        if variant == .retro {
+            LinearGradient(colors: [.black.opacity(0.4), .clear], startPoint: .top, endPoint: .bottom)
+                .frame(height: 4)
+                .padding(.top, Self.bezelWidth)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .clipShape(shape)
+                .overlay { shape.strokeBorder(Theme.bezel.color, lineWidth: Self.bezelWidth) }
+                .allowsHitTesting(false)
+        } else {
+            shape.strokeBorder(Color.black.opacity(0.45), lineWidth: 1)
         }
     }
 }

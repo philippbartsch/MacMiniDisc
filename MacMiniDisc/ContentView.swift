@@ -42,16 +42,28 @@ struct ContentView: View {
                     min: WindowLayout.sidebarMinWidth, ideal: WindowLayout.sidebarIdealWidth, max: WindowLayout.sidebarMaxWidth
                 )
         } detail: {
-            Group {
-                if sidebarSelection == .cd {
-                    CDPage()
-                } else if let filter = sidebarSelection.trackFilter {
-                    DetailView(filter: filter)
-                } else {
-                    QueuePage()
+            VStack(spacing: 0) {
+                // In Retro endet das beige Gehäuse der Symbolleiste mit den Farbstreifen.
+                RetroOnly { StripeBand() }
+                Group {
+                    if sidebarSelection == .cd {
+                        CDPage()
+                    } else if let filter = sidebarSelection.trackFilter {
+                        DetailView(filter: filter)
+                    } else {
+                        QueuePage()
+                    }
                 }
-            }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+                .overlay(alignment: .leading) {
+                    // Kante des Gehäuses zur Seitenleiste; ohne Seitenleiste läge sie am Fensterrand.
+                    if !model.isSidebarHidden {
+                        RetroOnly { Theme.edge.color.frame(width: 1) }
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
                 .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { detailWidth = $0 }
                 .themedBackground(.window)
                 .themedToolbarBackground()
@@ -238,10 +250,11 @@ struct RefreshButton: View {
     }
 }
 
-/// „Titel hinzufügen“, ganz rechts in der Glasgruppe, immer blau hervorgehoben: Titel lassen
-/// sich jederzeit in die Warteschlange legen, auch ohne Player oder Disc.
+/// „Titel hinzufügen“, ganz rechts in der Glasgruppe, immer blau (in Retro petrol) hervorgehoben:
+/// Titel lassen sich jederzeit in die Warteschlange legen, auch ohne Player oder Disc.
 struct AddButton: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         Button {
@@ -250,13 +263,13 @@ struct AddButton: View {
             Label {
                 Text("Titel hinzufügen")
             } icon: {
-                // Eigener blauer Kreis statt `.glassProminent`: Der würde das Plus aus der Glasgruppe
+                // Eigener farbiger Kreis statt `.glassProminent`: Der würde das Plus aus der Glasgruppe
                 // lösen und als eigene Kapsel daneben stellen.
                 Image(systemName: "plus")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.white)
                     .frame(width: 26, height: 26)
-                    .background(Circle().fill(.blue))
+                    .background(Circle().fill(variant == .retro ? Theme.accent.color : .blue))
             }
         }
         .help("Audiodateien oder Ordner in \(model.uploads.mode.label) hinzufügen (⌘O). Dateien lassen sich auch ins Fenster ziehen.")
@@ -287,7 +300,7 @@ struct FinalizeButton: View {
                 Text("Finalisieren")
             } icon: {
                 if isPending {
-                    Image(systemName: "checkmark.circle").foregroundStyle(.green)
+                    Image(systemName: "checkmark.circle").foregroundStyle(.successTint)
                 } else {
                     Image(systemName: "checkmark.circle")
                 }
@@ -378,6 +391,7 @@ private struct ConnectedView: View {
                     .buttonStyle(.borderedProminent)
                 if problem.offersReconnect {
                     Button("Erneut verbinden") { model.reconnect() }
+                        .untinted()
                 }
             }
         case .loading(let done, let total):
@@ -425,6 +439,7 @@ struct ProblemView<Actions: View>: View {
             HStack {
                 actions
                 Button("Fehlerbericht kopieren") { model.copyErrorReport() }
+                    .untinted()
             }
         }
     }
@@ -434,7 +449,7 @@ struct ProblemView<Actions: View>: View {
 private struct HintLabelStyle: LabelStyle {
     func makeBody(configuration: Configuration) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
-            configuration.icon.foregroundStyle(.orange)
+            configuration.icon.foregroundStyle(.cautionTint)
             configuration.title
                 .multilineTextAlignment(.leading)
                 .fixedSize(horizontal: false, vertical: true)

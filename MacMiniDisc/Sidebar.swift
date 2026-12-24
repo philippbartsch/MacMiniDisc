@@ -166,12 +166,13 @@ extension AppModel {
 /// - „Auf der MiniDisc“: was schon auf der Disc steht. Durchgezogener Rahmen, neutrale Symbole:
 ///   die Disc mit allen Titeln, darunter ihre Gruppen, unten die Belegung.
 /// - „Auf dem Mac“: die Warteschlange, Titel, die noch übertragen werden. Gestrichelter Rahmen
-///   in der Akzentfarbe (wie „Übertragen“), mit den ersten Titeln der Liste.
+///   in der Farbe von „Übertragen“ (`Theme.Role.transfer`), mit den ersten Titeln der Liste.
 ///
 /// Jeder Bereich ist als Ganzes Klickziel für seinen Eintrag (Warteschlange bzw. Disc); markiert
 /// wird trotzdem nur die Zeile. Die Warteschlange steht oben, ein Pfeil zeigt von ihr auf die
-/// Disc darunter, so wie die Titel wandern; die Disc steht so gleich über dem Mini-Player. Die Belegung zeigt schraffiert in der Akzentfarbe, wie viel Platz die
-/// Warteschlange brauchen wird. Unten fest der Mini-Player.
+/// Disc darunter, so wie die Titel wandern; die Disc steht so gleich über dem Mini-Player. Die
+/// Belegung zeigt schraffiert in derselben Farbe, wie viel Platz die Warteschlange brauchen wird.
+/// Unten fest der Mini-Player.
 struct SidebarView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.undoManager) private var undoManager
@@ -209,6 +210,7 @@ struct SidebarView: View {
         .safeAreaInset(edge: .bottom, spacing: 0) {
             MiniPlayer()
         }
+        .themedBackground(.chrome)
     }
 
     /// Auswahl in Akzentfarbe, solange die Seitenleiste den Fokus hat; sonst grau wie bei macOS.
@@ -331,7 +333,7 @@ struct SidebarView: View {
             VStack(alignment: .leading, spacing: 0) {
                 row(.queue, title: String(localized: "Warteschlange"),
                     systemImage: model.uploads.isRunning ? "arrow.down.circle" : "tray.full",
-                    count: summary.badge, iconTint: AnyShapeStyle(.tint))
+                    count: summary.badge, iconTint: AnyShapeStyle(.transferTint))
                     .help("Titel, die auf die Disc sollen. Audiodateien lassen sich hierher ziehen.")
                 // Dieselbe Trennlinie wie bei der Disc über der Belegung.
                 ThemedDivider()
@@ -344,7 +346,7 @@ struct SidebarView: View {
                         .font(.caption)
                         .monospacedDigit()
                         .lineLimit(1)
-                        .foregroundStyle(summary.isWarning ? AnyShapeStyle(.orange) : AnyShapeStyle(.readableSecondary))
+                        .foregroundStyle(summary.isWarning ? AnyShapeStyle(.warningTint) : AnyShapeStyle(.readableSecondary))
                         .padding(.leading, 30)
                         .padding(.top, 7)
                         .padding(.bottom, 3)
@@ -482,30 +484,48 @@ private struct HeaderIconButtonStyle: ButtonStyle {
     }
 }
 
-/// Kasten eines Bereichs: durchgezogen und neutral für die Disc, gestrichelt in der Akzentfarbe
-/// für die Warteschlange (noch nicht auf der Disc). Werden Dateien darüber gezogen, wird der
-/// Rahmen der Warteschlange durchgezogen und kräftiger.
+/// Kasten eines Bereichs: durchgezogen und neutral für die Disc, gestrichelt in der Farbe von
+/// „Übertragen“ für die Warteschlange (noch nicht auf der Disc). Werden Dateien darüber gezogen,
+/// wird der Rahmen der Warteschlange durchgezogen und kräftiger. In Retro sind beide Kästen Papier,
+/// eingelassen ins beige Gehäuse.
 private struct AreaBox: View {
     enum Kind { case disc, queue, cd }
 
     let kind: Kind
     var isTargeted = false
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: ToolbarStyle.cornerRadius, style: .continuous)
-        switch kind {
-        case .disc, .cd:
-            shape
-                .fill(colorScheme == .dark ? Color.white.opacity(0.05) : Theme.Surface.content.swatch.color.opacity(0.75))
-                .overlay { shape.strokeBorder(ToolbarStyle.stroke(colorScheme), lineWidth: 1) }
-        case .queue:
-            shape
-                .fill(Color.accentColor.opacity(isTargeted ? 0.16 : 0.06))
-                .overlay {
-                    shape.strokeBorder(Color.accentColor.opacity(isTargeted ? 1 : 0.6),
-                                       style: StrokeStyle(lineWidth: isTargeted ? 2 : 1, dash: isTargeted ? [] : [4, 3]))
-                }
+        let isRetro = variant == .retro
+        ZStack {
+            if isRetro {
+                // Lichtkante unter dem Kasten: Er wirkt eingelassen.
+                shape.fill(.white.opacity(0.55)).offset(y: 1)
+                shape.fill(SurfaceStyle(surface: .content))
+            }
+            switch kind {
+            case .disc, .cd:
+                shape
+                    .fill(neutralFill)
+                    .overlay { shape.strokeBorder(ToolbarStyle.stroke(variant), lineWidth: 1) }
+            case .queue:
+                let tint = Theme.color(.transfer, in: variant)
+                shape
+                    .fill(tint.opacity(isTargeted ? 0.16 : isRetro ? 0 : 0.06))
+                    .overlay {
+                        shape.strokeBorder(tint.opacity(isTargeted ? 1 : isRetro ? 0.8 : 0.6),
+                                           style: StrokeStyle(lineWidth: isTargeted ? 2 : 1, dash: isTargeted ? [] : [4, 3]))
+                    }
+            }
+        }
+    }
+
+    private var neutralFill: Color {
+        switch variant {
+        case .light: Theme.Surface.content.swatch(in: .light)?.color.opacity(0.75) ?? .clear
+        case .retro: .clear
+        case .dark: .white.opacity(0.05)
         }
     }
 }
@@ -547,12 +567,12 @@ private struct SidebarRow: View {
         .background {
             if isSelected {
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
-                    .fill(isEmphasized ? AnyShapeStyle(Color.accentColor) : AnyShapeStyle(.primary.opacity(0.11)))
+                    .fill(isEmphasized ? AnyShapeStyle(.themedAccent) : AnyShapeStyle(.primary.opacity(0.11)))
             }
         }
         .overlay {
             if isDropTarget {
-                RoundedRectangle(cornerRadius: 3, style: .continuous).strokeBorder(Color.accentColor, lineWidth: 2)
+                RoundedRectangle(cornerRadius: 3, style: .continuous).strokeBorder(.themedAccent, lineWidth: 2)
             }
         }
         .contentShape(Rectangle())
@@ -599,11 +619,11 @@ private struct QueuePreviewRow: View {
         case .waiting:
             Image(systemName: "clock").foregroundStyle(.readableSecondary)
         case .preparing, .transferring, .finishing:
-            Image(systemName: "arrow.down.circle.fill").foregroundStyle(.tint)
+            Image(systemName: "arrow.down.circle.fill").foregroundStyle(.transferTint)
         case .done:
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(.successTint)
         case .failed:
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.warningTint)
         case .cancelled:
             Image(systemName: "minus.circle").foregroundStyle(.readableSecondary)
         }
@@ -617,6 +637,7 @@ private struct CapacityView: View {
     let disc: Disc
     let mode: RecordingMode
     let queue: QueueSpace?
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
@@ -630,12 +651,12 @@ private struct CapacityView: View {
                 .foregroundStyle(.readableSecondary)
             if let queue {
                 HStack(alignment: .top, spacing: 5) {
-                    Hatching(color: queue.fits ? .accentColor : .orange)
+                    Hatching(color: Theme.color(queue.fits ? .transfer : .warning, in: variant))
                         .frame(width: 10, height: 8)
                         .clipShape(RoundedRectangle(cornerRadius: 1.5))
                         .padding(.top, 3)
                     Text(queue.text(in: mode))
-                        .foregroundStyle(queue.fits ? AnyShapeStyle(.readableSecondary) : AnyShapeStyle(.orange))
+                        .foregroundStyle(queue.fits ? AnyShapeStyle(.readableSecondary) : AnyShapeStyle(.warningTint))
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .font(.caption)
@@ -654,12 +675,13 @@ private struct CapacityView: View {
 }
 
 /// Balken der Belegung: belegt durchgezogen und neutral, die Warteschlange schraffiert in der
-/// Akzentfarbe (orange, wenn sie nicht passt), der Rest frei.
+/// Farbe von „Übertragen“ (in der Warnfarbe, wenn sie nicht passt), der Rest frei.
 private struct CapacityBar: View {
     let total: Int
     let used: Int
     let queued: Int
     let fits: Bool
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         GeometryReader { geometry in
@@ -672,7 +694,7 @@ private struct CapacityBar: View {
                 shape.fill(.primary.opacity(0.08))
                 HStack(spacing: 0) {
                     Rectangle().fill(.primary.opacity(0.55)).frame(width: usedWidth)
-                    Hatching(color: fits ? .accentColor : .orange).frame(width: queuedWidth)
+                    Hatching(color: Theme.color(fits ? .transfer : .warning, in: variant)).frame(width: queuedWidth)
                 }
                 shape.strokeBorder(.primary.opacity(0.2), lineWidth: 1)
             }
@@ -703,15 +725,15 @@ struct Hatching: View {
     }
 }
 
-/// Pfeil zwischen den Kästen: Titel gehen von der Warteschlange auf die Disc. In der
-/// Akzentfarbe, solange Titel warten.
+/// Pfeil zwischen den Kästen: Titel gehen von der Warteschlange auf die Disc. In der Farbe von
+/// „Übertragen“, solange Titel warten.
 private struct FlowArrow: View {
     let isActive: Bool
 
     var body: some View {
         Image(systemName: "arrow.down")
             .font(.system(size: 11, weight: .bold))
-            .foregroundStyle(isActive ? AnyShapeStyle(.tint) : AnyShapeStyle(.readableTertiary))
+            .foregroundStyle(isActive ? AnyShapeStyle(.transferTint) : AnyShapeStyle(.readableTertiary))
             .frame(maxWidth: .infinity)
             .padding(.top, 7)
             .padding(.bottom, 7)

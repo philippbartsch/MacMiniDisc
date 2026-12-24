@@ -64,7 +64,7 @@ struct PlaylistTransferSheet: View {
             if !errors.isEmpty {
                 Label(errors.joined(separator: "\n"), systemImage: "exclamationmark.triangle.fill")
                     .font(.system(size: 11))
-                    .foregroundStyle(.red)
+                    .foregroundStyle(.failureTint)
                     .fixedSize(horizontal: false, vertical: true)
             }
 
@@ -234,7 +234,7 @@ private struct PreparationRowView: View {
     var body: some View {
         HStack(spacing: 10) {
             Image(systemName: row.icon)
-                .foregroundStyle(row.state == .missing ? AnyShapeStyle(.orange) : AnyShapeStyle(.readableSecondary))
+                .foregroundStyle(row.state == .missing ? AnyShapeStyle(.cautionTint) : AnyShapeStyle(.readableSecondary))
                 .frame(width: 18)
             VStack(alignment: .leading, spacing: 1) {
                 Text(row.title)
@@ -248,8 +248,8 @@ private struct PreparationRowView: View {
             Spacer(minLength: 8)
             Text(row.stateText)
                 .font(.system(size: 11))
-                .foregroundStyle(row.state == .ready ? AnyShapeStyle(.green)
-                                 : row.state == .missing ? AnyShapeStyle(.orange) : AnyShapeStyle(.readableSecondary))
+                .foregroundStyle(row.state == .ready ? AnyShapeStyle(.successTint)
+                                 : row.state == .missing ? AnyShapeStyle(.cautionTint) : AnyShapeStyle(.readableSecondary))
                 .lineLimit(1)
         }
         .padding(.vertical, 6)
@@ -268,7 +268,7 @@ private struct DiscFitBox: View {
                 let name = fit.discTitle.isEmpty ? String(localized: "die Disc") : String(localized: "„\(fit.discTitle)“")
                 HStack(spacing: 8) {
                     Image(systemName: fit.space.fits ? "checkmark.circle" : "exclamationmark.triangle.fill")
-                        .foregroundStyle(fit.space.fits ? .green : .orange)
+                        .foregroundStyle(fit.space.fits ? .successTint : .warningTint)
                     Group {
                         if fit.space.fits {
                             Text("Passt auf \(name) in \(playlist.mode.label)")
@@ -305,7 +305,7 @@ private struct DiscFitBox: View {
                             Text("\(formatMinutes(frames: fit.usedFrames)) belegt")
                         }
                         Text("+ \(formatMinutes(frames: fit.space.frames - fit.queuedFrames)) aus der Playlist")
-                            .foregroundStyle(.tint)
+                            .foregroundStyle(.transferTint)
                         Spacer(minLength: 4)
                         Text("von \(formatMinutes(frames: fit.totalFrames))")
                     }
@@ -335,8 +335,9 @@ private struct DiscFitBox: View {
         .padding(.horizontal, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background {
-            RoundedRectangle(cornerRadius: ToolbarStyle.cornerRadius)
-                .strokeBorder(.primary.opacity(0.15), lineWidth: 1)
+            let shape = RoundedRectangle(cornerRadius: ToolbarStyle.cornerRadius)
+            RetroOnly { shape.fill(SurfaceStyle(surface: .content)) }
+            shape.strokeBorder(.primary.opacity(0.15), lineWidth: 1)
         }
     }
 }

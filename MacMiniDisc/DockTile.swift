@@ -1,5 +1,6 @@
 import AppKit
 import Observation
+import SwiftUI
 
 /// Zeigt im Dock-Symbol den Fortschritt der Übertragung und als Kennzeichen die Anzahl der
 /// Titel, die noch übertragen werden.
@@ -69,7 +70,10 @@ final class DockProgressView: NSView {
             roundedRect: NSRect(x: inner.minX, y: inner.minY, width: width, height: inner.height),
             xRadius: inner.height / 2, yRadius: inner.height / 2
         )
-        NSColor.controlAccentColor.setFill()
+        // In Retro das Orange von „Übertragen“. Hier gibt es keine SwiftUI-Umgebung, deshalb die
+        // gespeicherte Einstellung.
+        let isRetro = AppAppearance.current().usesRetroTheme
+        (isRetro ? NSColor(Theme.transferKey.top.color) : .controlAccentColor).setFill()
         fill.fill()
 
         NSColor.white.withAlphaComponent(0.85).setStroke()
