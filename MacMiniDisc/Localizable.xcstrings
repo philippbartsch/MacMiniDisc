@@ -3319,12 +3319,12 @@
         }
       }
     },
-    "In Hell ein graugrünes LCD, in Dunkel eine türkis leuchtende Anzeige (VFD)." : {
+    "In Hell und Retro ein graugrünes LCD, in Dunkel eine türkis leuchtende Anzeige (VFD)." : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A gray-green LCD in light mode, a glowing turquoise display (VFD) in dark mode."
+            "value" : "A gray-green LCD in light and retro mode, a glowing turquoise display (VFD) in dark mode."
           }
         }
       }
@@ -6273,6 +6273,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "doesn’t fit, too many tracks"
+          }
+        }
+      }
+    },
+    "Retro" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retro"
           }
         }
       }

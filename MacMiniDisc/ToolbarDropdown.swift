@@ -101,7 +101,7 @@ final class DropdownController {
     private func present<Content: View>(_ makeContent: (_ anchorWidth: CGFloat) -> Content) {
         guard let anchor, let window = anchor.window else { return }
         let anchorRect = window.convertToScreen(anchor.convert(anchor.bounds, to: nil))
-        let host = NSHostingView(rootView: makeContent(anchorRect.width))
+        let host = NSHostingView(rootView: makeContent(anchorRect.width).themedRoot())
         let size = host.fittingSize
         var origin = NSPoint(x: anchorRect.minX, y: anchorRect.minY - 4 - size.height)
         // Nicht über den rechten Fensterrand hinaus; breite Inhalte rücken nach links.
@@ -254,7 +254,7 @@ private struct DropdownList: View {
         .foregroundStyle(isHighlighted ? AnyShapeStyle(.white) : AnyShapeStyle(.primary))
         .padding(.horizontal, 7)
         .frame(maxWidth: .infinity, minHeight: 24, alignment: .leading)
-        .background(isHighlighted ? Color.accentColor : .clear, in: RoundedRectangle(cornerRadius: 2))
+        .background(isHighlighted ? AnyShapeStyle(.themedAccent) : AnyShapeStyle(.clear), in: RoundedRectangle(cornerRadius: 2))
         .contentShape(Rectangle())
         .onHover { inside in
             if inside { state.highlighted = index } else if state.highlighted == index { state.highlighted = nil }
@@ -269,13 +269,21 @@ private struct DropdownList: View {
 
 /// Fläche des aufgeklappten Fensters: kleiner Radius, feiner Rahmen, keine Glaswirkung.
 struct DropdownSurface: ViewModifier {
-    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.themeVariant) private var variant
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: ToolbarStyle.cornerRadius, style: .continuous)
         content
-            .background(colorScheme == .dark ? Color(white: 0.17) : Color(white: 0.985), in: shape)
-            .overlay { shape.strokeBorder(ToolbarStyle.stroke(colorScheme), lineWidth: 1) }
+            .background(fill, in: shape)
+            .overlay { shape.strokeBorder(ToolbarStyle.stroke(variant), lineWidth: 1) }
+    }
+
+    private var fill: AnyShapeStyle {
+        switch variant {
+        case .light: AnyShapeStyle(Color(white: 0.985))
+        case .retro: AnyShapeStyle(SurfaceStyle(surface: .content))
+        case .dark: AnyShapeStyle(Color(white: 0.17))
+        }
     }
 }
 

@@ -2,6 +2,16 @@
 
 Notable changes to MacMiniDisc, newest first. Every merge of a feature branch into `main` raises the minor version. Versions 0.3.0 and later are on the [Releases](../../releases) page as a DMG; earlier versions were not published.
 
+## 0.7.0 – 2026-12-24
+
+### Added
+
+- Retro, a new choice next to System, Light and Dark in Settings > Appearance, inspired by beige hi-fi decks and computers of the 1980s. The sidebar, the toolbar and the bars at the bottom are a beige housing around cream-colored lists, with four color stripes below the toolbar. Buttons look like raised keys, and the Mini Player has cassette-deck keys below its display. Selections and controls are teal, everything on its way to the MiniDisc is orange, and warnings are dark red. System keeps switching between Light and Dark only.
+
+### Changed
+
+- The Mini Player's display no longer has a border in any appearance: the dark outline and the shadow along its top edge are gone, and its color reaches the rounded edge. Apart from that, Light and Dark look the same as before.
+
 ## 0.6.0 – 2026-12-21
 
 ### Added

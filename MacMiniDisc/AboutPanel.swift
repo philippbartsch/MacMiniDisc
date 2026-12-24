@@ -49,7 +49,7 @@ enum AboutPanel {
 
     @MainActor
     private static func makeWindow() -> NSWindow {
-        let controller = NSHostingController(rootView: AboutView())
+        let controller = NSHostingController(rootView: AboutView().themedRoot())
         controller.sizingOptions = .preferredContentSize
         let window = NSWindow(contentViewController: controller)
         // Wie das Standardfenster: Titelleiste ohne Titel, nur Schließen ist aktiv.
@@ -77,7 +77,7 @@ private struct AboutView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
             header
-            ThemedDivider()
+            StripeDivider()
             credits
         }
         .padding(.horizontal, 24)
@@ -119,6 +119,7 @@ private struct AboutView: View {
                     GridRow {
                         Link(credit.name, destination: URL(string: credit.url)!)
                             .font(.system(size: 11, weight: .medium))
+                            .themedLink()
                             .help(credit.url)
                         Text(credit.note)
                             .font(.system(size: 11))

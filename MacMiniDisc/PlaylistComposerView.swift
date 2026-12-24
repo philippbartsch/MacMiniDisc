@@ -28,26 +28,35 @@ struct PlaylistComposerView: View {
         @Bindable var composer = model.composer
         VStack(spacing: 0) {
             if let playlist = composer.current {
-                ComposerHeader(playlist: playlist) { id in
-                    selection = [id]
-                    editingID = id
+                // In Retro gehören Titelleiste, Kopf und Belegung zum beigen Gehäuse, die Liste
+                // darunter ist Papier.
+                VStack(spacing: 0) {
+                    ComposerHeader(playlist: playlist) { id in
+                        selection = [id]
+                        editingID = id
+                    }
+                    ComposerCapacity(playlist: playlist)
                 }
-                ComposerCapacity(playlist: playlist)
-                ThemedDivider()
-                if playlist.entries.isEmpty {
-                    ComposerDropZone(isLarge: true, receive: receive)
-                        .padding(14)
-                } else {
-                    entryList(playlist)
-                    ComposerDropZone(isLarge: false, receive: receive)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 8)
+                .themedBackground(.chrome)
+                StripeDivider()
+                VStack(spacing: 0) {
+                    if playlist.entries.isEmpty {
+                        ComposerDropZone(isLarge: true, receive: receive)
+                            .padding(14)
+                    } else {
+                        entryList(playlist)
+                        ComposerDropZone(isLarge: false, receive: receive)
+                            .padding(.horizontal, 14)
+                            .padding(.vertical, 8)
+                    }
                 }
-                ThemedDivider()
+                .background { RetroOnly { Rectangle().fill(SurfaceStyle(surface: .content)) } }
+                HousingSeam()
                 ComposerFooter(playlist: playlist)
             }
         }
         .themedBackground(.window)
+        .themedToolbarBackground(retroOnly: true)
         .sheet(isPresented: $composer.isTransferSheetShown) {
             if let playlist = composer.current {
                 PlaylistTransferSheet(playlist: playlist)
@@ -92,6 +101,7 @@ struct PlaylistComposerView: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
+        .themedSelection()
         .contextMenu(forSelectionType: PlaylistEntry.ID.self) { ids in
             contextMenu(for: ids, in: playlist)
         } primaryAction: { ids in
@@ -350,6 +360,7 @@ private struct RenamePlaylistPopover: View {
 private struct ComposerCapacity: View {
     @Environment(AppModel.self) private var model
     let playlist: Playlist
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         let fit = PlaylistFit(playlist: playlist, insertedDisc: model.disc)
@@ -366,14 +377,14 @@ private struct ComposerCapacity: View {
                     } else {
                         Label("\(formatMinutes(-fit.remaining)) zu lang für \(playlist.target.label) in \(fit.mode.label)",
                               systemImage: "exclamationmark.triangle.fill")
-                            .foregroundStyle(.orange)
+                            .foregroundStyle(.warningTint)
                     }
                 }
                 .monospacedDigit()
                 .lineLimit(1)
                 Spacer(minLength: 4)
                 if fit.notes > 0 {
-                    Hatching(color: .accentColor)
+                    Hatching(color: Theme.accentColor(in: variant))
                         .frame(width: 10, height: 8)
                         .clipShape(RoundedRectangle(cornerRadius: 1))
                     Text("\(formatMinutes(fit.notes)) geschätzt")
@@ -395,8 +406,10 @@ struct PlaylistCapacityBar: View {
     let fits: Bool
     /// Schon belegt (Transferdialog: Disc und Warteschlange), grau vor den Titeln.
     var used: TimeInterval = 0
-    /// Titel schraffiert statt voll (Transferdialog: kommen erst noch).
+    /// Titel schraffiert statt voll (Transferdialog: kommen erst noch), in Retro dann in der Farbe
+    /// von „Übertragen“ wie die Warteschlange in der Seitenleiste.
     var hatchTracks = false
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         GeometryReader { geometry in
@@ -404,8 +417,11 @@ struct PlaylistCapacityBar: View {
             let total = max(capacity, used + tracks + notes, 1)
             let scale = width / CGFloat(total)
             let shape = RoundedRectangle(cornerRadius: 2, style: .continuous)
-            let color: Color = fits ? .accentColor : .orange
+            let color: Color = !fits ? Theme.color(.warning, in: variant)
+                : hatchTracks ? Theme.color(.transfer, in: variant) : Theme.accentColor(in: variant)
             ZStack(alignment: .leading) {
+                // In Retro ein heller Schlitz im Gehäuse.
+                RetroOnly { shape.fill(SurfaceStyle(surface: .content)) }
                 shape.fill(.primary.opacity(0.08))
                 HStack(spacing: 0) {
                     Rectangle().fill(.primary.opacity(0.45)).frame(width: CGFloat(used) * scale)
@@ -561,7 +577,7 @@ private struct ComposerStatusBadge: View {
         case .ready:
             if entry.cdKey != nil {
                 Image(systemName: "checkmark.circle")
-                    .foregroundStyle(.green)
+                    .foregroundStyle(.successTint)
                     .help("Verlustfrei gesichert. Die CD wird für diesen Titel nicht mehr gebraucht.")
                     .accessibilityLabel("gesichert")
             }
@@ -580,19 +596,19 @@ private struct ComposerStatusBadge: View {
         case .needsCD:
             Label("CD fehlt", systemImage: "exclamationmark.triangle")
                 .font(.system(size: 10))
-                .foregroundStyle(.orange)
+                .foregroundStyle(.cautionTint)
                 .help(entry.album.isEmpty
                       ? Text("Lege die CD ein, dann sichert der Planer den Titel von selbst.")
                       : Text("Lege die CD „\(entry.album)“ ein, dann sichert der Planer den Titel von selbst."))
         case .missingFile:
             Label("Datei fehlt", systemImage: "exclamationmark.triangle")
                 .font(.system(size: 10))
-                .foregroundStyle(.orange)
+                .foregroundStyle(.cautionTint)
                 .help(Text("Nicht mehr zu finden: \(entry.fileURL?.path(percentEncoded: false) ?? "")"))
         case .failed(let message):
             Label("Fehler", systemImage: "exclamationmark.triangle.fill")
                 .font(.system(size: 10))
-                .foregroundStyle(.red)
+                .foregroundStyle(.failureTint)
                 .help(Text("Nicht gesichert: \(message)"))
         }
     }
@@ -636,8 +652,8 @@ private struct ComposerDropZone: View {
         }
         .foregroundStyle(isTargeted ? AnyShapeStyle(.tint) : AnyShapeStyle(.readableSecondary))
         .background {
-            shape.fill(Color.accentColor.opacity(isTargeted ? 0.12 : 0))
-            shape.strokeBorder(Color.accentColor.opacity(isTargeted ? 0.9 : 0.45),
+            shape.fill(.themedAccent.opacity(isTargeted ? 0.12 : 0))
+            shape.strokeBorder(.themedAccent.opacity(isTargeted ? 0.9 : 0.45),
                                style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
         }
         .contentShape(shape)
@@ -663,14 +679,15 @@ private struct ComposerFooter: View {
             Group {
                 if let notice = composer.notice {
                     Label(notice, systemImage: "checkmark.circle.fill")
-                        .foregroundStyle(.green)
+                        .foregroundStyle(.successTint)
                 } else if failed > 0 {
                     Label(failed == 1 ? String(localized: "1 Titel nicht gesichert")
                                       : String(localized: "\(failed) Titel nicht gesichert"),
                           systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.red)
+                        .foregroundStyle(.failureTint)
                     Button("Erneut sichern") { composer.retrySaving() }
                         .buttonStyle(.link)
+                        .themedLink()
                 } else if saving > 0 {
                     Label(saving == 1 ? String(localized: "Sichere 1 Titel von der CD …")
                                       : String(localized: "Sichere \(saving) Titel von der CD …"),
@@ -680,7 +697,7 @@ private struct ComposerFooter: View {
                     Label(missing == 1 ? String(localized: "1 Titel noch nicht bereit")
                                        : String(localized: "\(missing) Titel noch nicht bereit"),
                           systemImage: "exclamationmark.triangle")
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.cautionTint)
                 } else if !playlist.tracks.isEmpty {
                     Text(playlist.tracks.count == 1 ? String(localized: "1 Titel bereit")
                                                     : String(localized: "\(playlist.tracks.count) Titel bereit"))

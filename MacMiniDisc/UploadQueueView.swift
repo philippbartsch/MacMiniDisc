@@ -26,7 +26,7 @@ struct UploadQueueView: View {
 
         VStack(spacing: 0) {
             if !isPage {
-                ThemedDivider()
+                HousingSeam()
             }
             HStack(spacing: 10) {
                 Label(headline, systemImage: uploads.isRunning ? "arrow.down.circle" : "tray.full")
@@ -34,6 +34,7 @@ struct UploadQueueView: View {
                     .labelStyle(.titleAndIcon)
                 if uploads.isRunning {
                     ProgressView(value: uploads.overallProgress)
+                        .themedTint(.transfer)
                         .frame(maxWidth: 160)
                         .accessibilityLabel("Gesamtfortschritt")
                 }
@@ -72,7 +73,7 @@ struct UploadQueueView: View {
                 Label("Die wartenden Titel passen nicht auf die Disc. \(message) Entferne Titel oder wähle für neue Titel LP2 oder LP4.",
                       systemImage: "exclamationmark.triangle.fill")
                     .font(.callout)
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.warningTint)
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 16)
                     .padding(.bottom, 8)
@@ -110,6 +111,15 @@ struct UploadQueueView: View {
                 if isPage {
                     ThemedDivider().frame(maxHeight: .infinity, alignment: .top)
                     Rectangle().fill(SurfaceStyle(surface: .content)).padding(.top, 1)
+                } else {
+                    // Als Leiste ist in Retro nur die Kopfzeile Gehäuse, die Liste darunter liegt auf
+                    // hellem Grund. Sonst liegt beides auf der Leiste.
+                    RetroOnly {
+                        ZStack(alignment: .top) {
+                            Rectangle().fill(SurfaceStyle(surface: .window))
+                            ThemedDivider(surface: .panel)
+                        }
+                    }
                 }
             }
         }
@@ -271,7 +281,7 @@ private struct UploadRow: View {
                         Text(loudness.text)
                             .font(.caption)
                             .monospacedDigit()
-                            .foregroundStyle(loudness.isLimited ? AnyShapeStyle(.orange) : AnyShapeStyle(.readableSecondary))
+                            .foregroundStyle(loudness.isLimited ? AnyShapeStyle(.cautionTint) : AnyShapeStyle(.readableSecondary))
                             .help(loudness.help)
                     }
                     Text(formatDuration(item.duration))
@@ -279,6 +289,7 @@ private struct UploadRow: View {
                         .foregroundStyle(.readableSecondary)
                 }
                 status
+                    .themedTint(.transfer)
             }
             if !item.isActive {
                 Button {
@@ -288,6 +299,7 @@ private struct UploadRow: View {
                         .foregroundStyle(.readableSecondary)
                 }
                 .buttonStyle(.borderless)
+                .untinted()
                 .help(item.isFinished ? "Aus der Liste entfernen" : "Nicht übertragen")
                 .accessibilityLabel(item.isFinished ? "Aus der Liste entfernen" : "Nicht übertragen")
             }
@@ -316,11 +328,11 @@ private struct UploadRow: View {
         case .waiting:
             Image(systemName: "clock").foregroundStyle(.readableSecondary)
         case .preparing, .transferring, .finishing:
-            Image(systemName: "arrow.down.circle.fill").foregroundStyle(.tint)
+            Image(systemName: "arrow.down.circle.fill").foregroundStyle(.transferTint)
         case .done:
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(.green)
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(.successTint)
         case .failed:
-            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
+            Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.warningTint)
         case .cancelled:
             Image(systemName: "minus.circle").foregroundStyle(.readableSecondary)
         }
@@ -358,7 +370,7 @@ private struct UploadRow: View {
         case .done(let track):
             Text("Auf der Disc als Titel \(track + 1)").font(.caption).foregroundStyle(.readableSecondary)
         case .failed(let message):
-            Text(message).font(.caption).foregroundStyle(.orange).textSelection(.enabled)
+            Text(message).font(.caption).foregroundStyle(.warningTint).textSelection(.enabled)
         case .cancelled:
             Text("Nicht übertragen").font(.caption).foregroundStyle(.readableSecondary)
         }
@@ -386,7 +398,7 @@ struct TransferButton: View {
             }
             .disabled(!model.canStartTransfer)
             .help(compact ? compactHelp(count: count, duration: duration) : help)
-            // In Symbolleiste und Warteschlange derselbe technische Look, gefüllt in der Akzentfarbe.
+            // In Symbolleiste und Warteschlange derselbe technische Look, farbig gefüllt.
             .buttonStyle(ToolbarButtonStyle(isProminent: true))
         }
     }
@@ -451,7 +463,7 @@ private struct QueueReordering: ViewModifier {
                 } isTargeted: { isTargeted = $0 }
                 .overlay(alignment: .top) {
                     if isTargeted {
-                        Rectangle().fill(Color.accentColor).frame(height: 2)
+                        Rectangle().fill(.themedAccent).frame(height: 2)
                     }
                 }
         } else {
@@ -484,11 +496,16 @@ struct DropHighlight: View {
     /// Die Titel gehen gleich auf die Disc („Übertragung sofort starten“ mit beschreibbarer Disc),
     /// sonst in die Warteschlange.
     let startsTransfer: Bool
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         RoundedRectangle(cornerRadius: 10)
-            .strokeBorder(Color.accentColor, style: StrokeStyle(lineWidth: 3, dash: [8, 5]))
-            .background(RoundedRectangle(cornerRadius: 10).fill(.background.opacity(0.85)))
+            .strokeBorder(Theme.color(.transfer, in: variant), style: StrokeStyle(lineWidth: 3, dash: [8, 5]))
+            .background {
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(variant == .retro ? AnyShapeStyle(SurfaceStyle(surface: .content).opacity(0.9))
+                          : AnyShapeStyle(.background.opacity(0.85)))
+            }
             .overlay {
                 Label(
                     startsTransfer ? "Loslassen, um die Titel in \(mode.label) auf die Disc zu übertragen"

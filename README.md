@@ -20,7 +20,7 @@ xattr -dr com.apple.quarantine /Applications/MacMiniDisc.app
 - Copy audio CDs from a drive on the Mac, with track names from CD-Text or [MusicBrainz](https://musicbrainz.org) and cover art from the Cover Art Archive. Play them through the Mac with their own volume slider.
 - Edit the disc: rename the disc and tracks (also full-width), move, group and delete tracks, control playback, undo.
 - Plan playlists in the Playlist Composer: drag in tracks from CDs and files, reorder them, see how they fit on a 60, 74 or 80 minute disc, then send them to the queue in that order. CD tracks are saved losslessly right away, so the CD is not needed later.
-- German and English interface, light and dark appearance.
+- German and English interface. Light and dark appearance, plus a retro look in the beige of 1980s hi-fi decks.
 
 ## Limitations
 

@@ -111,6 +111,7 @@ struct DiscView: View {
                 }
             }
             .themedScrollBackground(.content)
+            .themedSelection()
             .contextMenu(forSelectionType: DiscRow.ID.self) { ids in
                 contextMenu(for: ids)
             } primaryAction: { ids in
@@ -477,6 +478,7 @@ private struct DiscHeader: View {
                                 Image(systemName: "pencil")
                             }
                             .buttonStyle(.borderless)
+                            .untinted()
                             .help("Disc umbenennen")
                         }
                     }
@@ -544,7 +546,7 @@ struct LoadingStatus: View {
                 }
             case .failed(let problem):
                 Label("Lesen fehlgeschlagen", systemImage: "exclamationmark.triangle.fill")
-                    .foregroundStyle(.orange)
+                    .foregroundStyle(.warningTint)
                     .help(problem.text)
             default:
                 EmptyView()

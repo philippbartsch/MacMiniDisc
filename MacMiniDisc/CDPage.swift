@@ -95,6 +95,7 @@ struct CDPage: View {
                                 NSWorkspace.shared.open(url)
                             }
                         }
+                        .untinted()
                         rereadButton
                     }
                 case .ready:
@@ -107,6 +108,7 @@ struct CDPage: View {
 
     private var rereadButton: some View {
         Button("Erneut lesen") { model.cd.reread() }
+            .untinted()
     }
 
     private var content: some View {
@@ -357,6 +359,7 @@ private struct CDNamesSource: View {
                     .help(problem)
                 Button("Erneut suchen") { cd.retryLookup() }
                     .buttonStyle(.link)
+                    .themedLink()
                     .disabled(cd.isLookingUpNames)
             } else {
                 Text(CDSummary.source(cd.namesSource))
@@ -379,6 +382,7 @@ private struct CDNamesSource: View {
                 }
                 .menuStyle(.button)
                 .buttonStyle(.borderless)
+                .untinted()
                 .fixedSize()
                 .disabled(cd.isImporting)
                 .help("Andere Ausgabe dieser CD bei MusicBrainz wählen")
@@ -403,6 +407,7 @@ private struct CDActionBar: View {
         HStack(spacing: 10) {
             if let status = cd.importStatus {
                 ProgressView(value: Double(status.current - 1) + status.fraction, total: Double(status.total))
+                    .themedTint(.transfer)
                     .frame(maxWidth: 160)
                     .accessibilityLabel("Fortschritt beim Einlesen")
                 Group {
@@ -491,7 +496,7 @@ private struct CDActionBar: View {
                 HStack(spacing: 8) {
                     Label("\(fit.mode.label): \(space.text(in: fit.mode))", systemImage: "exclamationmark.triangle.fill")
                         .lineLimit(1)
-                        .foregroundStyle(.orange)
+                        .foregroundStyle(.warningTint)
                         .help("\(fit.mode.label): \(space.text(in: fit.mode)). Gerechnet mit den Titeln, die schon in der Warteschlange stehen.")
                     if let suggestion = fit.suggestion {
                         Button("Auf \(suggestion.label) umschalten") {
@@ -614,6 +619,7 @@ private struct CDTrackTable: View {
             }
         }
         .themedScrollBackground(.content)
+        .themedSelection()
         .contextMenu(forSelectionType: AudioCDModel.Track.ID.self) { numbers in
             if let number = numbers.min() {
                 Button("Abspielen") { model.playCD(track: number) }
@@ -650,6 +656,7 @@ private struct CDTrackProgress: View {
         case .reading(let fraction):
             HStack(spacing: 6) {
                 ProgressView(value: fraction)
+                    .themedTint(.transfer)
                     .frame(width: 60)
                 Text("\(Int(fraction * 100)) %")
                     .monospacedDigit()
@@ -657,10 +664,10 @@ private struct CDTrackProgress: View {
             }
         case .done:
             Label("eingelesen", systemImage: "checkmark.circle.fill")
-                .foregroundStyle(.green)
+                .foregroundStyle(.successTint)
         case .failed(let message):
             Label("Fehler", systemImage: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
+                .foregroundStyle(.warningTint)
                 .help(message)
         }
     }
