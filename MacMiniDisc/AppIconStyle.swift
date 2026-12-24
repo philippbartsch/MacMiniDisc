@@ -1,32 +1,33 @@
 import AppKit
 
-/// Welches App-Symbol MacMiniDisc im Dock zeigt: Rauchglas (dunkel), Klarglas (hell) oder Retro, das
-/// beige Gehäuse in den Farben der Darstellung „Retro“.
+/// Welches App-Symbol MacMiniDisc im Dock zeigt: Klarglas (hell), Retro, das beige Gehäuse in den
+/// Farben der Darstellung „Retro“, oder Rauchglas (dunkel). Die Einstellungen zeigen sie in dieser
+/// Reihenfolge, wie die Darstellungen in `AppAppearance`.
 ///
 /// Rauchglas ist das Symbol im App-Bundle (`AppIcon.icon`) und gilt überall, wo macOS das Symbol
 /// selbst zeichnet: im Finder und im Dock, solange die App nicht läuft. Klarglas und Retro setzt die
 /// App beim Start und beim Umschalten selbst ins Dock.
 enum AppIconStyle: String, CaseIterable, Identifiable {
-    case dark
     case light
     case retro
+    case dark
 
     var id: Self { self }
 
     var label: String {
         switch self {
-        case .dark: String(localized: "Dunkel")
         case .light: String(localized: "Hell")
         case .retro: String(localized: "Retro")
+        case .dark: String(localized: "Dunkel")
         }
     }
 
     /// Name des randlosen Originals im Asset-Katalog, 1024 × 1024 Pixel.
     var artworkName: String {
         switch self {
-        case .dark: "AppIconDunkel"
         case .light: "AppIconHell"
         case .retro: "AppIconRetro"
+        case .dark: "AppIconDunkel"
         }
     }
 

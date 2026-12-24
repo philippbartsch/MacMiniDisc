@@ -16,7 +16,7 @@ enum SettingsKey {
     static let startUploadsImmediately = "startUploadsImmediately"
     /// Darstellung der App (`AppAppearance`): System, Hell, Retro oder Dunkel.
     static let appearance = "appearance"
-    /// App-Symbol im Dock (`AppIconStyle`): dunkel, hell oder retro.
+    /// App-Symbol im Dock (`AppIconStyle`): Hell, Retro oder Dunkel.
     static let appIcon = "appIcon"
     /// Zuletzt gewählter Reiter der Einstellungen (`SettingsTab`).
     static let settingsTab = "settingsTab"

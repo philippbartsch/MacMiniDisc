@@ -20,6 +20,12 @@ struct AppIconStyleTests {
         #expect(AppIconStyle.current(in: defaults) == .dark)
     }
 
+    @Test("Gleiche Reihenfolge wie die Darstellungen, ohne „System“")
+    func orderedLikeAppearances() {
+        let appearances = AppAppearance.allCases.filter { $0 != .system }.map(\.rawValue)
+        #expect(AppIconStyle.allCases.map(\.rawValue) == appearances)
+    }
+
     @Test("Alle Originale liegen randlos mit 1024 Pixeln im Asset-Katalog")
     func artworkExists() throws {
         for style in AppIconStyle.allCases {
