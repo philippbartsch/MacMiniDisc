@@ -3,4 +3,4 @@
 // Merge eines Feature-Branches nach main steigt die Nebenversion, siehe CLAUDE.md und CHANGELOG.md.
 // Die Build-Nummer (CFBundleVersion) setzt die Build-Phase „Build-Nummer setzen“ selbst.
 
-MARKETING_VERSION = 0.7.0
+MARKETING_VERSION = 0.7.1

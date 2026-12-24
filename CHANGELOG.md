@@ -2,11 +2,15 @@
 
 Notable changes to MacMiniDisc, newest first. Every merge of a feature branch into `main` raises the minor version. Versions 0.3.0 and later are on the [Releases](../../releases) page as a DMG; earlier versions were not published.
 
-## Unreleased
+## 0.7.1 – 2026-12-24
 
 ### Added
 
-- A Retro app icon next to Dark and Light in Settings > Appearance: a MiniDisc in a beige housing, with a rainbow in the colors of the Retro appearance and an orange shutter. As with the light icon, it shows in the Dock while MacMiniDisc is running. The About window shows it in the Retro appearance.
+- A Retro app icon next to Light and Dark in Settings > Appearance: a MiniDisc in a beige housing, with a rainbow in the colors of the Retro appearance and an orange shutter. As with the light icon, it shows in the Dock while MacMiniDisc is running. The About window shows it in the Retro appearance.
+
+### Changed
+
+- The app icons in Settings > Appearance are in the same order as the appearances above them: Light, Retro, Dark. The dark icon is still the default.
 
 ## 0.7.0 – 2026-12-24
 
