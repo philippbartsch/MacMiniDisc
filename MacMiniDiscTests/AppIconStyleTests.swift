@@ -20,7 +20,7 @@ struct AppIconStyleTests {
         #expect(AppIconStyle.current(in: defaults) == .dark)
     }
 
-    @Test("Beide Originale liegen randlos mit 1024 Pixeln im Asset-Katalog")
+    @Test("Alle Originale liegen randlos mit 1024 Pixeln im Asset-Katalog")
     func artworkExists() throws {
         for style in AppIconStyle.allCases {
             let image = try #require(style.artwork, "\(style.artworkName) fehlt")
@@ -65,8 +65,12 @@ struct AppIconStyleTests {
 
         AppIconStyle.light.apply()
         let light = try #require(NSApp.applicationIconImage?.tiffRepresentation)
+        AppIconStyle.retro.apply()
+        let retro = try #require(NSApp.applicationIconImage?.tiffRepresentation)
         AppIconStyle.dark.apply()
         let dark = try #require(NSApp.applicationIconImage?.tiffRepresentation)
         #expect(light != dark)
+        #expect(retro != dark)
+        #expect(retro != light)
     }
 }
