@@ -71,8 +71,8 @@ enum AboutPanel {
 }
 
 private struct AboutView: View {
-    /// Hell oder dunkel, je nach Darstellung der App; das Symbol wechselt mit.
-    @Environment(\.colorScheme) private var colorScheme
+    /// Hell, Retro oder Dunkel, je nach Darstellung der App; das Symbol wechselt mit.
+    @Environment(\.themeVariant) private var variant
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -132,10 +132,14 @@ private struct AboutView: View {
         }
     }
 
-    /// Das Symbol passend zur Darstellung, unabhängig vom Symbol im Dock: in Hell Klarglas,
-    /// in Dunkel Rauchglas aus dem Bundle.
+    /// Das Symbol passend zur Darstellung, unabhängig vom Symbol im Dock: in Hell Klarglas, in
+    /// Retro das Retro-Symbol, in Dunkel Rauchglas aus dem Bundle.
     private var icon: NSImage {
-        if colorScheme == .light, let image = AppIconStyle.light.iconImage { return image }
-        return NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
+        let image: NSImage? = switch variant {
+        case .light: AppIconStyle.light.iconImage
+        case .retro: AppIconStyle.retro.iconImage
+        case .dark: nil
+        }
+        return image ?? NSWorkspace.shared.icon(forFile: Bundle.main.bundlePath)
     }
 }

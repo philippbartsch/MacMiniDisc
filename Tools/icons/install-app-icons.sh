@@ -1,18 +1,18 @@
 #!/bin/zsh
-# Übernimmt die beiden App-Symbole in das Projekt. Erwartet die randlosen Quadrate mit
+# Übernimmt die drei App-Symbole in das Projekt. Erwartet die randlosen Quadrate mit
 # 1024 × 1024 Pixeln aus macminidisc_icons.py:
-#   Tools/icons/install-app-icons.sh rauchglas-1024.png klarglas-1024.png
+#   Tools/icons/install-app-icons.sh rauchglas-1024.png klarglas-1024.png retro-1024.png
 #
 # - MacMiniDisc/AppIcon.icon: Symbol im App-Bundle im Format von Icon Composer, mit Rauchglas.
 #   macOS legt selbst die Form der App-Symbole darüber, ohne graues Quadrat.
-# - Bilder „AppIconDunkel“ und „AppIconHell“ im Asset-Katalog: daraus setzt die App das Symbol im
-#   Dock und zeigt die Vorschau in den Einstellungen (`AppIconStyle`).
+# - Bilder „AppIconDunkel“, „AppIconHell“ und „AppIconRetro“ im Asset-Katalog: daraus setzt die App
+#   das Symbol im Dock und zeigt die Vorschau in den Einstellungen (`AppIconStyle`).
 set -e
-if [[ $# -ne 2 ]]; then echo "Aufruf: $0 rauchglas-1024.png klarglas-1024.png"; exit 1; fi
-DARK=$1 LIGHT=$2
+if [[ $# -ne 3 ]]; then echo "Aufruf: $0 rauchglas-1024.png klarglas-1024.png retro-1024.png"; exit 1; fi
+DARK=$1 LIGHT=$2 RETRO=$3
 APP=${0:A:h:h:h}/MacMiniDisc
 
-for f in $DARK $LIGHT; do
+for f in $DARK $LIGHT $RETRO; do
     size=$(sips -g pixelWidth -g pixelHeight $f | awk '/pixel/ {print $2}' | sort -u)
     if [[ $size != 1024 ]]; then echo "$f ist nicht 1024 × 1024 Pixel."; exit 1; fi
 done
@@ -53,7 +53,7 @@ cat > $ICON/icon.json <<'JSON'
 }
 JSON
 
-for pair in "AppIconDunkel:$DARK" "AppIconHell:$LIGHT"; do
+for pair in "AppIconDunkel:$DARK" "AppIconHell:$LIGHT" "AppIconRetro:$RETRO"; do
     set=$APP/Assets.xcassets/${pair%%:*}.imageset src=${pair#*:}
     rm -rf $set
     mkdir -p $set
@@ -65,4 +65,4 @@ for pair in "AppIconDunkel:$DARK" "AppIconHell:$LIGHT"; do
   \"info\" : { \"author\" : \"xcode\", \"version\" : 1 }
 }" > $set/Contents.json
 done
-echo "App-Symbole übernommen: AppIcon.icon, AppIconDunkel, AppIconHell"
+echo "App-Symbole übernommen: AppIcon.icon, AppIconDunkel, AppIconHell, AppIconRetro"

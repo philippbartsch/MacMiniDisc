@@ -1,5 +1,5 @@
-"""MacMiniDisc app icons 'Rauchglas' (dark) and 'Klarglas' (light): MiniDisc top view, full bleed 1024x1024,
-with an engraved 'MD' lettering on the metal shutter.
+"""MacMiniDisc app icons 'Rauchglas' (dark), 'Klarglas' (light) and 'Retro' (beige): MiniDisc top view, full bleed
+1024x1024, with an engraved 'MD' lettering on the shutter.
 Usage: python3 macminidisc_icons.py OUTDIR [--vorschau]   (needs numpy + Pillow)
 --vorschau also writes a preview sheet (all sizes, light and dark background) and a 1:1 close-up of the shutter.
 The lettering font (Inter Display Black, only M, D and H, SIL OFL 1.1) is in fonts/ next to this script."""
@@ -310,6 +310,113 @@ def draw(name, plastic="smoke", zoom=1.0, view=(0.5, 0.5), rib_pitch=0.044, tri_
     return finish(img, name)
 
 
+# --- Retro: the same disc in the beige housing of the app's Retro appearance (colours from Theme.swift)
+INK, KEY_EDGE, EDGE = "#2B251B", "#4B3A19", "#8F8060"
+YELLOW, ORANGE, RUST = "#E3A72F", "#DB6B27", "#B23A1E"
+
+
+def ramp(t, stops):
+    """Piecewise linear colour ramp; stops: [(position, hex), ...]."""
+    ts = [s[0] for s in stops]
+    cs = np.array([hexc(s[1]) for s in stops])
+    return np.stack([np.interp(t, ts, cs[:, k]) for k in range(3)], -1).astype(np.float32)
+
+
+def housing():
+    """Beige ABS plastic, lit from above left, with a fine grain."""
+    img = vgrad(hexc("#E6DBC5"), hexc("#CBBC9F"), -0.05, 1.05)
+    grain = np.random.default_rng(5).normal(0, 1, (S // 2, S // 2)).astype(np.float32)
+    img = img + (np.asarray(Image.fromarray(grain).resize((S, S), Image.BICUBIC)) * 0.006)[..., None]
+    glow = np.exp(-(((X - 0.22) / 0.55) ** 2 + ((Y - 0.05) / 0.40) ** 2))
+    return over(img, hexc("#FFFFFF"), glow * 0.22)
+
+
+def groove(img, y, x0, x1, h=0.0095):
+    """Horizontal slot milled into the housing: dark, with a light catch below."""
+    g = cov(sd_rrect(x0, y - h / 2, x1, y + h / 2, h / 2))
+    img = over(img, hexc("#FFFFFF"), np.clip(shift(g, 0, h * 0.62) - g, 0, 1) * 0.60)
+    img = over(img, hexc(KEY_EDGE), g * 0.46)
+    return over(img, hexc(INK), np.clip(g - shift(g, 0, h * 0.35), 0, 1) * 0.35)
+
+
+def retro_disc(cx, cy, r):
+    """The rainbow of silver_disc in the colours of the app's stripes: teal along the horizontal axis,
+    through yellow, orange and rust to dark brown at top and bottom."""
+    th = np.arctan2(Y - cy, X - cx)
+    rr = np.sqrt((X - cx) ** 2 + (Y - cy) ** 2) / r
+    ang = np.arcsin(np.clip(np.abs(np.sin(th + 0.10)), 0, 1)) / (np.pi / 2)  # 0 horizontal .. 1 vertical
+    t = ang * (0.86 + 0.20 * rr) + 0.016 * np.sin(th * 64) + 0.010 * np.sin(th * 23 + 1.3)
+    col = ramp(t, [(0, "#4FA3A2"), (0.10, "#2B8285"), (0.22, "#7FA06A"), (0.31, "#EBC25A"), (0.42, YELLOW),
+                   (0.55, ORANGE), (0.68, RUST), (0.82, "#5E2214"), (0.95, "#24150D"), (1.2, "#1B110B")])
+    col = col * (1 - 0.045 * (np.sin(rr * 320) * 0.5 + 0.5))[..., None]
+    return np.clip(col, 0, 1)
+
+
+def retro_hub(img, cx, cy, r):
+    """Dark ring, cream hub with fine ridges, dark clamping plate."""
+    hr = np.sqrt((X - cx) ** 2 + (Y - cy) ** 2) / r
+    img = over(img, hexc(INK), cov(sd_circle(cx, cy, r * 1.08)))
+    c = cov(sd_circle(cx, cy, r))
+    img = over(img, vgrad(hexc("#F6EEDD"), hexc("#DCCFB5"), cy - r, cy + r), c)
+    ridges = (np.sin(hr * 2 * np.pi / 0.066) * 0.5 + 0.5) ** 5
+    zone = np.clip((hr - 0.60) / 0.02, 0, 1) * np.clip((0.97 - hr) / 0.02, 0, 1)
+    img = over(img, hexc(EDGE), ridges * c * zone * 0.42)
+    pr = r * 0.52
+    plate = cov(sd_circle(cx, cy, pr))
+    img = over(img, hexc(INK), blur(shift(plate, 0, 0.004), 0.007) * 0.5 * (1 - plate) * c)
+    col = vgrad(hexc("#5E5341"), hexc("#2A231A"), cy - pr, cy + pr)
+    shine = np.exp(-(((X - cx + pr * .32) ** 2 + (Y - cy + pr * .42) ** 2) / (pr * .5) ** 2))[..., None] * 0.20
+    img = over(img, np.clip(col + shine, 0, 1), plate)
+    img = over(img, hexc("#A8987A"), np.clip(plate - cov(sd_circle(cx, cy, pr * 0.95)), 0, 1) * 0.8)
+    return over(img, hexc("#14100A"), cov(sd_circle(cx, cy, pr * 0.14)))
+
+
+def draw_retro(name, cx=0.5, cy=0.5, r=0.405, key=(0.715, 0.345, 1.08, 0.645), md_center=(0.866, 0.495)):
+    """Beige housing with grooves, disc in the stripe colours, shutter as the orange key 'Transfer'."""
+    set_view(1.0)
+    white = hexc("#FFFFFF")
+    img = housing()
+
+    # --- grooves with rounded ends that stop short of the disc
+    pitch, stop = 0.0445, r + 0.046
+    for i in range(12):
+        dy = (i + 0.5) * pitch
+        half = np.sqrt(max(stop ** 2 - dy ** 2, 0))
+        for y in (cy - dy, cy + dy):
+            for x0, x1 in ([(-0.1, cx - half), (cx + half, 1.1)] if half else [(-0.1, 1.1)]):
+                img = groove(img, y, x0, x1)
+
+    # --- round recess and the disc in it
+    w = 0.014
+    well = cov(sd_circle(cx, cy, r + w))
+    img = over(img, white, np.clip(shift(well, 0, 0.005) - well, 0, 1) * 0.75)
+    img = over(img, vgrad(hexc("#6E5F42"), hexc("#A8987A"), cy - r - w, cy + r + w), well)
+    d = cov(sd_circle(cx, cy, r))
+    img = over(img, retro_disc(cx, cy, r), d)
+    img = over(img, hexc(INK), np.clip(d - blur(shift(d, 0, 0.010), 0.010), 0, 1) * 0.55)
+    img = over(img, hexc("#FFF6DF"), np.clip(d - cov(sd_circle(cx, cy, r * 0.988)), 0, 1) * 0.55)
+    img = retro_hub(img, cx, cy, r * 0.46)
+
+    # --- shutter as a raised key (KeyCap in RetroStyle.swift): socket, gradient, light edge
+    kx0, ky0, kx1, ky1 = key
+    top, bottom = hexc("#E2662B"), hexc("#BD4612")
+    cap = cov(sd_rrect(kx0, ky0, kx1, ky1, 0.024))
+    socket = cov(sd_rrect(kx0 - 0.002, ky0 - 0.002, kx1 + 0.002, ky1 + 0.016, 0.026))
+    img = over(img, hexc(INK), blur(shift(socket, 0, 0.012), 0.014) * 0.42 * (1 - socket))
+    img = over(img, bottom * 0.62, socket)
+    img = over(img, vgrad(top, bottom, ky0, ky1), cap)
+    soft = blur(cap, 0.004)
+    img = over(img, white, np.clip(cap - shift(soft, 0, 0.006), 0, 1) * 0.55)
+    img = over(img, hexc(KEY_EDGE), np.clip(cap - shift(soft, 0, -0.005), 0, 1) * 0.35)
+
+    # --- lettering, inlaid in cream
+    tm = cap * lettering("MD", MD_FONT, *md_center, 0.105, 0.190, 0.0072, tracking=0.08, vscale=1.3455, hscale=1.10)
+    img = over(img, white, np.clip(shift(tm, 0, 0.0026) - tm, 0, 1) * 0.55)
+    img = over(img, hexc("#FFF3DC"), tm * 0.96)
+    img = over(img, hexc("#000000"), np.clip(tm - shift(blur(tm, 0.0012), 0, 0.0030), 0, 1) * 0.35)
+    return finish(img, name)
+
+
 def squircle_mask(size, n=5.0):
     s = size * 4
     g = (np.mgrid[0:s, 0:s].astype(np.float32) + 0.5) / s * 2 - 1
@@ -378,7 +485,9 @@ if __name__ == "__main__":
                   disc_c=(0.5, 0.5), lab=(0.725, 0.345, 1.06, 0.655))
     a = draw("rauchglas-1024", "smoke", **common)
     b = draw("klarglas-1024", "clear", **common)
+    c = draw_retro("retro-1024")
     if "--vorschau" in sys.argv:
-        preview_sheet([a, b], ["Dunkel \u00b7 Rauchglas", "Hell \u00b7 Klarglas"], f"{OUT}/app-icons-vorschau.png")
-        closeup_sheet([a, b], ["Rauchglas \u00b7 Klappe 1:1", "Klarglas \u00b7 Klappe 1:1"], f"{OUT}/app-icons-klappe.png")
+        preview_sheet([a, b, c], ["Dunkel \u00b7 Rauchglas", "Hell \u00b7 Klarglas", "Retro"], f"{OUT}/app-icons-vorschau.png")
+        closeup_sheet([a, b, c], ["Rauchglas \u00b7 Klappe 1:1", "Klarglas \u00b7 Klappe 1:1", "Retro \u00b7 Klappe 1:1"],
+                      f"{OUT}/app-icons-klappe.png")
     print("ok")
