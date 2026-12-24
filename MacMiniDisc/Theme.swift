@@ -157,8 +157,6 @@ enum Theme {
     /// Papier unter den Kästen eines Formulars. macOS legt noch 3 % Schwarz darüber; zusammen kommt
     /// ungefähr der Ton von `Surface.content` heraus.
     static let formPaper = Swatch(0xFFFBF1)
-    /// Blende um das Punktmatrix-Display.
-    static let bezel = Swatch(0x2B251B)
 
     /// Deckkraft von Sekundär- und Tertiärtext in Hell und Retro, bezogen auf die Textfarbe.
     /// Das System nimmt 50 % und 26 % Schwarz; hier sind es 85 % × 0,75 ≈ 64 % und 85 % × 0,55 ≈ 47 %.
