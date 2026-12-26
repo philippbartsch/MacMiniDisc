@@ -104,7 +104,7 @@ struct QueueRemainingTimeTests {
         queue.loadDemo(items, running: false)
         #expect(queue.remainingMinutes == nil)
         queue.loadDemo(items, running: true)
-        // (9,5 + 9,5) min / 1,9 und zweimal 3 s.
+        // (9,5 + 9,5) min / 1,9 und zweimal 7 s.
         #expect(queue.remainingMinutes == 10)
         #expect(queue.displayTransfer.remainingMinutes == 10)
     }
@@ -144,7 +144,7 @@ struct QueueRemainingTimeTests {
         queue.expectIncoming(0)
         #expect(queue.remainingMinutes == 10)
         // In LP4 dauert das Einlesen länger als die Übertragung.
-        queue.expectIncoming(8, seconds: 60 * 60, mode: .lp4)
-        #expect(queue.remainingMinutes == 12)
+        queue.expectIncoming(8, seconds: 90 * 60, mode: .lp4)
+        #expect(queue.remainingMinutes == 18)
     }
 }

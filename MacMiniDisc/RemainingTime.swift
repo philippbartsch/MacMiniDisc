@@ -4,8 +4,9 @@ import Foundation
 /// ersten Messung gelten übliche Werte, danach zählt vor allem das Tempo der letzten halben Minute:
 /// Player, USB-Hub und Modus machen viel aus.
 struct TransferSpeed {
-    /// Was je Titel dazukommt: ankündigen, benennen, bestätigen (MZ-N707: 2 bis 3 s).
-    static let perTrack: TimeInterval = 3
+    /// Was je Titel dazukommt: ankündigen, benennen, bestätigen. Vor allem schreibt der Player
+    /// nach dem letzten Byte noch seinen Puffer weg (MZ-N707 in SP: rund 7 s).
+    static let perTrack: TimeInterval = 7
     /// So viele Sekunden zählt das bisherige Tempo gegen eine neue Messung.
     static let smoothing: TimeInterval = 30
     /// Kürzere Abstände werden nicht gemessen, sie schwanken zu stark.
