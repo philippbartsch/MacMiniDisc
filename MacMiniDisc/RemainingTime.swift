@@ -4,21 +4,29 @@ import Foundation
 /// ersten Messung gelten übliche Werte, danach zählt vor allem das Tempo der letzten halben Minute:
 /// Player, USB-Hub und Modus machen viel aus.
 struct TransferSpeed {
-    /// Was je Titel dazukommt: ankündigen, benennen, bestätigen. Vor allem schreibt der Player
-    /// nach dem letzten Byte noch seinen Puffer weg (MZ-N707 in SP: rund 7 s).
-    static let perTrack: TimeInterval = 7
     /// So viele Sekunden zählt das bisherige Tempo gegen eine neue Messung.
     static let smoothing: TimeInterval = 30
     /// Kürzere Abstände werden nicht gemessen, sie schwanken zu stark.
     static let shortestSample: TimeInterval = 1
 
-    /// SP: MZ-N707, etwa 340 KB/s. LP2 und LP4 sind viel kleiner, das Gerät kodiert dort nichts
-    /// mehr; Werte eines Tests des MZ-N1 auf minidisc.org.
+    /// Gemessen am MZ-N707. SP sind etwa 340 KB/s; LP2 und LP4 sind viel kleiner, das Gerät
+    /// kodiert dort nichts mehr.
     static func typical(_ mode: RecordingMode) -> Double {
         switch mode {
         case .sp: 1.9
-        case .lp2: 16
-        case .lp4: 30
+        case .lp2: 17
+        case .lp4: 45
+        }
+    }
+
+    /// Was je Titel dazukommt, ebenfalls am MZ-N707 gemessen: ankündigen, benennen, bestätigen.
+    /// Vor allem schreibt der Player nach dem letzten Byte noch seinen Puffer auf die Disc, und
+    /// in den fasst er in LP mehr Spielzeit.
+    static func perTrack(_ mode: RecordingMode) -> TimeInterval {
+        switch mode {
+        case .sp: 7
+        case .lp2: 11
+        case .lp4: 16
         }
     }
 
@@ -52,7 +60,7 @@ struct TransferSpeed {
 
     /// Dauer der Übertragung für `seconds` Spielzeit, verteilt auf `tracks` Titel.
     func transferTime(_ seconds: TimeInterval, mode: RecordingMode, tracks: Int = 1) -> TimeInterval {
-        seconds / speed(mode) + Double(tracks) * Self.perTrack
+        seconds / speed(mode) + Double(tracks) * Self.perTrack(mode)
     }
 }
 

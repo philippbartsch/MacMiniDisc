@@ -21,6 +21,15 @@ struct TransferSpeedTests {
         #expect((38...42).contains(RemainingTime.minutes(seconds, shown: nil)))
     }
 
+    @Test("Passt zu den am MZ-N707 gemessenen Zeiten")
+    func measuredTransfers() {
+        let speed = TransferSpeed()
+        // Je zwei Titel: 170 s in SP, 540 s in LP2 und in LP4.
+        #expect(abs(speed.transferTime(170, mode: .sp, tracks: 2) - 104.5) < 3)
+        #expect(abs(speed.transferTime(540, mode: .lp2, tracks: 2) - 53.8) < 3)
+        #expect(abs(speed.transferTime(540, mode: .lp4, tracks: 2) - 44.3) < 3)
+    }
+
     @Test("Das gemessene Tempo löst den üblichen Wert ab, je Modus")
     func measured() {
         var speed = TransferSpeed()
