@@ -28,40 +28,14 @@ struct UploadQueueView: View {
             if !isPage {
                 HousingSeam()
             }
-            HStack(spacing: 10) {
-                Label(headline, systemImage: uploads.isRunning ? "arrow.down.circle" : "tray.full")
-                    .font(.headline)
-                    .labelStyle(.titleAndIcon)
-                if uploads.isRunning {
-                    ProgressView(value: uploads.overallProgress)
-                        .themedTint(.transfer)
-                        .frame(maxWidth: 160)
-                        .accessibilityLabel("Gesamtfortschritt")
-                }
-                Spacer()
-                if isPage {
-                    LoudnessPicker()
-                }
-                if uploads.isRunning {
-                    // Dass nach dem laufenden Titel Schluss ist, sagt die Überschrift daneben;
-                    // der Knopf bleibt kurz, damit er auch bei schmalem Fenster ganz zu lesen ist.
-                    Button(uploads.isCancelling ? "Wird abgebrochen …" : "Abbrechen") {
-                        uploads.cancel()
+            Group {
+                if isPage && uploads.isRunning {
+                    ViewThatFits(in: .horizontal) {
+                        header
+                        narrowHeader
                     }
-                    .fixedSize()
-                    .buttonStyle(ToolbarButtonStyle(isDestructive: true))
-                    .disabled(uploads.isCancelling)
-                    .help("Der Titel, der gerade übertragen wird, läuft noch zu Ende; danach wird keiner mehr übertragen, auch keiner, der schon aufbereitet ist. Titel, die auf „Übertragen“ warten, bleiben in der Liste.")
-                } else if uploads.hasFinishedItems {
-                    Button("Liste leeren") {
-                        uploads.clearFinished()
-                    }
-                    .help("Entfernt übertragene, fehlgeschlagene und abgebrochene Titel aus der Liste.")
-                }
-                // Nach „Abbrechen“ lässt sich bis zum Ende nichts mehr starten; so bleibt Platz für
-                // die Überschrift „Abbruch nach Titel …“.
-                if isPage && !uploads.isCancelling {
-                    TransferButton()
+                } else {
+                    header
                 }
             }
             // Knöpfe im technischen Look wie in der Symbolleiste: kleiner Radius, feiner Rahmen.
@@ -128,6 +102,96 @@ struct UploadQueueView: View {
         .overlay(alignment: .top) {
             if !isPage { resizeEdge }
         }
+    }
+
+    // MARK: - Kopfzeile
+
+    /// Alles in einer Zeile.
+    private var header: some View {
+        HStack(spacing: 10) {
+            title
+            if model.uploads.isRunning {
+                overallProgress
+                    .frame(idealWidth: 80, maxWidth: 160)
+            }
+            Spacer()
+            if isPage {
+                LoudnessPicker()
+            }
+            if model.uploads.isRunning {
+                cancelButton
+            } else if model.uploads.hasFinishedItems {
+                Button("Liste leeren") {
+                    model.uploads.clearFinished()
+                }
+                .help("Entfernt übertragene, fehlgeschlagene und abgebrochene Titel aus der Liste.")
+            }
+            // Nach „Abbrechen“ lässt sich bis zum Ende nichts mehr starten; so bleibt Platz für
+            // die Überschrift „Abbruch nach Titel …“.
+            if isPage && !model.uploads.isCancelling {
+                // Erst schrumpft der Balken, dann der Knopf.
+                TransferButton()
+                    .layoutPriority(model.uploads.isRunning ? 1 : 0)
+            }
+        }
+    }
+
+    /// Während der Übertragung auf der eigenen Seite, wenn eine Zeile nicht reicht: Balken und
+    /// Lautstärke stehen darunter, damit Überschrift und Restzeit ganz zu lesen sind.
+    private var narrowHeader: some View {
+        VStack(spacing: 10) {
+            HStack(spacing: 10) {
+                title
+                Spacer(minLength: 0)
+                cancelButton
+                if !model.uploads.isCancelling {
+                    TransferButton(compact: true)
+                }
+            }
+            HStack(spacing: 20) {
+                overallProgress
+                LoudnessPicker()
+            }
+        }
+    }
+
+    /// Überschrift, während der Übertragung mit der Restzeit darunter.
+    private var title: some View {
+        Label {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(headline)
+                if let minutes = model.uploads.remainingMinutes {
+                    Text(RemainingTime.text(minutes: minutes))
+                        .font(.subheadline)
+                        .monospacedDigit()
+                        .foregroundStyle(.readableSecondary)
+                }
+            }
+            .lineLimit(model.uploads.isRunning ? 1 : nil)
+        } icon: {
+            Image(systemName: model.uploads.isRunning ? "arrow.down.circle" : "tray.full")
+        }
+        .font(.headline)
+        .labelStyle(.titleAndIcon)
+        .layoutPriority(model.uploads.isRunning ? 1 : 0)
+    }
+
+    private var overallProgress: some View {
+        ProgressView(value: model.uploads.overallProgress)
+            .themedTint(.transfer)
+            .accessibilityLabel("Gesamtfortschritt")
+    }
+
+    private var cancelButton: some View {
+        // Dass nach dem laufenden Titel Schluss ist, sagt die Überschrift daneben; der Knopf
+        // bleibt kurz, damit er auch bei schmalem Fenster ganz zu lesen ist.
+        Button(model.uploads.isCancelling ? "Wird abgebrochen …" : "Abbrechen") {
+            model.uploads.cancel()
+        }
+        .fixedSize()
+        .buttonStyle(ToolbarButtonStyle(isDestructive: true))
+        .disabled(model.uploads.isCancelling)
+        .help("Der Titel, der gerade übertragen wird, läuft noch zu Ende; danach wird keiner mehr übertragen, auch keiner, der schon aufbereitet ist. Titel, die auf „Übertragen“ warten, bleiben in der Liste.")
     }
 
     // MARK: - Höhe der Leiste

@@ -130,8 +130,11 @@ struct MiniPlayer: View {
     }
 
     private var displayHint: String {
-        String(localized: "Ein Klick aufs Display wechselt zwischen Zeit, Restzeit und Disc-Titel.") + " "
-            + String(localized: "Ein Rechtsklick wählt den Stil des Displays.")
+        let input = displayInput
+        let click = input.transfer != nil && input.cd == nil
+            ? String(localized: "Ein Klick aufs Display wechselt zwischen Fortschritt, Restzeit und Disc-Titel.")
+            : String(localized: "Ein Klick aufs Display wechselt zwischen Zeit, Restzeit und Disc-Titel.")
+        return click + " " + String(localized: "Ein Rechtsklick wählt den Stil des Displays.")
     }
 
     /// Rechtsklick aufs Display oder, wenn es aus ist, auf Titel und Zeit: mit Audio-CD die Quelle,

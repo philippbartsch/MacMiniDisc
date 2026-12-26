@@ -289,9 +289,9 @@ enum MatrixDisplayDemo {
         case "remaining":
             input.page = .remaining
         case "transfer":
-            input.transfer = .init(title: "Abendrot", number: 2, count: 4, fraction: 0.47)
+            input.transfer = .init(title: "Sandbank", number: 2, count: 3, fraction: 0.42, remainingMinutes: 4)
         case "long":
-            input.transfer = .init(title: "Leuchtturm am Ende der Welt", number: 1, count: 4, fraction: 0.12)
+            input.transfer = .init(title: "Leuchtturm am Ende der Welt", number: 1, count: 4, fraction: 0.12, remainingMinutes: 12)
         case "toc":
             input.state = .writingTOC
             input.tocPending = true

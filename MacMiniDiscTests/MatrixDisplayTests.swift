@@ -187,6 +187,38 @@ struct MatrixDisplayTests {
         #expect(Content.make(transfer).line1Right == "")
     }
 
+    @Test("Übertragung: Ein Klick zeigt die Restzeit, der nächste den Disc-Titel")
+    func transferPages() {
+        var transfer = input(page: .remaining)
+        transfer.transfer = .init(title: "Abendrot", number: 2, count: 4, fraction: 0.47, remainingMinutes: 12)
+        let remaining = Content.make(transfer)
+        #expect(remaining.line1Left == "REMAIN")
+        #expect(remaining.line1Right == "12 MIN")
+        #expect(remaining.line2 == "Abendrot")
+        #expect(remaining.rec == .on)
+        #expect(remaining.progress == 0.47)
+        #expect(remaining.spoken.contains("Noch etwa 12 Minuten"))
+        #expect(remaining.spoken.contains("47%"))
+
+        // Auch dreistellig passt die Restzeit ganz in die schmalste Zeile.
+        transfer.transfer?.remainingMinutes = 100
+        #expect(Content.composeLine1(Content.make(transfer), columns: 14) == "REMAIN 100 MIN")
+        transfer.transfer?.remainingMinutes = 0
+        #expect(Content.composeLine1(Content.make(transfer), columns: 14) == "REMAIN  <1 MIN")
+
+        transfer.page = .disc
+        let disc = Content.make(transfer)
+        #expect(disc.line1Left == "\(DotMatrixFont.record) 2/4")
+        #expect(disc.line1Right == "47%")
+        #expect(disc.line2 == Content.make(input(page: .disc)).line2)
+        #expect(disc.line2 != "Abendrot")
+
+        // Ohne Schätzung bleibt der Fortschritt stehen.
+        transfer.page = .remaining
+        transfer.transfer?.remainingMinutes = nil
+        #expect(Content.make(transfer).line1Right == "47%")
+    }
+
     @Test("Ohne Player bleibt alles dunkel; belegt und Fehler blinken")
     func player() {
         var none = input()
