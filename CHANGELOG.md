@@ -2,6 +2,17 @@
 
 Notable changes to MacMiniDisc, newest first. Every merge of a feature branch into `main` raises the minor version. Versions 0.3.0 and later are on the [Releases](../../releases) page as a DMG; earlier versions were not published.
 
+## 0.7.2 – 2026-12-30
+
+### Added
+
+- During a transfer, the queue shows how long it still takes, such as “About 12 minutes left”, below “Transferring track 2 of 4”. The estimate follows the speed the player actually reaches and includes tracks that are still being read from an audio CD.
+- Clicking the Mini Player's display during a transfer switches to the remaining time (“REMAIN 12 MIN”), then to the disc title, and back to the progress.
+
+### Changed
+
+- In a narrow window, the header of the queue page uses two rows during a transfer, so the heading and the remaining time stay readable.
+
 ## 0.7.1 – 2026-12-24
 
 ### Added

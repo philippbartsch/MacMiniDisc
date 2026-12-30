@@ -249,7 +249,9 @@ extension AppModel {
         let albumKey = LoudnessPlanner.albumKey(album: album, albumArtist: artist)
         uploads.albumArriving(albumKey)
         let streams = startNow && uploads.loudnessMode != .album
-        if streams { uploads.expectIncoming(chosen.count) }
+        if streams {
+            uploads.expectIncoming(chosen.count, seconds: chosen.reduce(0) { $0 + $1.duration }, mode: mode)
+        }
         let template = TrackTitleTemplate.current
         appLog.info("Audio-CD: \(chosen.count, privacy: .public) Titel in \(mode.label, privacy: .public)\(startNow ? ", gleich übertragen" : "", privacy: .public)")
 

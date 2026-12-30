@@ -149,8 +149,17 @@ enum StartState: Equatable {
 @MainActor
 @Observable
 final class UploadQueue {
-    private(set) var items: [UploadItem] = []
-    private(set) var isRunning = false
+    private(set) var items: [UploadItem] = [] {
+        didSet { updateRemainingMinutes() }
+    }
+    private(set) var isRunning = false {
+        didSet { updateRemainingMinutes() }
+    }
+    /// Geschätzte Restzeit der laufenden Übertragung in ganzen Minuten, 0 heißt weniger als eine;
+    /// `nil` ohne Übertragung.
+    private(set) var remainingMinutes: Int?
+    /// Das Tempo des Players. Es gilt auch für die nächste Übertragung weiter.
+    @ObservationIgnored private var speed = TransferSpeed()
     /// Abbruch angefordert: Der laufende Titel wird noch fertig übertragen, danach keiner mehr.
     private(set) var isCancelling = false
     /// Modus für neu eingereihte Titel; die App merkt ihn sich.
@@ -184,6 +193,9 @@ final class UploadQueue {
     /// freigegeben werden. Solange welche fehlen, wartet eine laufende Übertragung auf sie,
     /// statt zu enden.
     private(set) var incomingCount = 0
+    /// Spielzeit der angekündigten Titel, die noch fehlen, und ihr Modus, für die Restzeit.
+    @ObservationIgnored private var incomingSeconds: TimeInterval = 0
+    @ObservationIgnored private var incomingMode = RecordingMode.sp
     /// Wer in `nextJobWaitingForIncoming` auf einen angekündigten Titel wartet.
     @ObservationIgnored private var incomingWaiters: [CheckedContinuation<Void, Never>] = []
     /// Alben, die gerade von einer Audio-CD eingelesen werden. Beim Angleichen „Pro Album“ steht
@@ -299,6 +311,48 @@ final class UploadQueue {
             }
         }
         return done / total
+    }
+
+    // MARK: - Restzeit
+
+    /// Eine Audio-CD wird etwa fünfmal so schnell eingelesen, wie sie spielt.
+    private static let cdReadingSpeed = 5.0
+
+    /// Wie lange die laufende Übertragung noch dauert, mit den Titeln, die noch von der CD kommen.
+    /// Titel, die auf „Übertragen“ warten, zählen nicht mit. Dekodieren und Kodieren laufen neben
+    /// der Übertragung her und halten sie kaum auf.
+    private var remainingSeconds: TimeInterval {
+        var seconds = items.reduce(0.0) { sum, item in
+            switch item.state {
+            case .done, .failed, .cancelled:
+                return sum
+            case .waiting:
+                return item.isReleased ? sum + speed.transferTime(item.duration, mode: item.mode) : sum
+            case .preparing:
+                return sum + speed.transferTime(item.duration, mode: item.mode)
+            case .transferring(let fraction):
+                return sum + speed.transferTime(item.duration * (1 - fraction), mode: item.mode)
+            case .finishing:
+                return sum + speed.transferTime(0, mode: item.mode)
+            }
+        }
+        if incomingCount > 0 {
+            seconds += speed.transferTime(incomingSeconds, mode: incomingMode, tracks: incomingCount)
+            // In LP ist die Übertragung schneller als das Laufwerk; dann bestimmt das Einlesen.
+            seconds = max(seconds, incomingSeconds / Self.cdReadingSpeed)
+        }
+        return seconds
+    }
+
+    private func updateRemainingMinutes() {
+        let minutes = isRunning ? RemainingTime.minutes(remainingSeconds, shown: remainingMinutes) : nil
+        if minutes != remainingMinutes { remainingMinutes = minutes }
+    }
+
+    /// Meldet, wie weit ein Titel beim Player ist; daraus ergibt sich das Tempo.
+    func measureSpeed(_ id: UUID, fraction: Double, at date: Date = .now) {
+        guard let item = items.first(where: { $0.id == id }) else { return }
+        speed.observe(id, mode: item.mode, played: item.duration * fraction, at: date)
     }
 
     // MARK: - Einreihen
@@ -423,9 +477,13 @@ final class UploadQueue {
     // MARK: - Angekündigte Titel (Audio-CD)
 
     /// Kündigt Titel an, die gerade eingelesen werden und gleich übertragen werden sollen; 0
-    /// nimmt die Ankündigung zurück (Einlesen beendet oder abgebrochen).
-    func expectIncoming(_ count: Int) {
+    /// nimmt die Ankündigung zurück (Einlesen beendet oder abgebrochen). `seconds` ist ihre
+    /// Spielzeit zusammen, für die Restzeit.
+    func expectIncoming(_ count: Int, seconds: TimeInterval = 0, mode: RecordingMode = .sp) {
         incomingCount = max(0, count)
+        incomingSeconds = seconds
+        incomingMode = mode
+        updateRemainingMinutes()
         wakeIncomingWaiters()
     }
 
@@ -434,7 +492,10 @@ final class UploadQueue {
     @discardableResult
     func appendIncoming(_ item: UploadItem) -> Bool {
         let release = incomingCount > 0 && !isCancelling
-        if incomingCount > 0 { incomingCount -= 1 }
+        if incomingCount > 0 {
+            incomingCount -= 1
+            incomingSeconds = max(0, incomingSeconds - item.duration)
+        }
         append([item], release: release)
         wakeIncomingWaiters()
         return release
@@ -854,6 +915,7 @@ final class UploadQueue {
                 item.state = .preparing(0)
             }
         case .transferring(let id, let fraction):
+            measureSpeed(id, fraction: fraction)
             update(id) { item in
                 switch item.state {
                 case .preparing:

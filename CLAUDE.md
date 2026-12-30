@@ -47,7 +47,8 @@ No third-party libraries besides atracdenc: Apple frameworks only.
 - Never abort a transfer in the middle of a track. After a track is announced, NetMD has no abort; the player expects every byte. An MZ-N707 stopped answering and only came back after unplugging. Cancelling therefore takes effect after the current track.
 - Writing tests on a real device (transfer, delete, rename) only with a test disc. No firmware, factory-mode or TOC commands.
 - After an edit, the MZ-N707 writes the table of contents only after about three minutes or after Stop on the device, and keeps the disc until then (“Finalize”).
-- SP transfers at about 340 KB/s, roughly 32 s per minute of audio plus 2–3 s per track.
+- SP transfers at about 340 KB/s, roughly 32 s per minute of audio plus 7–9 s per track, because the player still writes its buffer after the last byte. LP2 runs at about 17 times playing speed plus 11 s per track, LP4 at about 45 times plus 16 s (MZ-N707).
+- With a weak battery the MZ-N707 stops taking data in the middle of an LP2 track and drops off USB about 12 s later, while SP still works. The disc stays intact.
 - Track lengths: the frame byte counts sound groups of 512 samples (1/86.13 s). NetMDKit, like netmd-js, uses 1/512 s, so sums can be 1–2 s short.
 - The device reports “used” as playing time but “total” and “free” in SP time, so the usage bar is too full with LP tracks (open issue).
 - USB hubs and adapters are a common source of errors.

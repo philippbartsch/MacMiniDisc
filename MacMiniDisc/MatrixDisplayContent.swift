@@ -32,9 +32,10 @@ struct MatrixDisplayContent: Equatable {
 
     /// Was ein Klick aufs Display weiterschaltet, wie die DISPLAY-Taste am Gerät.
     enum Page: CaseIterable, Equatable {
-        /// Zeit im Titel; im Stopp Titelanzahl und belegte Zeit.
+        /// Zeit im Titel; im Stopp Titelanzahl und belegte Zeit, beim Übertragen der Fortschritt.
         case elapsed
-        /// Restzeit des Titels; im Stopp die freie Zeit der Disc in SP.
+        /// Restzeit des Titels; im Stopp die freie Zeit der Disc in SP, beim Übertragen die
+        /// geschätzte Restzeit aller Titel.
         case remaining
         /// Der Disc-Titel in Zeile 2 statt des Titelnamens.
         case disc
@@ -92,6 +93,8 @@ struct MatrixDisplayContent: Equatable {
             var count: Int
             /// Übertragener Anteil 0…1; `nil`, solange der Titel noch aufbereitet wird.
             var fraction: Double?
+            /// Geschätzte Restzeit der ganzen Übertragung in Minuten, 0 heißt weniger als eine.
+            var remainingMinutes: Int?
         }
 
         var player: Player = .none
@@ -220,11 +223,22 @@ struct MatrixDisplayContent: Equatable {
             content.rec = .on
             content.toc = .on
             content.ring = .spinning
-            content.line1Left = "\(DotMatrixFont.record) \(transfer.number)/\(transfer.count)"
-            content.line1Right = transfer.fraction.map { "\(Int(($0 * 100).rounded(.down)))%" } ?? ""
-            content.line2 = DotMatrixFont.displayable(transfer.title)
+            let percent = transfer.fraction.map { "\(Int(($0 * 100).rounded(.down)))%" } ?? ""
+            if input.page == .remaining, let minutes = transfer.remainingMinutes {
+                content.line1Left = "REMAIN"
+                content.line1Right = RemainingTime.displayText(minutes: minutes)
+            } else {
+                content.line1Left = "\(DotMatrixFont.record) \(transfer.number)/\(transfer.count)"
+                content.line1Right = percent
+            }
+            if input.page == .disc, let disc = input.disc {
+                content.line2 = discName(disc)
+            } else {
+                content.line2 = DotMatrixFont.displayable(transfer.title)
+            }
             content.progress = transfer.fraction
-            content.spoken = [String(localized: "Überträgt …"), transfer.title, content.line1Right]
+            content.spoken = [String(localized: "Überträgt …"), transfer.title, percent,
+                              transfer.remainingMinutes.map(RemainingTime.text(minutes:)) ?? ""]
                 .filter { !$0.isEmpty }
                 .joined(separator: ", ")
             return content
@@ -486,6 +500,7 @@ extension UploadQueue {
         default: nil
         }
         let count = max(counts.total, 1)
-        return .init(title: item?.title ?? "", number: min(counts.done + 1, count), count: count, fraction: fraction)
+        return .init(title: item?.title ?? "", number: min(counts.done + 1, count), count: count, fraction: fraction,
+                     remainingMinutes: remainingMinutes)
     }
 }
